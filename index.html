@@ -58,6 +58,11 @@ h3{font-size:15px;margin:20px 0 10px;font-weight:700;color:var(--muted);text-tra
 .small{font-size:13px}
 
 /* Hero */
+.search.homesearch{border:2px solid var(--navy-2);box-shadow:var(--shadow);margin:2px 0 12px;background:#fff}
+.search.homesearch input{font-size:15px}
+.search.homesearch svg{color:var(--navy-2)}
+.hrhead{display:flex;align-items:baseline;gap:8px;margin:14px 2px 8px}
+.hrhead h3{margin:0;flex:1}
 .hostband{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:14px 16px;margin-bottom:12px}
 .hostband .host{flex:2.1;min-width:0;display:flex;align-items:center;gap:12px}
 .hostband .org{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;border-left:1px solid var(--line);padding-left:14px}
@@ -327,6 +332,8 @@ h3{font-size:15px;margin:20px 0 10px;font-weight:700;color:var(--muted);text-tra
         <div class="meta">26–29 December 2026 · IMT Hyderabad · Hybrid</div>
         <div class="countdown" id="countdown"></div>
       </div>
+      <div class="search homesearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="homeSearch" type="search" placeholder="Search names, papers, sessions, rooms" autocomplete="off"></div>
+      <div id="homeResults"></div>
       <div class="quick">
         <button data-go="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Agenda</button>
         <button data-go="my-plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>My Plan</button>
@@ -341,8 +348,7 @@ h3{font-size:15px;margin:20px 0 10px;font-weight:700;color:var(--muted);text-tra
       <div id="homeNotes"></div>
       <h3>Programme at a glance</h3>
       <div id="homeDays"></div>
-      <h3>Supporting partners</h3>
-      <div class="partners" id="homePartners"></div>
+
     </section>
 
     <!-- AGENDA -->
@@ -365,7 +371,7 @@ h3{font-size:15px;margin:20px 0 10px;font-weight:700;color:var(--muted);text-tra
     <!-- SPEAKERS -->
     <section class="view" id="v-speakers">
       <h2>Speakers</h2>
-      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="spkSearch" type="search" placeholder="Search by name or institution"></div>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="spkSearch" type="search" placeholder="Search speakers and paper authors"></div>
       <div class="chips" id="spkChips"></div>
       <div id="spkList"></div>
     </section>
@@ -995,6 +1001,7 @@ function renderHome(){
 
   // live now
   const live=SESSIONS.filter(s=>s.type!=="break" && effStatus(s)==="live");
+  renderHomeResults();
   $("#homeInstall").innerHTML = installCard();
   $("#homeLive").innerHTML = live.length ? `<h3>Happening now</h3>${live.map(s=>sessCard(s,{showTime:true})).join("")}` : "";
 
@@ -1085,6 +1092,29 @@ function parallelWith(s){
   });
   return out;
 }
+function paperHit(s,p){
+  return `<div class="sess" data-sess="${s.id}" role="button" tabindex="0"><div class="bar" style="background:${s.color||"#94A3B8"}"></div><div class="body"><div><span class="tag">Paper ${esc(p.id)}</span> <span class="pmode ${/online/i.test(p.mode)?"on":"ip"}">${/online/i.test(p.mode)?"Online":"In person"}</span></div><div class="small pauthor" style="font-size:14px;margin-top:2px">${esc(p.authors)}</div><div class="t" style="font-size:13.5px;margin-top:3px">${esc(p.title)}</div><div class="m"><span>${ICON.cal}${fmtDay(s.day)}</span><span>${ICON.clock}${esc(p.start)}–${esc(p.end)}</span>${effRoom(s)?`<span>${ICON.pin}${esc(effRoom(s))}</span>`:""}<span><b>Track ${s.num}</b></span></div></div>${pstar(s,p)}</div>`;
+}
+function renderHomeResults(){
+  const box=$("#homeResults"); if(!box) return;
+  const q=(S.hq||"").trim().toLowerCase();
+  if(q.length<2){ box.innerHTML=""; return; }
+  const shown=new Set(speakerGroups().flatMap(g=>[...g.mods,...g.spk]));
+  const spk=SPEAKERS.filter(s=>shown.has(s.id) && (s.name+" "+s.org+" "+s.role).toLowerCase().includes(q));
+  const papers=[]; SESSIONS.forEach(s=>(s.papers||[]).forEach(p=>{ if([p.id,p.title,p.authors].join(" ").toLowerCase().includes(q)) papers.push({s,p}); }));
+  papers.sort((a,b)=>(a.s.day+a.p.start).localeCompare(b.s.day+b.p.start));
+  const sess=SESSIONS.filter(s=>s.type!=="break" && [s.title,s.desc,effRoom(s),trackById[s.track]?.name,s.num?"track "+s.num:"",effChair(s),...[...(s.moderators||[]),...(s.speakers||[])].map(id=>spkById[id]?.name)].join(" ").toLowerCase().includes(q))
+    .sort((a,b)=>(a.day+a.start).localeCompare(b.day+b.start));
+  const total=spk.length+papers.length+sess.length;
+  const more=(n,shownN,label)=> n>shownN?`<button class="linkbtn" data-homemore="${label}" style="margin:2px 2px 8px">Show all ${n} →</button>`:"";
+  const lim=S.hmore||{};
+  const nS=lim.spk?spk.length:4, nP=lim.pap?papers.length:5, nE=lim.ses?sess.length:5;
+  box.innerHTML = !total ? `<div class="card small muted">No matches for “${esc(S.hq.trim())}”. Try part of a name, a word from a paper title, a paper ID or a room such as LT 3.</div>` :
+    `${spk.length?`<div class="hrhead"><h3>Speakers & panelists (${spk.length})</h3></div>${spk.slice(0,nS).map(s=>spkRow(s)).join("")}${more(spk.length,nS,"spk")}`:""}
+     ${papers.length?`<div class="hrhead"><h3>Papers & authors (${papers.length})</h3></div>${papers.slice(0,nP).map(({s,p})=>paperHit(s,p)).join("")}${more(papers.length,nP,"pap")}`:""}
+     ${sess.length?`<div class="hrhead"><h3>Sessions & tracks (${sess.length})</h3></div>${sess.slice(0,nE).map(s=>`<div class="small muted" style="margin:6px 2px 3px">${fmtDay(s.day)}</div>${sessCard(s,{showTime:true})}`).join("")}${more(sess.length,nE,"ses")}`:""}
+     <button class="btn alt block" id="homeClear" style="margin:4px 0 14px">Clear search</button>`;
+}
 function speakerGroups(){
   // One group per event with named speakers, strictly in schedule order (day, then start time).
   const evs=SESSIONS.filter(s=>s.type!=="paper" && ((s.speakers||[]).length||(s.moderators||[]).length))
@@ -1119,7 +1149,11 @@ function renderSpeakers(){
   if(q){ // search: flat list
     const shown=new Set(speakerGroups().flatMap(g=>[...g.mods,...g.spk]));
     const list=SPEAKERS.filter(s=>shown.has(s.id) && (s.name+" "+s.org+" "+s.role).toLowerCase().includes(q));
-    $("#spkList").innerHTML = list.length ? list.map(s=>spkRow(s)).join("") : `<div class="empty">${ICON.user}<b>No speakers match</b></div>`;
+    const hits=[]; SESSIONS.forEach(s=>(s.papers||[]).forEach(p=>{ if(p.authors.toLowerCase().includes(q)) hits.push({s,p}); }));
+    hits.sort((a,b)=>(a.s.day+a.p.start).localeCompare(b.s.day+b.p.start));
+    const spkHtml = list.length ? list.map(s=>spkRow(s)).join("") : "";
+    const papHtml = hits.length ? `<h3>Paper presenters (${hits.length} paper${hits.length>1?"s":""})</h3>${hits.map(({s,p})=>paperHit(s,p)).join("")}` : "";
+    $("#spkList").innerHTML = (list.length && hits.length ? `<h3>Speakers & panelists</h3>` : "") + spkHtml + papHtml || `<div class="empty">${ICON.user}<b>No speakers or paper authors match</b>Try part of the name, e.g. a surname.</div>`;
     return;
   }
   const groups=speakerGroups().filter(g=>S.spkF==="ALL"||g.cat===S.spkF);
@@ -1394,6 +1428,11 @@ $("#scrim").onclick=closeSheet; $("#sheetClose").onclick=closeSheet;
 $("#bellBtn").onclick=()=>go("alerts");
 $("#agendaSearch").addEventListener("input", e=>{ S.q=e.target.value; renderAgenda(); });
 $("#spkSearch").addEventListener("input", e=>{ S.spkQ=e.target.value; renderSpeakers(); });
+$("#homeSearch").addEventListener("input", e=>{ S.hq=e.target.value; S.hmore={}; renderHomeResults(); });
+document.addEventListener("click", e=>{
+  const m=e.target.closest("[data-homemore]"); if(m){ S.hmore=Object.assign({},S.hmore,{[m.dataset.homemore]:true}); renderHomeResults(); return; }
+  if(e.target.closest("#homeClear")){ S.hq=""; S.hmore={}; $("#homeSearch").value=""; renderHomeResults(); }
+});
 window.addEventListener("hashchange", ()=>{ const h=location.hash.slice(1); if(h && h!==S.route) go(h,false); });
 
 /* ---------- live updates from Google Sheet ---------- */
@@ -1586,7 +1625,7 @@ function renderLogos(){
     return u ? `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(pt.name)}">${inner}</a>` : `<span aria-label="${esc(pt.name)}">${inner}</span>`; };
   const once = others.map(item).join("");
   $("#sponsorBar").insertAdjacentHTML("beforeend", `<div class="marq" aria-label="Supporting partners"><div class="track">${once}<span aria-hidden="true" style="width:0;padding:0"></span>${once}</div></div>`);
-  $("#homePartners").innerHTML = others.map(pt=>{ const src=okSrc(pt.logo), u=safeUrl(pt.url||"");
+  if($("#homePartners")) $("#homePartners").innerHTML = others.map(pt=>{ const src=okSrc(pt.logo), u=safeUrl(pt.url||"");
     const inner = src ? `<img src="${src}" alt="${esc(pt.name)}">` : esc(pt.name);
     return u ? `<a class="partner" href="${esc(u)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="partner">${inner}</div>`; }).join("");
 }
