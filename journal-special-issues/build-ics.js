@@ -51,7 +51,7 @@ for (const c of CONFS) {
 }
 const cal = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//SBT//Journal Special Issues and CFP//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
   "X-WR-CALNAME:Journal Special Issues and CFP", "X-WR-TIMEZONE:Asia/Kolkata",
-  "X-WR-CALDESC:" + esc(`FT50 and ABDC 2025 A*/A special-issue and conference call-for-papers deadlines. Last checked ${lc}. ${PAGE}`),
+  "X-WR-CALDESC:" + esc(`FT50 and ABDC 2025 (A* to C) special-issue and conference call-for-papers deadlines. Last checked ${lc}. ${PAGE}`),
   "REFRESH-INTERVAL;VALUE=DURATION:PT12H", "X-PUBLISHED-TTL:PT12H", ...ev, "END:VCALENDAR"];
 const out = cal.map(fold).join("\r\n") + "\r\n";
 fs.writeFileSync(path.join(dir, "deadlines.ics"), out);
