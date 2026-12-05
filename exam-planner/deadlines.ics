@@ -6,13 +6,13 @@ METHOD:PUBLISH
 X-WR-CALNAME:Undergraduate Entrance Exam Planner
 X-WR-TIMEZONE:Asia/Kolkata
 X-WR-CALDESC:Application deadlines and exam dates for Class 12 PCMB stude
- nts. Dates last checked 2026-11-28. https://sourabhbhattacharya.github.io
+ nts. Dates last checked 2026-12-05. https://sourabhbhattacharya.github.io
  /SBT/exam-planner/
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:ashoka-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261124
 DTEND;VALUE=DATE:20261125
 SUMMARY:Form opens: Ashoka University (Sonipat): Round 2
@@ -30,7 +30,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ashoka-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:LAST DATE to apply: Ashoka University (Sonipat): Round 2
@@ -59,7 +59,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ashoka-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:ASSESSMENT: Ashoka University (Sonipat): Round 2 (Round 2 assessm
@@ -77,10 +77,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:christ-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20261015
-DTEND;VALUE=DATE:20261016
-SUMMARY:Form opens: Christ University (Bengaluru\, Pune\, Delhi NCR)
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Form opens: Christ University (Bengaluru\, Pune\, Delhi NCR): Ses
+ sion 2 (expected date)
 DESCRIPTION:Official site: https://christuniversity.in\nEligibility: Clas
  s 12 in the relevant stream; most programmes need 50% (45% SC/ST).\nPlann
  er: https://sourabhbhattacharya.github.io/SBT/exam-planner/
@@ -88,46 +89,48 @@ URL:https://christuniversity.in
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Christ University (Bengaluru\, Pune\, Delhi NCR) application 
- opens tomorrow
+DESCRIPTION:Christ University (Bengaluru\, Pune\, Delhi NCR): Session 2 a
+ pplication opens tomorrow
 TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:christ-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20261125
-DTEND;VALUE=DATE:20261126
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20270330
+DTEND;VALUE=DATE:20270331
 SUMMARY:LAST DATE to apply: Christ University (Bengaluru\, Pune\, Delhi N
- CR)
-DESCRIPTION:Session 1 deadline for entrance-test programmes (BBA\, B.Com\
- , BA\, B.Sc\, BCA\, BHM) is 25 Nov 2026\, 5 pm; programmes without a test
-  close 6 Dec 2026. Law uses CULEE (see Law). Fee about ₹1\,800.\nOffici
- al site: https://christuniversity.in\nEligibility: Class 12 in the releva
- nt stream; most programmes need 50% (45% SC/ST).\nPlanner: https://sourab
- hbhattacharya.github.io/SBT/exam-planner/
+ CR): Session 2 (expected date)
+DESCRIPTION:Session 1 closed on 25 Nov 2026 (test 5 Dec\, interviews 11
+ –13 Dec\, final list 21 Dec). Now showing Session 2: dates are expected
+ \, based on the 2026 cycle (opened early Dec\, closed 30 Mar\, test 6 Apr
+ ); Session 3 usually closes early May. Law uses CULEE (see Law). Fee abou
+ t ₹1\,800.\nOfficial site: https://christuniversity.in\nEligibility: Cl
+ ass 12 in the relevant stream; most programmes need 50% (45% SC/ST).\nPla
+ nner: https://sourabhbhattacharya.github.io/SBT/exam-planner/
 URL:https://christuniversity.in
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Christ University (Bengaluru\, Pune\, Delhi NCR): application
-  closes in 7 days
+DESCRIPTION:Christ University (Bengaluru\, Pune\, Delhi NCR): Session 2: 
+ application closes in 7 days
 TRIGGER:-P6DT15H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Christ University (Bengaluru\, Pune\, Delhi NCR): application
-  closes TOMORROW
+DESCRIPTION:Christ University (Bengaluru\, Pune\, Delhi NCR): Session 2: 
+ application closes TOMORROW
 TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:christ-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20261206
-DTEND;VALUE=DATE:20261207
-SUMMARY:TEST: Christ University (Bengaluru\, Pune\, Delhi NCR) (Session 1
-  test ~early Dec 2026; Sessions 2–3 Apr–May 2027) (expected date)
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270407
+SUMMARY:TEST: Christ University (Bengaluru\, Pune\, Delhi NCR): Session 2
+  (Session 2 test ~6 Apr 2027; interviews ~mid-Apr (expected)) (expected d
+ ate)
 DESCRIPTION:Official site: https://christuniversity.in\nEligibility: Clas
  s 12 in the relevant stream; most programmes need 50% (45% SC/ST).\nPlann
  er: https://sourabhbhattacharya.github.io/SBT/exam-planner/
@@ -135,17 +138,17 @@ URL:https://christuniversity.in
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Christ University (Bengaluru\, Pune\, Delhi NCR): test in 3 d
- ays
+DESCRIPTION:Christ University (Bengaluru\, Pune\, Delhi NCR): Session 2: 
+ test in 3 days
 TRIGGER:-P2DT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:flame-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20261020
-DTEND;VALUE=DATE:20261021
-SUMMARY:Form opens: FLAME University (Pune)
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:Form opens: FLAME University (Pune): Online Cycle I
 DESCRIPTION:Official site: https://www.flame.edu.in/admissions/ug/admissi
  on-schedule\nEligibility: Class 12 in any stream (around 60%; 50% SC/ST).
  \nPlanner: https://sourabhbhattacharya.github.io/SBT/exam-planner/
@@ -153,43 +156,47 @@ URL:https://www.flame.edu.in/admissions/ug/admission-schedule
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:FLAME University (Pune) application opens tomorrow
+DESCRIPTION:FLAME University (Pune): Online Cycle I application opens tom
+ orrow
 TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:flame-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20261129
-DTEND;VALUE=DATE:20261130
-SUMMARY:LAST DATE to apply: FLAME University (Pune)
-DESCRIPTION:Early Decision interviews 11–13 Dec 2026. Next: Online Cycl
- e I\, apply by 3 Jan 2027 (FEAT 8–10 Jan\, result 10 Feb); Cycle II 1 F
- eb\, Cycle III 28 Mar\, Cycle IV 2 May 2027. Liberal education\, business
- \, communication and design programmes.\nOfficial site: https://www.flame
- .edu.in/admissions/ug/admission-schedule\nEligibility: Class 12 in any st
- ream (around 60%; 50% SC/ST).\nPlanner: https://sourabhbhattacharya.githu
- b.io/SBT/exam-planner/
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:LAST DATE to apply: FLAME University (Pune): Online Cycle I
+DESCRIPTION:Early Decision closed 29 Nov 2026 (result 12 Jan). Now showin
+ g Online Cycle I. Later cycles: II apply by 1 Feb (FEAT 5–7 Feb\, resul
+ t 16 Mar); III by 28 Mar (FEAT 2–4 Apr\, result 4 May); IV by 2 May 202
+ 7 (FEAT 4–7 May\, result 9 Jun). Liberal education\, business\, communi
+ cation and design programmes.\nOfficial site: https://www.flame.edu.in/ad
+ missions/ug/admission-schedule\nEligibility: Class 12 in any stream (arou
+ nd 60%; 50% SC/ST).\nPlanner: https://sourabhbhattacharya.github.io/SBT/e
+ xam-planner/
 URL:https://www.flame.edu.in/admissions/ug/admission-schedule
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:FLAME University (Pune): application closes in 7 days
+DESCRIPTION:FLAME University (Pune): Online Cycle I: application closes i
+ n 7 days
 TRIGGER:-P6DT15H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:FLAME University (Pune): application closes TOMORROW
+DESCRIPTION:FLAME University (Pune): Online Cycle I: application closes T
+ OMORROW
 TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:flame-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20261204
-DTEND;VALUE=DATE:20261205
-SUMMARY:TEST: FLAME University (Pune) (FEAT 4–6 Dec 2026 (Early Decisio
- n); result 12 Jan 2027)
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:TEST: FLAME University (Pune): Online Cycle I (FEAT 8–10 Jan 20
+ 27; interviews 15–17 Jan; result 10 Feb 2027)
 DESCRIPTION:Official site: https://www.flame.edu.in/admissions/ug/admissi
  on-schedule\nEligibility: Class 12 in any stream (around 60%; 50% SC/ST).
  \nPlanner: https://sourabhbhattacharya.github.io/SBT/exam-planner/
@@ -197,17 +204,16 @@ URL:https://www.flame.edu.in/admissions/ug/admission-schedule
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:FLAME University (Pune): test in 3 days
+DESCRIPTION:FLAME University (Pune): Online Cycle I: test in 3 days
 TRIGGER:-P2DT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:azimpremji-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
-SUMMARY:Form opens: Azim Premji University (Bengaluru\, Bhopal): Round 2 
- (expected date)
+SUMMARY:Form opens: Azim Premji University (Bengaluru\, Bhopal): Round 2
 DESCRIPTION:Official site: https://azimpremjiuniversity.edu.in\nEligibili
  ty: Class 12 in any stream (passed or appearing in 2027).\nPlanner: https
  ://sourabhbhattacharya.github.io/SBT/exam-planner/
@@ -222,17 +228,17 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:azimpremji-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20270315
-DTEND;VALUE=DATE:20270316
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270403
 SUMMARY:LAST DATE to apply: Azim Premji University (Bengaluru\, Bhopal): 
- Round 2 (expected date)
-DESCRIPTION:Round 1 closed on 20 Nov 2026 (Round 1 test 20 Dec 2026\, int
- erviews 4–8 Jan 2027). Now showing Round 2 (expected dates\, based on p
- ast cycles; check the official site from December). 4-year BA/B.Sc (Hons)
- .\nOfficial site: https://azimpremjiuniversity.edu.in\nEligibility: Class
-  12 in any stream (passed or appearing in 2027).\nPlanner: https://sourab
- hbhattacharya.github.io/SBT/exam-planner/
+ Round 2
+DESCRIPTION:Round 1 closed on 24 Nov 2026 (Round 1 test 20 Dec 2026\, int
+ erviews 4–8 Jan 2027). Round 2 dates are now official: apply by 2 Apr 2
+ 027\, test 2 May\, interviews 17–21 May. 4-year BA/B.Sc (Hons).\nOffici
+ al site: https://azimpremjiuniversity.edu.in\nEligibility: Class 12 in an
+ y stream (passed or appearing in 2027).\nPlanner: https://sourabhbhattach
+ arya.github.io/SBT/exam-planner/
 URL:https://azimpremjiuniversity.edu.in
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -250,11 +256,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:azimpremji-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20270418
-DTEND;VALUE=DATE:20270419
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
 SUMMARY:SELECTION: Azim Premji University (Bengaluru\, Bhopal): Round 2 (
- Round 2 test ~mid-Apr 2027; interviews ~May) (expected date)
+ Round 2 entrance test 2 May 2027; interviews 17–21 May)
 DESCRIPTION:Official site: https://azimpremjiuniversity.edu.in\nEligibili
  ty: Class 12 in any stream (passed or appearing in 2027).\nPlanner: https
  ://sourabhbhattacharya.github.io/SBT/exam-planner/
@@ -269,7 +275,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:krea-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20260915
 DTEND;VALUE=DATE:20260916
 SUMMARY:Form opens: Krea University (Sri City\, near Chennai) (expected d
@@ -288,17 +294,19 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:krea-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261206
 DTEND;VALUE=DATE:20261207
 SUMMARY:LAST DATE to apply: Krea University (Sri City\, near Chennai) (ex
  pected date)
-DESCRIPTION:Rounds: 25 Oct (closed)\, 6 Dec 2026\, 17 Jan\, 18 Apr\, 30 M
- ay 2027 (from secondary sources; check krea.edu.in). BA/B.Sc with interwo
- ven arts and sciences; tuition about ₹8.75 lakh a year. Also BBA/Integr
- ated MBA at IFMR GSB.\nOfficial site: https://krea.edu.in\nEligibility: C
- lass 12 in any stream (passed or appearing).\nPlanner: https://sourabhbha
- ttacharya.github.io/SBT/exam-planner/
+DESCRIPTION:Round 2 closes 6 Dec 2026. Next: Round 3 apply by 17 Jan 2027
+  (test 25 & 27 Jan\, decision 19 Feb); Round 4 by 18 Apr (decision 21 May
+ ); Round 5 by 30 May 2027 (decision 23 Jun). Dates from secondary sources
+  citing Krea's schedule; check krea.edu.in. BA/B.Sc with interwoven arts 
+ and sciences; tuition about ₹8.75 lakh a year. Also BBA/Integrated MBA 
+ at IFMR GSB.\nOfficial site: https://krea.edu.in\nEligibility: Class 12 i
+ n any stream (passed or appearing).\nPlanner: https://sourabhbhattacharya
+ .github.io/SBT/exam-planner/
 URL:https://krea.edu.in
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -316,11 +324,12 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:krea-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
-SUMMARY:TEST: Krea University (Sri City\, near Chennai) (Round 2 test ~14
- –15 Dec 2026) (expected date)
+SUMMARY:TEST: Krea University (Sri City\, near Chennai) (Round 2 test 14
+ –15 Dec 2026; interviews 4–8 Jan; decision 14 Jan 2027) (expected dat
+ e)
 DESCRIPTION:Official site: https://krea.edu.in\nEligibility: Class 12 in 
  any stream (passed or appearing).\nPlanner: https://sourabhbhattacharya.g
  ithub.io/SBT/exam-planner/
@@ -334,7 +343,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:iiith-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270210
 DTEND;VALUE=DATE:20270211
 SUMMARY:Form opens: IIIT Hyderabad: UGEE (B.Tech + MS by Research) (expec
@@ -353,7 +362,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:iiith-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:LAST DATE to apply: IIIT Hyderabad: UGEE (B.Tech + MS by Research
@@ -381,7 +390,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:iiith-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 SUMMARY:EXAM: IIIT Hyderabad: UGEE (B.Tech + MS by Research) (~early May 
@@ -400,9 +409,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:snu-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20261015
-DTEND;VALUE=DATE:20261016
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20261121
+DTEND;VALUE=DATE:20261122
 SUMMARY:Form opens: Shiv Nadar University (Delhi NCR) (expected date)
 DESCRIPTION:Official site: https://snu.edu.in\nEligibility: Class 12; pro
  gramme-specific subjects and marks (e.g. 65% in PCM for B.Tech).\nPlanner
@@ -417,15 +426,18 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:snu-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270630
 DTEND;VALUE=DATE:20270701
 SUMMARY:LAST DATE to apply: Shiv Nadar University (Delhi NCR) (expected d
  ate)
-DESCRIPTION:Several test cycles; apply early for scholarships. Fee ₹2\,
- 500.\nOfficial site: https://snu.edu.in\nEligibility: Class 12; programme
- -specific subjects and marks (e.g. 65% in PCM for B.Tech).\nPlanner: http
- s://sourabhbhattacharya.github.io/SBT/exam-planner/
+DESCRIPTION:SNUSAT 2027 registration is open. Phase 1: apply by 31 Dec 20
+ 26\, test 10 Jan 2027; Phase 2: apply by 31 Jan\, test 7 Feb; Phase 3: ap
+ ply by 31 Mar\, test 11 Apr (from news reports; confirm on snu.edu.in). A
+ pply early for scholarships. Fee ₹2\,500.\nOfficial site: https://snu.e
+ du.in\nEligibility: Class 12; programme-specific subjects and marks (e.g.
+  65% in PCM for B.Tech).\nPlanner: https://sourabhbhattacharya.github.io/
+ SBT/exam-planner/
 URL:https://snu.edu.in
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -443,11 +455,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:snu-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20270120
-DTEND;VALUE=DATE:20270121
-SUMMARY:TEST: Shiv Nadar University (Delhi NCR) (SNUSAT cycles Jan – Ju
- l 2027) (expected date)
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:TEST: Shiv Nadar University (Delhi NCR) (SNUSAT Phase 1 10 Jan 20
+ 27 (apply by 31 Dec); Phase 2 7 Feb; Phase 3 11 Apr) (expected date)
 DESCRIPTION:Official site: https://snu.edu.in\nEligibility: Class 12; pro
  gramme-specific subjects and marks (e.g. 65% in PCM for B.Tech).\nPlanner
  : https://sourabhbhattacharya.github.io/SBT/exam-planner/
@@ -461,7 +473,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ststephens-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Form opens: St. Stephen's College (Delhi) (expected date)
@@ -478,7 +490,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ststephens-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:LAST DATE to apply: St. Stephen's College (Delhi) (expected date)
@@ -503,7 +515,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ststephens-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270701
 DTEND;VALUE=DATE:20270702
 SUMMARY:INTERVIEW: St. Stephen's College (Delhi) (Interviews after CUET r
@@ -521,7 +533,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:du-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Form opens: Top Delhi University colleges (SRCC\, Hindu\, Miranda
@@ -540,7 +552,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:du-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:LAST DATE to apply: Top Delhi University colleges (SRCC\, Hindu\,
@@ -570,7 +582,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:du-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270715
 DTEND;VALUE=DATE:20270716
 SUMMARY:ALLOTMENT: Top Delhi University colleges (SRCC\, Hindu\, Miranda\
@@ -589,7 +601,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:xaviersmumbai-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
 SUMMARY:Form opens: St. Xavier's College Mumbai: XET (expected date)
@@ -606,7 +618,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:xaviersmumbai-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270420
 DTEND;VALUE=DATE:20270421
 SUMMARY:LAST DATE to apply: St. Xavier's College Mumbai: XET (expected da
@@ -632,7 +644,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:xaviersmumbai-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270502
 DTEND;VALUE=DATE:20270503
 SUMMARY:EXAM: St. Xavier's College Mumbai: XET (~early May 2027 (all-Indi
@@ -650,7 +662,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:xavierskolkata-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 SUMMARY:Form opens: St. Xavier's College Kolkata (expected date)
@@ -667,7 +679,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:xavierskolkata-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270610
 DTEND;VALUE=DATE:20270611
 SUMMARY:LAST DATE to apply: St. Xavier's College Kolkata (expected date)
@@ -690,7 +702,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:xavierskolkata-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270615
 DTEND;VALUE=DATE:20270616
 SUMMARY:TEST: St. Xavier's College Kolkata (After Class 12 results (~Jun 
@@ -708,7 +720,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:uoh-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Form opens: University of Hyderabad (5-year integrated) (expected
@@ -727,7 +739,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:uoh-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:LAST DATE to apply: University of Hyderabad (5-year integrated) (
@@ -755,7 +767,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:uoh-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270630
 DTEND;VALUE=DATE:20270701
 SUMMARY:ADMISSION: University of Hyderabad (5-year integrated) (Admission
@@ -774,7 +786,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:iitmbs-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261001
 DTEND;VALUE=DATE:20261002
 SUMMARY:Form opens: IIT Madras BS degrees (Data Science\, Electronic Syst
@@ -795,7 +807,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:iitmbs-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:LAST DATE to apply: IIT Madras BS degrees (Data Science\, Electro
@@ -826,7 +838,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:iitmbs-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270314
 DTEND;VALUE=DATE:20270315
 SUMMARY:QUALIFIER: IIT Madras BS degrees (Data Science\, Electronic Syste
@@ -848,7 +860,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:iimb-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20260817
 DTEND;VALUE=DATE:20260818
 SUMMARY:Form opens: IIM Bangalore: BSc (Hons) Economics / Data Science
@@ -867,17 +879,18 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:iimb-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261017
 DTEND;VALUE=DATE:20261018
 SUMMARY:LAST DATE to apply: IIM Bangalore: BSc (Hons) Economics / Data Sc
  ience
 DESCRIPTION:4-year residential programmes\, 80 seats (40 each)\, about 
- ₹8.5 lakh a year. Test held 15 Nov 2026; results expected Dec 2026\, in
- terviews ~mid-Jan\, offers ~Feb 2027. Next applications ~Aug 2027.\nOffic
- ial site: https://ug.iimb.ac.in\nEligibility: Class 12 with Mathematics i
- n both Class 11 and 12; at least 60% in Class 10; age 20 or under on 1 Au
- g 2027.\nPlanner: https://sourabhbhattacharya.github.io/SBT/exam-planner/
+ ₹8.5 lakh a year. Test held 15 Nov 2026; final answer key out 25 Nov; r
+ esults ~15 Dec 2026 (tentative)\, interviews 2nd–3rd week of Jan\, offe
+ rs ~3rd week of Feb 2027. Next applications ~Aug 2027.\nOfficial site: ht
+ tps://ug.iimb.ac.in\nEligibility: Class 12 with Mathematics in both Class
+  11 and 12; at least 60% in Class 10; age 20 or under on 1 Aug 2027.\nPla
+ nner: https://sourabhbhattacharya.github.io/SBT/exam-planner/
 URL:https://ug.iimb.ac.in
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -895,11 +908,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:iimb-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261115
 DTEND;VALUE=DATE:20261116
-SUMMARY:TEST: IIM Bangalore: BSc (Hons) Economics / Data Science (UG Admi
- ssion Test 15 Nov 2026; interviews ~Jan 2027)
+SUMMARY:TEST: IIM Bangalore: BSc (Hons) Economics / Data Science (Test he
+ ld 15 Nov 2026; results ~15 Dec; interviews 2nd–3rd week Jan 2027)
 DESCRIPTION:Official site: https://ug.iimb.ac.in\nEligibility: Class 12 w
  ith Mathematics in both Class 11 and 12; at least 60% in Class 10; age 20
   or under on 1 Aug 2027.\nPlanner: https://sourabhbhattacharya.github.io/
@@ -915,7 +928,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ipmrohtak-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
 SUMMARY:Form opens: IPMAT Rohtak 2027 (IIM Rohtak IPM) (expected date)
@@ -933,7 +946,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ipmrohtak-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270406
 DTEND;VALUE=DATE:20270407
 SUMMARY:LAST DATE to apply: IPMAT Rohtak 2027 (IIM Rohtak IPM) (expected 
@@ -960,7 +973,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ipmrohtak-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270509
 DTEND;VALUE=DATE:20270510
 SUMMARY:EXAM: IPMAT Rohtak 2027 (IIM Rohtak IPM) (~2nd week of May 2027) 
@@ -979,7 +992,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:iimipm-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270215
 DTEND;VALUE=DATE:20270216
 SUMMARY:Form opens: Other IIMs & IIFT (IPM via IPMAT Indore score) (expec
@@ -999,7 +1012,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:iimipm-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270420
 DTEND;VALUE=DATE:20270421
 SUMMARY:LAST DATE to apply: Other IIMs & IIFT (IPM via IPMAT Indore score
@@ -1030,7 +1043,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:iimipm-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270503
 DTEND;VALUE=DATE:20270504
 SUMMARY:IPMAT: Other IIMs & IIFT (IPM via IPMAT Indore score) (IPMAT Indo
@@ -1050,11 +1063,10 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nalsaripm-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20261130
-DTEND;VALUE=DATE:20261201
-SUMMARY:Form opens: NALSAR Hyderabad: 5-year BBA–MBA (IPM) (expected da
- te)
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20261105
+DTEND;VALUE=DATE:20261106
+SUMMARY:Form opens: NALSAR Hyderabad: 5-year BBA–MBA (IPM)
 DESCRIPTION:Official site: https://doms.nalsar.ac.in/5-years-bba-mbaipa/\
  nEligibility: Class 12 with 60% (50% SC/ST) + NMET UG or IPMAT Indore sco
  re (not IPMAT Rohtak or JIPMAT).\nPlanner: https://sourabhbhattacharya.gi
@@ -1070,18 +1082,17 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nalsaripm-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20270520
-DTEND;VALUE=DATE:20270521
-SUMMARY:LAST DATE to apply: NALSAR Hyderabad: 5-year BBA–MBA (IPM) (exp
- ected date)
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270601
+SUMMARY:LAST DATE to apply: NALSAR Hyderabad: 5-year BBA–MBA (IPM)
 DESCRIPTION:In Hyderabad (Shameerpet). 66 seats\, 25% reserved for Telang
- ana residents. 2026 cycle: forms 30 Nov 2025 – 20 May 2026\, NMET UG 14
-  Jun 2026. First-year fee about ₹4.5 lakh. Exit with a BBA after 3 year
- s is allowed.\nOfficial site: https://doms.nalsar.ac.in/5-years-bba-mbaip
- a/\nEligibility: Class 12 with 60% (50% SC/ST) + NMET UG or IPMAT Indore 
- score (not IPMAT Rohtak or JIPMAT).\nPlanner: https://sourabhbhattacharya
- .github.io/SBT/exam-planner/
+ ana residents. 2027 dates are official: apply by 31 May 2027\, NMET UG 20
+  Jun\, results 28 Jun\, classes from 2 Aug. First-year fee about ₹4.5 l
+ akh. Exit with a BBA after 3 years is allowed.\nOfficial site: https://do
+ ms.nalsar.ac.in/5-years-bba-mbaipa/\nEligibility: Class 12 with 60% (50% 
+ SC/ST) + NMET UG or IPMAT Indore score (not IPMAT Rohtak or JIPMAT).\nPla
+ nner: https://sourabhbhattacharya.github.io/SBT/exam-planner/
 URL:https://doms.nalsar.ac.in/5-years-bba-mbaipa/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -1099,11 +1110,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nalsaripm-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20270613
-DTEND;VALUE=DATE:20270614
-SUMMARY:NMET UG: NALSAR Hyderabad: 5-year BBA–MBA (IPM) (NMET UG ~mid-J
- un 2027) (expected date)
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20270620
+DTEND;VALUE=DATE:20270621
+SUMMARY:NMET UG: NALSAR Hyderabad: 5-year BBA–MBA (IPM) (NMET UG 20 Jun
+  2027; results 28 Jun)
 DESCRIPTION:Official site: https://doms.nalsar.ac.in/5-years-bba-mbaipa/\
  nEligibility: Class 12 with 60% (50% SC/ST) + NMET UG or IPMAT Indore sco
  re (not IPMAT Rohtak or JIPMAT).\nPlanner: https://sourabhbhattacharya.gi
@@ -1118,7 +1129,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:iiscbs-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270401
 DTEND;VALUE=DATE:20270402
 SUMMARY:Form opens: IISc Bangalore: BS (Research) (expected date)
@@ -1135,7 +1146,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:iiscbs-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270604
 DTEND;VALUE=DATE:20270605
 SUMMARY:LAST DATE to apply: IISc Bangalore: BS (Research) (expected date)
@@ -1161,7 +1172,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:iiscbs-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270606
 DTEND;VALUE=DATE:20270607
 SUMMARY:IAT: IISc Bangalore: BS (Research) (Uses IAT or JEE Advanced 2027
@@ -1179,7 +1190,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:dost-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:Form opens: DOST Telangana (degree colleges: BA\, BCom\, BSc\, BB
@@ -1198,7 +1209,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:dost-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270507
 DTEND;VALUE=DATE:20270508
 SUMMARY:LAST DATE to apply: DOST Telangana (degree colleges: BA\, BCom\, 
@@ -1228,7 +1239,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:dost-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270515
 DTEND;VALUE=DATE:20270516
 SUMMARY:ALLOTMENT: DOST Telangana (degree colleges: BA\, BCom\, BSc\, BBA
@@ -1247,7 +1258,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mahindra-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261101
 DTEND;VALUE=DATE:20261102
 SUMMARY:Form opens: Mahindra University (Hyderabad) (expected date)
@@ -1264,7 +1275,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mahindra-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270709
 DTEND;VALUE=DATE:20270710
 SUMMARY:LAST DATE to apply: Mahindra University (Hyderabad) (expected dat
@@ -1289,7 +1300,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:plaksha-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261114
 DTEND;VALUE=DATE:20261115
 SUMMARY:Form opens: Plaksha University (Mohali): B.Tech
@@ -1307,7 +1318,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:plaksha-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:LAST DATE to apply: Plaksha University (Mohali): B.Tech
@@ -1333,7 +1344,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:plaksha-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:DECISIONS: Plaksha University (Mohali): B.Tech (Round 1 interview
@@ -1351,7 +1362,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:jamia-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
 SUMMARY:Form opens: Jamia Millia Islamia (New Delhi) (expected date)
@@ -1368,7 +1379,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:jamia-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
 SUMMARY:LAST DATE to apply: Jamia Millia Islamia (New Delhi) (expected da
@@ -1394,7 +1405,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:jamia-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270426
 DTEND;VALUE=DATE:20270427
 SUMMARY:EXAM: Jamia Millia Islamia (New Delhi) (JMI tests from ~late Apr 
@@ -1412,7 +1423,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:amu-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Form opens: Aligarh Muslim University (AMU) (expected date)
@@ -1429,7 +1440,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:amu-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:LAST DATE to apply: Aligarh Muslim University (AMU) (expected dat
@@ -1454,7 +1465,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:amu-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270412
 DTEND;VALUE=DATE:20270413
 SUMMARY:EXAM: Aligarh Muslim University (AMU) (UG tests ~mid-Apr – earl
@@ -1472,7 +1483,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:seed-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20260806
 DTEND;VALUE=DATE:20260807
 SUMMARY:Form opens: SEED 2027 (Symbiosis Design) (expected date)
@@ -1489,7 +1500,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:seed-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:LAST DATE to apply: SEED 2027 (Symbiosis Design) (expected date)
@@ -1514,7 +1525,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:seed-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:EXAM: SEED 2027 (Symbiosis Design) (~2nd week of Jan 2027 (round 
@@ -1532,7 +1543,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:bitsdat-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261015
 DTEND;VALUE=DATE:20261016
 SUMMARY:Form opens: BITSDAT 2027 (BITS Design School)
@@ -1549,7 +1560,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:bitsdat-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:LAST DATE to apply: BITSDAT 2027 (BITS Design School)
@@ -1575,7 +1586,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:bitsdat-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270329
 DTEND;VALUE=DATE:20270330
 SUMMARY:EXAM: BITSDAT 2027 (BITS Design School) (29 Mar – 5 Apr 2027)
@@ -1592,7 +1603,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:harvard-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20260801
 DTEND;VALUE=DATE:20260802
 SUMMARY:Form opens: Harvard University
@@ -1611,7 +1622,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:harvard-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:LAST DATE to apply: Harvard University
@@ -1638,7 +1649,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:harvard-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:DECISIONS: Harvard University (By end of March 2027) (expected da
@@ -1658,7 +1669,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:yale-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20260801
 DTEND;VALUE=DATE:20260802
 SUMMARY:Form opens: Yale University
@@ -1676,7 +1687,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:yale-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:LAST DATE to apply: Yale University
@@ -1703,7 +1714,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:yale-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270327
 DTEND;VALUE=DATE:20270328
 SUMMARY:DECISIONS: Yale University (Late March 2027) (expected date)
@@ -1721,7 +1732,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:princeton-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20260801
 DTEND;VALUE=DATE:20260802
 SUMMARY:Form opens: Princeton University
@@ -1739,7 +1750,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:princeton-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:LAST DATE to apply: Princeton University
@@ -1766,7 +1777,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:princeton-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270327
 DTEND;VALUE=DATE:20270328
 SUMMARY:DECISIONS: Princeton University (Late March 2027) (expected date)
@@ -1784,7 +1795,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:columbia-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20260801
 DTEND;VALUE=DATE:20260802
 SUMMARY:Form opens: Columbia University
@@ -1803,7 +1814,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:columbia-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:LAST DATE to apply: Columbia University
@@ -1830,7 +1841,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:columbia-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270327
 DTEND;VALUE=DATE:20270328
 SUMMARY:DECISIONS: Columbia University (Late March 2027) (expected date)
@@ -1849,7 +1860,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:penn-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20260801
 DTEND;VALUE=DATE:20260802
 SUMMARY:Form opens: University of Pennsylvania (incl. Wharton)
@@ -1868,7 +1879,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:penn-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:LAST DATE to apply: University of Pennsylvania (incl. Wharton)
@@ -1897,7 +1908,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:penn-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270401
 DTEND;VALUE=DATE:20270402
 SUMMARY:DECISIONS: University of Pennsylvania (incl. Wharton) (April 2027
@@ -1917,7 +1928,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:brown-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20260801
 DTEND;VALUE=DATE:20260802
 SUMMARY:Form opens: Brown University
@@ -1935,7 +1946,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:brown-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:LAST DATE to apply: Brown University
@@ -1962,7 +1973,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:brown-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270401
 DTEND;VALUE=DATE:20270402
 SUMMARY:DECISIONS: Brown University (By early April 2027) (expected date)
@@ -1980,7 +1991,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:dartmouth-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20260801
 DTEND;VALUE=DATE:20260802
 SUMMARY:Form opens: Dartmouth College
@@ -1998,7 +2009,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:dartmouth-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:LAST DATE to apply: Dartmouth College
@@ -2025,7 +2036,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:dartmouth-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:DECISIONS: Dartmouth College (Late March – early April 2027) (e
@@ -2044,7 +2055,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:cornell-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20260801
 DTEND;VALUE=DATE:20260802
 SUMMARY:Form opens: Cornell University
@@ -2062,7 +2073,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:cornell-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:LAST DATE to apply: Cornell University
@@ -2089,7 +2100,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:cornell-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270327
 DTEND;VALUE=DATE:20270328
 SUMMARY:DECISIONS: Cornell University (Late March 2027) (expected date)
@@ -2107,7 +2118,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:jgls-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20260801
 DTEND;VALUE=DATE:20260802
 SUMMARY:Form opens: LNAT for Jindal Global Law School
@@ -2124,7 +2135,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:jgls-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
 SUMMARY:LAST DATE to apply: LNAT for Jindal Global Law School
@@ -2151,7 +2162,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:jgls-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270125
 DTEND;VALUE=DATE:20270126
 SUMMARY:TEST: LNAT for Jindal Global Law School (Book a slot\, 1 Sep 2026
@@ -2169,10 +2180,10 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:culee-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261030
 DTEND;VALUE=DATE:20261031
-SUMMARY:Form opens: Christ University Law (CULEE 2027) (expected date)
+SUMMARY:Form opens: Christ University Law (CULEE 2027)
 DESCRIPTION:Official site: https://christuniversity.in\nEligibility: Clas
  s 12 in any stream (see Christ University's page for minimum marks).\nPla
  nner: https://sourabhbhattacharya.github.io/SBT/exam-planner/
@@ -2186,16 +2197,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:culee-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20261130
-DTEND;VALUE=DATE:20261201
-SUMMARY:LAST DATE to apply: Christ University Law (CULEE 2027) (expected 
- date)
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20261125
+DTEND;VALUE=DATE:20261126
+SUMMARY:LAST DATE to apply: Christ University Law (CULEE 2027)
 DESCRIPTION:BA LLB and BBA LLB at Christ campuses (Bengaluru\, Pune\, Del
- hi NCR). Dates projected from the 2026 cycle; 2026 fee was ₹8\,000.\nOf
- ficial site: https://christuniversity.in\nEligibility: Class 12 in any st
- ream (see Christ University's page for minimum marks).\nPlanner: https://
- sourabhbhattacharya.github.io/SBT/exam-planner/
+ hi NCR). Session 1 applications closed 25 Nov; final selection list 21 De
+ c 2026. Later sessions (Apr–May 2027) not yet confirmed. 2026 fee was 
+ ₹8\,000.\nOfficial site: https://christuniversity.in\nEligibility: Clas
+ s 12 in any stream (see Christ University's page for minimum marks).\nPla
+ nner: https://sourabhbhattacharya.github.io/SBT/exam-planner/
 URL:https://christuniversity.in
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -2213,11 +2224,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:culee-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20261207
-DTEND;VALUE=DATE:20261208
-SUMMARY:EXAM: Christ University Law (CULEE 2027) (Session 1 ~7 Dec 2026; 
- more sessions Apr & May 2027) (expected date)
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:EXAM: Christ University Law (CULEE 2027) (Session 1: 5 Dec 2026\,
+  7 pm (online); skill assessment and interview 11–13 Dec)
 DESCRIPTION:Official site: https://christuniversity.in\nEligibility: Clas
  s 12 in any stream (see Christ University's page for minimum marks).\nPla
  nner: https://sourabhbhattacharya.github.io/SBT/exam-planner/
@@ -2231,10 +2242,10 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nmimslat-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20270125
-DTEND;VALUE=DATE:20270126
-SUMMARY:Form opens: NMIMS LAT 2027 (Law) (expected date)
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:Form opens: NMIMS LAT 2027 (Law)
 DESCRIPTION:Official site: https://npat.nmims.edu\nEligibility: Class 12 
  in any stream (check minimum marks per programme).\nPlanner: https://sour
  abhbhattacharya.github.io/SBT/exam-planner/
@@ -2248,14 +2259,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nmimslat-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20270520
-DTEND;VALUE=DATE:20270521
-SUMMARY:LAST DATE to apply: NMIMS LAT 2027 (Law) (expected date)
-DESCRIPTION:BA LLB and BBA LLB at NMIMS's Kirit P. Mehta School of Law ca
- mpuses.\nOfficial site: https://npat.nmims.edu\nEligibility: Class 12 in 
- any stream (check minimum marks per programme).\nPlanner: https://sourabh
- bhattacharya.github.io/SBT/exam-planner/
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:LAST DATE to apply: NMIMS LAT 2027 (Law)
+DESCRIPTION:Registration open since 30 Nov 2026. Phase 1: apply by 15 Feb
+  2027; Phase 2: apply by 30 Mar. NLAT: 150 questions\, 120 min\, no negat
+ ive marking\, ₹2\,000 per attempt. BA LLB and BBA LLB at NMIMS's Kirit 
+ P. Mehta School of Law campuses.\nOfficial site: https://npat.nmims.edu\n
+ Eligibility: Class 12 in any stream (check minimum marks per programme).\
+ nPlanner: https://sourabhbhattacharya.github.io/SBT/exam-planner/
 URL:https://npat.nmims.edu
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -2271,11 +2284,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nmimslat-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20270215
-DTEND;VALUE=DATE:20270216
-SUMMARY:EXAM: NMIMS LAT 2027 (Law) (Test windows Feb – May 2027) (expec
- ted date)
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:EXAM: NMIMS LAT 2027 (Law) (Phase 1 Mar 2027; Phase 2 Apr–May 2
+ 027) (expected date)
 DESCRIPTION:Official site: https://npat.nmims.edu\nEligibility: Class 12 
  in any stream (check minimum marks per programme).\nPlanner: https://sour
  abhbhattacharya.github.io/SBT/exam-planner/
@@ -2289,7 +2302,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mhcetlaw-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Form opens: MH CET Law 2027 (5-year LLB) (expected date)
@@ -2306,7 +2319,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mhcetlaw-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270210
 DTEND;VALUE=DATE:20270211
 SUMMARY:LAST DATE to apply: MH CET Law 2027 (5-year LLB) (expected date)
@@ -2331,7 +2344,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mhcetlaw-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270405
 DTEND;VALUE=DATE:20270406
 SUMMARY:EXAM: MH CET Law 2027 (5-year LLB) (April 2027) (expected date)
@@ -2348,7 +2361,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:aplawcet-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270210
 DTEND;VALUE=DATE:20270211
 SUMMARY:Form opens: AP LAWCET 2027 (5-year LLB) (expected date)
@@ -2365,7 +2378,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:aplawcet-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:LAST DATE to apply: AP LAWCET 2027 (5-year LLB) (expected date)
@@ -2388,7 +2401,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:aplawcet-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270520
 DTEND;VALUE=DATE:20270521
 SUMMARY:EXAM: AP LAWCET 2027 (5-year LLB) (May 2027) (expected date)
@@ -2405,7 +2418,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:hk-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20260923
 DTEND;VALUE=DATE:20260924
 SUMMARY:Form opens: Hong Kong: HKU & HKUST (Sept 2027)
@@ -2424,17 +2437,18 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:hk-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20261125
-DTEND;VALUE=DATE:20261126
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
 SUMMARY:LAST DATE to apply: Hong Kong: HKU & HKUST (Sept 2027)
-DESCRIPTION:25 Nov 2026 (noon HK time) is the first-round deadline at HKU
-  and HKUST's priority deadline; both keep accepting later applications (H
- KU to 25 Aug 2027) but early applicants get offers first. HKU fee HK$780.
- \nOfficial site: https://admissions.hku.hk/apply/international-qualificat
- ions\nEligibility: Class 12 (CBSE/ISC/state board) with strong results; E
- nglish proficiency (IELTS/TOEFL or high Class 12 English\, per programme)
- .\nPlanner: https://sourabhbhattacharya.github.io/SBT/exam-planner/
+DESCRIPTION:The first-round / priority deadline (25 Nov 2026) has passed.
+  HKUST now takes rolling applications until 30 Jun 2027; HKU until 25 Aug
+  2027 (noon HK time)\, assessed on a rolling basis as places fill\, so ap
+ ply early. Offers from Dec 2026. HKU fee HK$780.\nOfficial site: https://
+ admissions.hku.hk/apply/international-qualifications\nEligibility: Class 
+ 12 (CBSE/ISC/state board) with strong results; English proficiency (IELTS
+ /TOEFL or high Class 12 English\, per programme).\nPlanner: https://soura
+ bhbhattacharya.github.io/SBT/exam-planner/
 URL:https://admissions.hku.hk/apply/international-qualifications
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -2452,7 +2466,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:hk-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:DECISIONS: Hong Kong: HKU & HKUST (Sept 2027) (From Dec 2026) (ex
@@ -2472,10 +2486,10 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sat-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20260601
 DTEND;VALUE=DATE:20260602
-SUMMARY:Form opens: SAT (Dec 2026 sitting)
+SUMMARY:Form opens: SAT (Mar 2027 sitting)
 DESCRIPTION:Official site: https://satsuite.collegeboard.org/sat/dates-de
  adlines\nEligibility: Open to anyone; taken at centres across India inclu
  ding Hyderabad.\nPlanner: https://sourabhbhattacharya.github.io/SBT/exam-
@@ -2484,43 +2498,44 @@ URL:https://satsuite.collegeboard.org/sat/dates-deadlines
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:SAT (Dec 2026 sitting) application opens tomorrow
+DESCRIPTION:SAT (Mar 2027 sitting) application opens tomorrow
 TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sat-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20261124
-DTEND;VALUE=DATE:20261125
-SUMMARY:LAST DATE to apply: SAT (Dec 2026 sitting)
-DESCRIPTION:Regular deadline passed on 20 Nov; late registration (US$38 l
- ate fee) until 24 Nov. Scores out 18 Dec. Later sittings: 6 Mar 2027 (reg
- ister by 19 Feb)\, 1 May (16 Apr)\, 5 Jun 2027 (21 May). December is the 
- last sitting most US regular-decision deadlines accept. Also used by some
-  Indian private universities.\nOfficial site: https://satsuite.collegeboa
- rd.org/sat/dates-deadlines\nEligibility: Open to anyone; taken at centres
-  across India including Hyderabad.\nPlanner: https://sourabhbhattacharya.
- github.io/SBT/exam-planner/
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270224
+SUMMARY:LAST DATE to apply: SAT (Mar 2027 sitting)
+DESCRIPTION:Registration is open now: regular deadline 19 Feb 2027\, late
+  registration until 23 Feb. Later sittings: 1 May (register by 16 Apr\, l
+ ate 20 Apr) and 5 Jun 2027 (21 May\, late 25 May). The 5 Dec 2026 sitting
+  is done (scores out 18 Dec). Most US regular-decision deadlines have pas
+ sed for March scores\, but they still help for UK\, Singapore\, Hong Kong
+  and some Indian private universities.\nOfficial site: https://satsuite.c
+ ollegeboard.org/sat/dates-deadlines\nEligibility: Open to anyone; taken a
+ t centres across India including Hyderabad.\nPlanner: https://sourabhbhat
+ tacharya.github.io/SBT/exam-planner/
 URL:https://satsuite.collegeboard.org/sat/dates-deadlines
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:SAT (Dec 2026 sitting): application closes in 7 days
+DESCRIPTION:SAT (Mar 2027 sitting): application closes in 7 days
 TRIGGER:-P6DT15H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:SAT (Dec 2026 sitting): application closes TOMORROW
+DESCRIPTION:SAT (Mar 2027 sitting): application closes TOMORROW
 TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sat-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:TEST: SAT (Dec 2026 sitting) (5 Dec 2026)
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:TEST: SAT (Mar 2027 sitting) (6 Mar 2027)
 DESCRIPTION:Official site: https://satsuite.collegeboard.org/sat/dates-de
  adlines\nEligibility: Open to anyone; taken at centres across India inclu
  ding Hyderabad.\nPlanner: https://sourabhbhattacharya.github.io/SBT/exam-
@@ -2529,16 +2544,16 @@ URL:https://satsuite.collegeboard.org/sat/dates-deadlines
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:SAT (Dec 2026 sitting): test in 3 days
+DESCRIPTION:SAT (Mar 2027 sitting): test in 3 days
 TRIGGER:-P2DT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:act-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20260601
 DTEND;VALUE=DATE:20260602
-SUMMARY:Form opens: ACT (Dec 2026 international)
+SUMMARY:Form opens: ACT (Feb 2027 international)
 DESCRIPTION:Official site: https://global.act.org\nEligibility: Open to a
  nyone; computer-based at international test centres.\nPlanner: https://so
  urabhbhattacharya.github.io/SBT/exam-planner/
@@ -2546,41 +2561,42 @@ URL:https://global.act.org
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:ACT (Dec 2026 international) application opens tomorrow
+DESCRIPTION:ACT (Feb 2027 international) application opens tomorrow
 TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:act-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20261127
-DTEND;VALUE=DATE:20261128
-SUMMARY:LAST DATE to apply: ACT (Dec 2026 international)
-DESCRIPTION:Regular deadline (13 Nov) has passed; register with the late 
- fee by 27 Nov. Next international dates: 12–13 Feb 2027 (register by 15
-  Jan)\, 2–3 Apr (5 Mar)\, 11–12 Jun 2027 (14 May).\nOfficial site: ht
- tps://global.act.org\nEligibility: Open to anyone; computer-based at inte
- rnational test centres.\nPlanner: https://sourabhbhattacharya.github.io/S
- BT/exam-planner/
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:LAST DATE to apply: ACT (Feb 2027 international)
+DESCRIPTION:Registration for the 11–12 Dec 2026 sitting has closed. For
+  12–13 Feb 2027: regular deadline 15 Jan\, late deadline (and photo upl
+ oad) 29 Jan. Later international dates: 2–3 Apr (register by 5 Mar\, la
+ te 19 Mar)\, 11–12 Jun (14 May\, late 28 May)\, 9–10 Jul 2027 (11 Jun
+ \, late 25 Jun).\nOfficial site: https://global.act.org\nEligibility: Ope
+ n to anyone; computer-based at international test centres.\nPlanner: http
+ s://sourabhbhattacharya.github.io/SBT/exam-planner/
 URL:https://global.act.org
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:ACT (Dec 2026 international): application closes in 7 days
+DESCRIPTION:ACT (Feb 2027 international): application closes in 7 days
 TRIGGER:-P6DT15H
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:ACT (Dec 2026 international): application closes TOMORROW
+DESCRIPTION:ACT (Feb 2027 international): application closes TOMORROW
 TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:act-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-SUMMARY:TEST: ACT (Dec 2026 international) (11–12 Dec 2026)
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:TEST: ACT (Feb 2027 international) (12–13 Feb 2027)
 DESCRIPTION:Official site: https://global.act.org\nEligibility: Open to a
  nyone; computer-based at international test centres.\nPlanner: https://so
  urabhbhattacharya.github.io/SBT/exam-planner/
@@ -2588,13 +2604,13 @@ URL:https://global.act.org
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:ACT (Dec 2026 international): test in 3 days
+DESCRIPTION:ACT (Feb 2027 international): test in 3 days
 TRIGGER:-P2DT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:commonapp-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20260801
 DTEND;VALUE=DATE:20260802
 SUMMARY:Form opens: USA: Common App (Fall 2027) (expected date)
@@ -2612,7 +2628,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:commonapp-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:LAST DATE to apply: USA: Common App (Fall 2027) (expected date)
@@ -2639,7 +2655,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:commonapp-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270401
 DTEND;VALUE=DATE:20270402
 SUMMARY:DECISIONS: USA: Common App (Fall 2027) (Mar – Apr 2027) (expect
@@ -2658,7 +2674,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ucas-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20260512
 DTEND;VALUE=DATE:20260513
 SUMMARY:Form opens: UK: UCAS (Sept 2027 entry)
@@ -2677,7 +2693,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ucas-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:LAST DATE to apply: UK: UCAS (Sept 2027 entry)
@@ -2704,7 +2720,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ucas-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270512
 DTEND;VALUE=DATE:20270513
 SUMMARY:DECISIONS: UK: UCAS (Sept 2027 entry) (By ~12 May 2027) (expected
@@ -2724,7 +2740,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:canada-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261001
 DTEND;VALUE=DATE:20261002
 SUMMARY:Form opens: Canada (Fall 2027) (expected date)
@@ -2742,7 +2758,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:canada-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:LAST DATE to apply: Canada (Fall 2027) (expected date)
@@ -2768,7 +2784,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:canada-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:DECISIONS: Canada (Fall 2027) (Feb – May 2027) (expected date)
@@ -2786,10 +2802,10 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ntu-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261015
 DTEND;VALUE=DATE:20261016
-SUMMARY:Form opens: Singapore: NTU (Aug 2027) (expected date)
+SUMMARY:Form opens: Singapore: NTU (Aug 2027)
 DESCRIPTION:Official site: https://www.ntu.edu.sg/admissions/undergraduat
  e\nEligibility: Indian Class 12 (CBSE/ISC; appearing students apply with 
  predicted/Class 10 & 11 results); subject prerequisites per programme.\nP
@@ -2804,17 +2820,18 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ntu-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20270120
-DTEND;VALUE=DATE:20270121
-SUMMARY:LAST DATE to apply: Singapore: NTU (Aug 2027) (expected date)
-DESCRIPTION:Window projected from the 2026 cycle (15 Oct – 20 Jan). The
-  Singapore Ministry of Education Tuition Grant lowers fees in return for 
- a 3-year work commitment in Singapore.\nOfficial site: https://www.ntu.ed
- u.sg/admissions/undergraduate\nEligibility: Indian Class 12 (CBSE/ISC; ap
- pearing students apply with predicted/Class 10 & 11 results); subject pre
- requisites per programme.\nPlanner: https://sourabhbhattacharya.github.io
- /SBT/exam-planner/
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20270319
+DTEND;VALUE=DATE:20270320
+SUMMARY:LAST DATE to apply: Singapore: NTU (Aug 2027)
+DESCRIPTION:Official window for India Standard 12: 15 Oct 2026 – 19 Mar
+  2027 (open now); documents due within 3 days after closing. Outcome expe
+ cted end of July 2027. The Singapore Ministry of Education Tuition Grant 
+ lowers fees in return for a 3-year work commitment in Singapore.\nOfficia
+ l site: https://www.ntu.edu.sg/admissions/undergraduate\nEligibility: Ind
+ ian Class 12 (CBSE/ISC; appearing students apply with predicted/Class 10 
+ & 11 results); subject prerequisites per programme.\nPlanner: https://sou
+ rabhbhattacharya.github.io/SBT/exam-planner/
 URL:https://www.ntu.edu.sg/admissions/undergraduate
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -2830,11 +2847,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ntu-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20270515
-DTEND;VALUE=DATE:20270516
-SUMMARY:DECISIONS: Singapore: NTU (Aug 2027) (Apr – Jun 2027) (expected
-  date)
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:DECISIONS: Singapore: NTU (Aug 2027) (End Jul 2027) (expected dat
+ e)
 DESCRIPTION:Official site: https://www.ntu.edu.sg/admissions/undergraduat
  e\nEligibility: Indian Class 12 (CBSE/ISC; appearing students apply with 
  predicted/Class 10 & 11 results); subject prerequisites per programme.\nP
@@ -2849,10 +2866,10 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nus-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20261203
-DTEND;VALUE=DATE:20261204
-SUMMARY:Form opens: Singapore: NUS (Aug 2027) (expected date)
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:Form opens: Singapore: NUS (Aug 2027)
 DESCRIPTION:Official site: https://www.nus.edu.sg/oam\nEligibility: India
  n Standard 12 (CBSE/ISC) applicants who sit the exam in 2027 can apply; p
  rogramme prerequisites apply (e.g. Maths for engineering).\nPlanner: http
@@ -2867,16 +2884,19 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nus-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20270223
-DTEND;VALUE=DATE:20270224
-SUMMARY:LAST DATE to apply: Singapore: NUS (Aug 2027) (expected date)
-DESCRIPTION:Window projected from the 2026 cycle (3 Dec – 23 Feb). Scho
- larships close around mid-March. Tuition Grant available with a 3-year wo
- rk commitment in Singapore.\nOfficial site: https://www.nus.edu.sg/oam\nE
- ligibility: Indian Standard 12 (CBSE/ISC) applicants who sit the exam in 
- 2027 can apply; programme prerequisites apply (e.g. Maths for engineering
- ).\nPlanner: https://sourabhbhattacharya.github.io/SBT/exam-planner/
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20270217
+DTEND;VALUE=DATE:20270218
+SUMMARY:LAST DATE to apply: Singapore: NUS (Aug 2027)
+DESCRIPTION:Official window for Indian Class 12 (CBSE/ISC and other inter
+ national qualifications): 16 Dec 2026 – 17 Feb 2027. Upload final Class
+  12 results within 3 days of release. Outcomes released mid-May to end-Ju
+ ly. Scholarships close around mid-March. Tuition Grant available with a 3
+ -year work commitment in Singapore.\nOfficial site: https://www.nus.edu.s
+ g/oam\nEligibility: Indian Standard 12 (CBSE/ISC) applicants who sit the 
+ exam in 2027 can apply; programme prerequisites apply (e.g. Maths for eng
+ ineering).\nPlanner: https://sourabhbhattacharya.github.io/SBT/exam-plann
+ er/
 URL:https://www.nus.edu.sg/oam
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -2892,7 +2912,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nus-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270701
 DTEND;VALUE=DATE:20270702
 SUMMARY:DECISIONS: Singapore: NUS (Aug 2027) (By July 2027) (expected dat
@@ -2911,7 +2931,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:germany-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:Form opens: Germany (Winter semester 2027) (expected date)
@@ -2931,7 +2951,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:germany-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270715
 DTEND;VALUE=DATE:20270716
 SUMMARY:LAST DATE to apply: Germany (Winter semester 2027) (expected date
@@ -2960,7 +2980,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:germany-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270831
 DTEND;VALUE=DATE:20270901
 SUMMARY:DECISIONS: Germany (Winter semester 2027) (Aug – Sep 2027) (exp
@@ -2981,7 +3001,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ailet-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20260807
 DTEND;VALUE=DATE:20260808
 SUMMARY:Form opens: AILET 2027
@@ -2999,7 +3019,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ailet-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261110
 DTEND;VALUE=DATE:20261111
 SUMMARY:LAST DATE to apply: AILET 2027
@@ -3023,7 +3043,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ailet-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:EXAM: AILET 2027 (13 Dec 2026\, 2–4 pm)
@@ -3041,7 +3061,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nid-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20260910
 DTEND;VALUE=DATE:20260911
 SUMMARY:Form opens: NID DAT 2027 (B.Des)
@@ -3059,15 +3079,17 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nid-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20261130
-DTEND;VALUE=DATE:20261201
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
 SUMMARY:LAST DATE to apply: NID DAT 2027 (B.Des)
-DESCRIPTION:NID campuses include Ahmedabad and NID Andhra Pradesh (Vijaya
- wada). Correction window 1–3 Dec 2026.\nOfficial site: https://admissio
- ns.nid.edu\nEligibility: Class 12 in any stream (passed or appearing); up
- per age limit applies\, check the admissions handbook.\nPlanner: https://
- sourabhbhattacharya.github.io/SBT/exam-planner/
+DESCRIPTION:Deadline was extended to 1 Dec 2026 (2 pm); correction window
+  to 3 Dec. Prelims admit card ~10 Dec; prelims result expected ~16 Mar 20
+ 27. NID campuses include Ahmedabad and NID Andhra Pradesh (Vijayawada).\n
+ Official site: https://admissions.nid.edu\nEligibility: Class 12 in any s
+ tream (passed or appearing); upper age limit applies\, check the admissio
+ ns handbook.\nPlanner: https://sourabhbhattacharya.github.io/SBT/exam-pla
+ nner/
 URL:https://admissions.nid.edu
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -3083,7 +3105,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nid-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:EXAM: NID DAT 2027 (B.Des) (Prelims 20 Dec 2026; Mains Apr–May 
@@ -3102,7 +3124,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:slat-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20260821
 DTEND;VALUE=DATE:20260822
 SUMMARY:Form opens: SLAT 2027 (Symbiosis Law)
@@ -3119,7 +3141,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:slat-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:LAST DATE to apply: SLAT 2027 (Symbiosis Law)
@@ -3142,7 +3164,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:slat-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:EXAM: SLAT 2027 (Symbiosis Law) (Test 1: 19 Dec · Test 2: 26 Dec
@@ -3160,7 +3182,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:cafound-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20260902
 DTEND;VALUE=DATE:20260903
 SUMMARY:Form opens: CA Foundation (May 2027 attempt) (expected date)
@@ -3178,7 +3200,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:cafound-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:LAST DATE to apply: CA Foundation (May 2027 attempt) (expected da
@@ -3206,7 +3228,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:cafound-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270515
 DTEND;VALUE=DATE:20270516
 SUMMARY:EXAM: CA Foundation (May 2027 attempt) (mid-May 2027 (expected)) 
@@ -3225,7 +3247,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nchm-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:Form opens: NCHM JEE 2027 (expected date)
@@ -3242,7 +3264,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nchm-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
 SUMMARY:LAST DATE to apply: NCHM JEE 2027 (expected date)
@@ -3265,7 +3287,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nchm-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270425
 DTEND;VALUE=DATE:20270426
 SUMMARY:EXAM: NCHM JEE 2027 (April 2027) (expected date)
@@ -3282,10 +3304,10 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:npat-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20270125
-DTEND;VALUE=DATE:20270126
-SUMMARY:Form opens: NMIMS NPAT 2027 (expected date)
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:Form opens: NMIMS NPAT 2027
 DESCRIPTION:Official site: https://npat.nmims.edu\nEligibility: Class 12 
  in any stream; most programmes need 50% or more (check per programme).\nP
  lanner: https://sourabhbhattacharya.github.io/SBT/exam-planner/
@@ -3299,15 +3321,18 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:npat-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20270520
-DTEND;VALUE=DATE:20270521
-SUMMARY:LAST DATE to apply: NMIMS NPAT 2027 (expected date)
-DESCRIPTION:BBA\, B.Com\, B.Sc Finance\, Economics\, Liberal Arts at NMIM
- S campuses including Hyderabad. You book your own test slot.\nOfficial si
- te: https://npat.nmims.edu\nEligibility: Class 12 in any stream; most pro
- grammes need 50% or more (check per programme).\nPlanner: https://sourabh
- bhattacharya.github.io/SBT/exam-planner/
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:LAST DATE to apply: NMIMS NPAT 2027
+DESCRIPTION:Registration open since 30 Nov 2026. Phase 1: apply by 15 Feb
+  2027\, tests in March; Phase 2: apply 16 Feb – 30 Mar\, tests Apr–Ma
+ y. New pattern: 120 questions (Quant 60\, Logical 40\, Verbal 20)\, 100 m
+ in\, no negative marking. Fee ₹2\,000 (₹1\,000 per extra school). BBA
+ \, B.Com\, B.Sc Finance\, Economics\, Liberal Arts at NMIMS campuses incl
+ uding Hyderabad.\nOfficial site: https://npat.nmims.edu\nEligibility: Cla
+ ss 12 in any stream; most programmes need 50% or more (check per programm
+ e).\nPlanner: https://sourabhbhattacharya.github.io/SBT/exam-planner/
 URL:https://npat.nmims.edu
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -3323,11 +3348,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:npat-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20270215
-DTEND;VALUE=DATE:20270216
-SUMMARY:EXAM: NMIMS NPAT 2027 (Test window Feb – Jun 2027) (expected da
- te)
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:EXAM: NMIMS NPAT 2027 (Phase 1 from 6 Mar 2027; Phase 2 Apr–May
+  2027 (up to 3 attempts)) (expected date)
 DESCRIPTION:Official site: https://npat.nmims.edu\nEligibility: Class 12 
  in any stream; most programmes need 50% or more (check per programme).\nP
  lanner: https://sourabhbhattacharya.github.io/SBT/exam-planner/
@@ -3341,7 +3366,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ncet-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270210
 DTEND;VALUE=DATE:20270211
 SUMMARY:Form opens: NCET 2027 (ITEP) (expected date)
@@ -3358,7 +3383,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ncet-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270312
 DTEND;VALUE=DATE:20270313
 SUMMARY:LAST DATE to apply: NCET 2027 (ITEP) (expected date)
@@ -3382,7 +3407,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ncet-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270420
 DTEND;VALUE=DATE:20270421
 SUMMARY:EXAM: NCET 2027 (ITEP) (April 2027) (expected date)
@@ -3399,7 +3424,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:set-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Form opens: Symbiosis SET 2027 (expected date)
@@ -3416,7 +3441,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:set-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:LAST DATE to apply: Symbiosis SET 2027 (expected date)
@@ -3440,7 +3465,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:set-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270508
 DTEND;VALUE=DATE:20270509
 SUMMARY:EXAM: Symbiosis SET 2027 (May 2027 (two test dates)) (expected da
@@ -3458,7 +3483,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tglaw-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270215
 DTEND;VALUE=DATE:20270216
 SUMMARY:Form opens: TG LAWCET 2027 (5-year LLB) (expected date)
@@ -3475,7 +3500,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tglaw-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270401
 DTEND;VALUE=DATE:20270402
 SUMMARY:LAST DATE to apply: TG LAWCET 2027 (5-year LLB) (expected date)
@@ -3498,7 +3523,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tglaw-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270518
 DTEND;VALUE=DATE:20270519
 SUMMARY:EXAM: TG LAWCET 2027 (5-year LLB) (May 2027) (expected date)
@@ -3515,7 +3540,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:jipmat-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
 SUMMARY:Form opens: JIPMAT 2027 (IIM Jammu\, IIM Bodh Gaya) (expected dat
@@ -3534,7 +3559,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:jipmat-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270420
 DTEND;VALUE=DATE:20270421
 SUMMARY:LAST DATE to apply: JIPMAT 2027 (IIM Jammu\, IIM Bodh Gaya) (expe
@@ -3560,7 +3585,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:jipmat-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270605
 DTEND;VALUE=DATE:20270606
 SUMMARY:EXAM: JIPMAT 2027 (IIM Jammu\, IIM Bodh Gaya) (early June 2027) (
@@ -3578,7 +3603,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:uceed-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261001
 DTEND;VALUE=DATE:20261002
 SUMMARY:Form opens: UCEED (IIT design)
@@ -3595,7 +3620,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:uceed-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261106
 DTEND;VALUE=DATE:20261107
 SUMMARY:LAST DATE to apply: UCEED (IIT design)
@@ -3618,7 +3643,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:uceed-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:EXAM: UCEED (IIT design) (17 Jan 2027)
@@ -3635,7 +3660,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:jeem1-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261024
 DTEND;VALUE=DATE:20261025
 SUMMARY:Form opens: JEE Main 2027 · Session 1
@@ -3654,7 +3679,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:jeem1-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261122
 DTEND;VALUE=DATE:20261123
 SUMMARY:LAST DATE to apply: JEE Main 2027 · Session 1
@@ -3680,7 +3705,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:jeem1-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:EXAM: JEE Main 2027 · Session 1 (20–24 & 28 Jan 2027)
@@ -3699,7 +3724,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:clat-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20260803
 DTEND;VALUE=DATE:20260804
 SUMMARY:Form opens: CLAT 2027
@@ -3716,7 +3741,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:clat-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261107
 DTEND;VALUE=DATE:20261108
 SUMMARY:LAST DATE to apply: CLAT 2027
@@ -3741,7 +3766,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:clat-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261206
 DTEND;VALUE=DATE:20261207
 SUMMARY:EXAM: CLAT 2027 (6 Dec 2026)
@@ -3758,7 +3783,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nda1-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261202
 DTEND;VALUE=DATE:20261203
 SUMMARY:Form opens: NDA & NA (I) 2027
@@ -3777,16 +3802,17 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nda1-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:LAST DATE to apply: NDA & NA (I) 2027
-DESCRIPTION:Dates from the UPSC Annual Calendar 2027. Commerce\, arts and
-  biology students can apply for the Army wing.\nOfficial site: https://up
- sconline.nic.in\nEligibility: Unmarried men and women\, born roughly 2 Ju
- l 2008 – 1 Jul 2011 (confirm in notice). Army wing: any stream. Air For
- ce / Navy / Naval Academy: Class 12 with Physics\, Chemistry\, Maths.\nPl
- anner: https://sourabhbhattacharya.github.io/SBT/exam-planner/
+DESCRIPTION:UPSC notification out 2 Dec 2026 (394 vacancies); apply on up
+ sconline.nic.in by 22 Dec\, 6 pm. Commerce\, arts and biology students ca
+ n apply for the Army wing.\nOfficial site: https://upsconline.nic.in\nEli
+ gibility: Unmarried men and women\, born roughly 2 Jul 2008 – 1 Jul 201
+ 1 (confirm in notice). Army wing: any stream. Air Force / Navy / Naval Ac
+ ademy: Class 12 with Physics\, Chemistry\, Maths.\nPlanner: https://soura
+ bhbhattacharya.github.io/SBT/exam-planner/
 URL:https://upsconline.nic.in
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -3802,7 +3828,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nda1-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270411
 DTEND;VALUE=DATE:20270412
 SUMMARY:EXAM: NDA & NA (I) 2027 (11 Apr 2027)
@@ -3821,7 +3847,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nift-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261016
 DTEND;VALUE=DATE:20261017
 SUMMARY:Form opens: NIFT 2027
@@ -3838,15 +3864,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nift-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261124
 DTEND;VALUE=DATE:20261125
 SUMMARY:LAST DATE to apply: NIFT 2027
-DESCRIPTION:Deadline extended: apply at exams.nta.nic.in/niftee by 24 Nov
-  2026; with ₹5\,000 late fee 25–29 Nov. Correction window 30 Nov – 
- 2 Dec; admit card ~4 Jan 2027.\nOfficial site: https://exams.nta.ac.in/NI
- FT\nEligibility: Class 12 in any stream; for B.Des\, under 24 years.\nPla
- nner: https://sourabhbhattacharya.github.io/SBT/exam-planner/
+DESCRIPTION:Applications closed (late-fee window ended 29 Nov). Exam-city
+  slip ~21 Dec 2026; admit card ~4 Jan 2027.\nOfficial site: https://exams
+ .nta.ac.in/NIFT\nEligibility: Class 12 in any stream; for B.Des\, under 2
+ 4 years.\nPlanner: https://sourabhbhattacharya.github.io/SBT/exam-planner
+ /
 URL:https://exams.nta.ac.in/NIFT
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -3862,7 +3888,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nift-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:EXAM: NIFT 2027 (10 Jan 2027 (GAT on computer\, CAT on paper))
@@ -3879,7 +3905,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:jeem2-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Form opens: JEE Main 2027 · Session 2
@@ -3896,7 +3922,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:jeem2-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270203
 DTEND;VALUE=DATE:20270204
 SUMMARY:LAST DATE to apply: JEE Main 2027 · Session 2
@@ -3919,7 +3945,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:jeem2-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270402
 DTEND;VALUE=DATE:20270403
 SUMMARY:EXAM: JEE Main 2027 · Session 2 (2–7 Apr 2027)
@@ -3936,7 +3962,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:cuet-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Form opens: CUET UG 2027 (expected date)
@@ -3954,7 +3980,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:cuet-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:LAST DATE to apply: CUET UG 2027 (expected date)
@@ -3979,7 +4005,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:cuet-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270515
 DTEND;VALUE=DATE:20270516
 SUMMARY:EXAM: CUET UG 2027 (mid-May – early Jun 2027) (expected date)
@@ -3997,7 +4023,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:neet-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270210
 DTEND;VALUE=DATE:20270211
 SUMMARY:Form opens: NEET UG 2027 (expected date)
@@ -4015,7 +4041,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:neet-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270310
 DTEND;VALUE=DATE:20270311
 SUMMARY:LAST DATE to apply: NEET UG 2027 (expected date)
@@ -4040,7 +4066,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:neet-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270502
 DTEND;VALUE=DATE:20270503
 SUMMARY:EXAM: NEET UG 2027 (~2 May 2027) (expected date)
@@ -4058,7 +4084,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:met-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261010
 DTEND;VALUE=DATE:20261011
 SUMMARY:Form opens: MET 2027 (Manipal)
@@ -4075,7 +4101,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:met-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270316
 SUMMARY:LAST DATE to apply: MET 2027 (Manipal)
@@ -4098,7 +4124,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:met-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270418
 DTEND;VALUE=DATE:20270419
 SUMMARY:EXAM: MET 2027 (Manipal) (Apr & late May 2027) (expected date)
@@ -4115,7 +4141,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:bitsat-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:Form opens: BITSAT 2027 (expected date)
@@ -4132,7 +4158,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:bitsat-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270316
 SUMMARY:LAST DATE to apply: BITSAT 2027 (expected date)
@@ -4155,7 +4181,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:bitsat-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270420
 DTEND;VALUE=DATE:20270421
 SUMMARY:EXAM: BITSAT 2027 (Session 1 Apr–May; Session 2 Jun 2027) (expe
@@ -4173,7 +4199,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:comedk-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270203
 DTEND;VALUE=DATE:20270204
 SUMMARY:Form opens: COMEDK UGET 2027 (expected date)
@@ -4190,7 +4216,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:comedk-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270316
 DTEND;VALUE=DATE:20270317
 SUMMARY:LAST DATE to apply: COMEDK UGET 2027 (expected date)
@@ -4213,7 +4239,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:comedk-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270509
 DTEND;VALUE=DATE:20270510
 SUMMARY:EXAM: COMEDK UGET 2027 (~9 May 2027) (expected date)
@@ -4230,7 +4256,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:viteee-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261020
 DTEND;VALUE=DATE:20261021
 SUMMARY:Form opens: VITEEE 2027
@@ -4247,7 +4273,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:viteee-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:LAST DATE to apply: VITEEE 2027
@@ -4270,7 +4296,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:viteee-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270427
 DTEND;VALUE=DATE:20270428
 SUMMARY:EXAM: VITEEE 2027 (27 Apr – 2 May 2027) (expected date)
@@ -4287,7 +4313,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:srm-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20261030
 DTEND;VALUE=DATE:20261031
 SUMMARY:Form opens: SRMJEEE 2027
@@ -4304,13 +4330,14 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:srm-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270402
 DTEND;VALUE=DATE:20270403
 SUMMARY:LAST DATE to apply: SRMJEEE 2027
-DESCRIPTION:₹1\,400 per phase. Phase 2 deadline ~4 Jun 2027.\nOfficial 
- site: https://www.srmist.edu.in\nEligibility: 60% in PCM or PCB in Class 
- 12.\nPlanner: https://sourabhbhattacharya.github.io/SBT/exam-planner/
+DESCRIPTION:₹1\,400 per phase. Phase 1 apply by 2 Apr; Phase 2 apply by
+  4 Jun 2027 (official SRM schedule).\nOfficial site: https://www.srmist.e
+ du.in\nEligibility: 60% in PCM or PCB in Class 12.\nPlanner: https://sour
+ abhbhattacharya.github.io/SBT/exam-planner/
 URL:https://www.srmist.edu.in
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -4326,11 +4353,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:srm-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
-DTSTART;VALUE=DATE:20270424
-DTEND;VALUE=DATE:20270425
-SUMMARY:EXAM: SRMJEEE 2027 (Phase 1 late Apr; Phase 2 Jun 2027) (expected
-  date)
+DTSTAMP:20261205T045754Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:EXAM: SRMJEEE 2027 (Phase 1: 17–18 Apr 2027; Phase 2: 19–20 J
+ un 2027)
 DESCRIPTION:Official site: https://www.srmist.edu.in\nEligibility: 60% in
   PCM or PCB in Class 12.\nPlanner: https://sourabhbhattacharya.github.io/
  SBT/exam-planner/
@@ -4344,7 +4371,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tgeap-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Form opens: TG EAPCET 2027 (expected date)
@@ -4362,7 +4389,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tgeap-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
 SUMMARY:LAST DATE to apply: TG EAPCET 2027 (expected date)
@@ -4387,7 +4414,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:tgeap-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270504
 DTEND;VALUE=DATE:20270505
 SUMMARY:EXAM: TG EAPCET 2027 (Agri & Pharmacy ~4–5 May; Engg ~9–11 Ma
@@ -4406,7 +4433,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:isi-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270210
 DTEND;VALUE=DATE:20270211
 SUMMARY:Form opens: ISI Admission Test 2027 (expected date)
@@ -4423,7 +4450,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:isi-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
 SUMMARY:LAST DATE to apply: ISI Admission Test 2027 (expected date)
@@ -4445,7 +4472,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:isi-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270509
 DTEND;VALUE=DATE:20270510
 SUMMARY:EXAM: ISI Admission Test 2027 (~2nd week of May 2027) (expected d
@@ -4463,7 +4490,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:cmi-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
 SUMMARY:Form opens: CMI Entrance 2027 (expected date)
@@ -4480,7 +4507,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:cmi-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270405
 DTEND;VALUE=DATE:20270406
 SUMMARY:LAST DATE to apply: CMI Entrance 2027 (expected date)
@@ -4502,7 +4529,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:cmi-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270502
 DTEND;VALUE=DATE:20270503
 SUMMARY:EXAM: CMI Entrance 2027 (May 2027) (expected date)
@@ -4519,7 +4546,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:apeap-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270215
 DTEND;VALUE=DATE:20270216
 SUMMARY:Form opens: AP EAPCET 2027 (expected date)
@@ -4536,7 +4563,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:apeap-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:LAST DATE to apply: AP EAPCET 2027 (expected date)
@@ -4559,7 +4586,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:apeap-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270515
 DTEND;VALUE=DATE:20270516
 SUMMARY:EXAM: AP EAPCET 2027 (May 2027) (expected date)
@@ -4576,7 +4603,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:iat-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:Form opens: IISER Aptitude Test (IAT) 2027 (expected date)
@@ -4593,7 +4620,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:iat-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270413
 DTEND;VALUE=DATE:20270414
 SUMMARY:LAST DATE to apply: IISER Aptitude Test (IAT) 2027 (expected date
@@ -4618,7 +4645,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:iat-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270606
 DTEND;VALUE=DATE:20270607
 SUMMARY:EXAM: IISER Aptitude Test (IAT) 2027 (early Jun 2027) (expected d
@@ -4636,7 +4663,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ipmat-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Form opens: IPMAT Indore 2027 (IIM Indore IPM) (expected date)
@@ -4653,7 +4680,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ipmat-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270320
 DTEND;VALUE=DATE:20270321
 SUMMARY:LAST DATE to apply: IPMAT Indore 2027 (IIM Indore IPM) (expected 
@@ -4681,7 +4708,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ipmat-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270503
 DTEND;VALUE=DATE:20270504
 SUMMARY:EXAM: IPMAT Indore 2027 (IIM Indore IPM) (~first week of May 2027
@@ -4699,7 +4726,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nata-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
 SUMMARY:Form opens: NATA 2027 (Architecture) (expected date)
@@ -4716,7 +4743,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nata-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270531
 DTEND;VALUE=DATE:20270601
 SUMMARY:LAST DATE to apply: NATA 2027 (Architecture) (expected date)
@@ -4739,7 +4766,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nata-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270418
 DTEND;VALUE=DATE:20270419
 SUMMARY:EXAM: NATA 2027 (Architecture) (Several test dates Apr–Jun 2027
@@ -4757,7 +4784,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nest-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:Form opens: NEST 2027 (expected date)
@@ -4774,7 +4801,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nest-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:LAST DATE to apply: NEST 2027 (expected date)
@@ -4797,7 +4824,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nest-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270627
 DTEND;VALUE=DATE:20270628
 SUMMARY:EXAM: NEST 2027 (Jun–Jul 2027) (expected date)
@@ -4814,7 +4841,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:aiimsn-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
 SUMMARY:Form opens: AIIMS B.Sc (Hons) Nursing 2027 (expected date)
@@ -4832,7 +4859,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:aiimsn-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270507
 DTEND;VALUE=DATE:20270508
 SUMMARY:LAST DATE to apply: AIIMS B.Sc (Hons) Nursing 2027 (expected date
@@ -4856,7 +4883,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:aiimsn-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270627
 DTEND;VALUE=DATE:20270628
 SUMMARY:EXAM: AIIMS B.Sc (Hons) Nursing 2027 (27 Jun 2027 (tentative)) (e
@@ -4875,7 +4902,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:jeeadv-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270502
 DTEND;VALUE=DATE:20270503
 SUMMARY:Form opens: JEE Advanced 2027 (expected date)
@@ -4893,7 +4920,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:jeeadv-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270512
 DTEND;VALUE=DATE:20270513
 SUMMARY:LAST DATE to apply: JEE Advanced 2027 (expected date)
@@ -4919,7 +4946,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:jeeadv-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270523
 DTEND;VALUE=DATE:20270524
 SUMMARY:EXAM: JEE Advanced 2027 (23 May 2027 (Sunday))
@@ -4937,7 +4964,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nda2-open@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270512
 DTEND;VALUE=DATE:20270513
 SUMMARY:Form opens: NDA & NA (II) 2027
@@ -4954,7 +4981,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nda2-close@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270601
 DTEND;VALUE=DATE:20270602
 SUMMARY:LAST DATE to apply: NDA & NA (II) 2027
@@ -4977,7 +5004,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nda2-exam@sbt-exam-planner
-DTSTAMP:20261128T045006Z
+DTSTAMP:20261205T045754Z
 DTSTART;VALUE=DATE:20270919
 DTEND;VALUE=DATE:20270920
 SUMMARY:EXAM: NDA & NA (II) 2027 (19 Sep 2027)
