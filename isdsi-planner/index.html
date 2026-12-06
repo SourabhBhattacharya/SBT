@@ -4,14 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0F2A4A">
-<title>20th ISDSI Global Conference 2026 – IMT Hyderabad</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ISDSI 2026">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ISDSI Conference Scheduler</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -58,6 +51,11 @@ h3{font-size:15px;margin:20px 0 10px;font-weight:700;color:var(--muted);text-tra
 .small{font-size:13px}
 
 /* Hero */
+.search.homesearch{border:2px solid var(--navy-2);box-shadow:var(--shadow);margin:2px 0 12px;background:#fff}
+.search.homesearch input{font-size:15px}
+.search.homesearch svg{color:var(--navy-2)}
+.hrhead{display:flex;align-items:baseline;gap:8px;margin:14px 2px 8px}
+.hrhead h3{margin:0;flex:1}
 .hostband{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:14px 16px;margin-bottom:12px}
 .hostband .host{flex:2.1;min-width:0;display:flex;align-items:center;gap:12px}
 .hostband .org{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;border-left:1px solid var(--line);padding-left:14px}
@@ -127,12 +125,36 @@ h3{font-size:15px;margin:20px 0 10px;font-weight:700;color:var(--muted);text-tra
 .slot{margin-top:14px}
 .slot-time{font-size:12.5px;font-weight:700;color:var(--muted);margin:0 0 6px 2px;display:flex;align-items:center;gap:8px}
 .slot-time .nowtag{background:var(--bad);color:#fff;border-radius:6px;padding:1px 6px;font-size:10.5px;letter-spacing:.5px}
+.paper{background:#fff;border-radius:12px;box-shadow:var(--shadow);padding:10px 12px;margin-bottom:8px}
+.paper .ptop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;margin-bottom:4px}
+.paper .ptime{font-weight:700;color:var(--navy-2)}
+.paper .pid{color:var(--muted)}
+.paper .pmode{margin-left:auto;font-weight:700;border-radius:6px;padding:1px 7px}
+.paper .pmode.ip{background:var(--ok-soft);color:var(--ok)}
+.paper .pmode.on{background:#E0EAFF;color:#2448B3}
+.paper .ptitle{font-weight:600;font-size:14px;line-height:1.35}
+.paper .pauth{font-size:12.5px;color:#A1341C;font-weight:600;margin-top:3px}
+.pauthor{color:#A1341C!important;font-weight:600}
+.pstar{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;font-size:17px;line-height:1;color:var(--accent);cursor:pointer;flex:none;user-select:none}
+.pstar.on{background:var(--accent-soft)}
+.paper .ptop .pstar{margin:-4px 2px -4px -4px}
+.hit .pstar{float:right;margin:-2px 0 0 6px}
+.sess>.pstar{width:36px;height:36px;font-size:21px;margin-top:-4px}
+.pmode{font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;vertical-align:1px}
+.pmode.ip{background:var(--ok-soft);color:var(--ok)}
+.pmode.on{background:#E0EAFF;color:#2448B3}
+.tcell small.pcount{color:var(--accent);font-weight:700;margin-top:3px}
 .tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
 .tcell{text-align:left;width:100%;display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:10px;padding:8px 6px 8px 10px;font-size:13.5px;font-weight:600;cursor:pointer;background:#fff}
 .tcell.on{border-color:var(--accent);background:var(--accent-soft)}
 .tcell.x .tn{text-decoration:line-through;color:var(--muted)}
 .tcell .tn{flex:1;min-width:0}
 .tcell small{display:block;font-weight:500;color:var(--muted);font-size:11px}
+.tcell .tno{font-weight:700}
+.tcell .troom{font-weight:500;color:var(--muted);font-size:12px}
+.tcell small.tt{color:var(--ink);font-size:12px;line-height:1.3;margin-top:2px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tcell{align-items:flex-start}
+.tcell .dot{margin-top:5px}
 .tstar{font-size:18px;color:var(--accent);width:28px;height:28px;flex:none}
 .evgroup{margin:0 0 18px}
 .dayhead{position:sticky;top:calc(62px + var(--safe-top));z-index:5;background:rgba(243,246,250,.94);backdrop-filter:blur(4px);font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--navy-2);padding:10px 2px 6px;margin-top:6px}
@@ -290,7 +312,7 @@ h3{font-size:15px;margin:20px 0 10px;font-weight:700;color:var(--muted);text-tra
       <span class="badge hidden" id="bellBadge">0</span>
     </button>
   </header>
-  <div class="draftbar hidden" id="draftBar">Room allocations and the mapping of track themes to Tracks 1–10 are still to be confirmed — watch Notifications.</div>
+  <div class="draftbar hidden" id="draftBar">Rooms for plenaries and workshops will be announced soon — watch Notifications. Find your paper in Tracks or by search in Agenda.</div>
   <div id="urgentBar"></div>
 
   <main>
@@ -303,13 +325,14 @@ h3{font-size:15px;margin:20px 0 10px;font-weight:700;color:var(--muted);text-tra
         <div class="meta">26–29 December 2026 · IMT Hyderabad · Hybrid</div>
         <div class="countdown" id="countdown"></div>
       </div>
+      <div class="search homesearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="homeSearch" type="search" placeholder="Search names, papers, sessions, rooms" autocomplete="off"></div>
+      <div id="homeResults"></div>
       <div class="quick">
         <button data-go="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Agenda</button>
         <button data-go="my-plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>My Plan</button>
         <button data-go="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Venue</button>
         <button data-go="tracks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Tracks</button>
       </div>
-      <div id="homeInstall"></div>
       <div id="homePrincipal"></div>
       <div id="homeLive"></div>
       <div id="homeNext"></div>
@@ -317,8 +340,7 @@ h3{font-size:15px;margin:20px 0 10px;font-weight:700;color:var(--muted);text-tra
       <div id="homeNotes"></div>
       <h3>Programme at a glance</h3>
       <div id="homeDays"></div>
-      <h3>Supporting partners</h3>
-      <div class="partners" id="homePartners"></div>
+
     </section>
 
     <!-- AGENDA -->
@@ -341,7 +363,7 @@ h3{font-size:15px;margin:20px 0 10px;font-weight:700;color:var(--muted);text-tra
     <!-- SPEAKERS -->
     <section class="view" id="v-speakers">
       <h2>Speakers</h2>
-      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="spkSearch" type="search" placeholder="Search by name or institution"></div>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="spkSearch" type="search" placeholder="Search speakers and paper authors"></div>
       <div class="chips" id="spkChips"></div>
       <div id="spkList"></div>
     </section>
@@ -416,17 +438,6 @@ window.PHOTO_DATA = {"ahmad-faraz-khan": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
 </script>
 <script>
 /* =====================================================================
-   SETTINGS — the only line most people need to change.
-   SHEET_ID is the long code in your Google Sheet's address:
-   https://docs.google.com/spreadsheets/d/  THIS-PART  /edit
-   The sheet must be shared as "Anyone with the link — Viewer".
-   ===================================================================== */
-const CONFIG = {
-  SHEET_ID: "",          // ← paste your Google Sheet ID here
-  REFRESH_SECONDS: 60    // how often phones check the sheet for updates
-};
-
-/* =====================================================================
    PROGRAMME DATA — edit this block to load the final programme.
    Times are IST (Asia/Kolkata). Day keys are YYYY-MM-DD.
    ===================================================================== */
@@ -453,13 +464,13 @@ const DAYS = [
   {key:"2026-12-29", label:"Day 3", theme:"Keynote, panels, valedictory & prize distribution"}
 ];
 // kind:"cat" = programme category; kind:"track" = technical paper track
-const TRACK_COLORS = ["#16A34A","#4F46E5","#0284C7","#D97706","#DB2777","#0D9488","#7C3AED","#B45309","#2563EB","#BE123C"];
+const TRACK_COLORS = ["#16A34A","#4F46E5","#0284C7","#D97706","#DB2777","#0D9488","#7C3AED","#B45309","#2563EB","#BE123C","#0891B2","#65A30D","#C026D3","#EA580C","#475569"];
 const TRACKS = [
   {id:"PL", kind:"cat", name:"Plenary & Panels", color:"#0F2A4A", desc:"Inaugural sessions, keynote, panels and valedictory — open to all participants."},
   {id:"WS", kind:"cat", name:"Workshops", color:"#0E6E5C", desc:"Nine hands-on research methods and pedagogy workshops led by invited faculty."},
-  {id:"DC", kind:"cat", name:"Doctoral Colloquium", color:"#9333EA", desc:"A dedicated platform for doctoral scholars to refine their research with mentors (Day 0)."},
+  {id:"DC", kind:"cat", name:"Doctoral Colloquium", color:"#9333EA", desc:"PhD scholar paper presentations: 15 parallel tracks on Day 0, each with its own theme and room."},
   {id:"IS", kind:"cat", name:"Global Investment Summit", color:"#C2410C", desc:"Hosted by IMT Hyderabad with the Wadhwani Foundation as knowledge partner: investor interaction, elevator pitches, summit tracks, Start-up Panel and a start-up exhibition (26–29 Dec)."},
-  ...Array.from({length:10},(_,i)=>({id:"T"+(i+1), kind:"track", name:"Track "+(i+1), color:TRACK_COLORS[i], desc:"Technical paper sessions. Allocation of track themes to this track to be announced."}))
+  {id:"PP", kind:"cat", name:"Paper Presentations", color:"#2563EB", desc:"35 parallel paper tracks on Days 1–3, each with its own theme, room and track chair."}
 ];
 // g: key | org | panel | ws | is   (used for the Speakers filter)
 const SPEAKERS = [
@@ -584,89 +595,23 @@ const SPEAKER_LINKS = {
 const COMPANY_LINKS = {};
 SPEAKERS.forEach(p=>{ if(PHOTO_DATA[p.id]) p.photo=PHOTO_DATA[p.id]; if(SPEAKER_LINKS[p.id]) p.link=[SPEAKER_LINKS[p.id],"LinkedIn profile"]; else if(COMPANY_LINKS[p.id]) p.link=COMPANY_LINKS[p.id]; });
 const INVESTORS=["anuj-sharma","laxmikanth","vikrant-varshney","puru-modani","ajay-jain-silverx","bhavani-suresh","rathnakar-s"];
-// Track themes & chairs from isdsiglobal.com/track-chairs (allocation to Tracks 1–10 to be announced)
-const TRACK_THEMES = [
-["AI adoption and Future of Management Education","Bhaskar Basu","Xavier Institute of Management"],
-["Sustainable Management and AI Involvement","Jayeeta Debnath","Techno India University Tripura"],
-["Intersection of Technology and Well-Being for a Better Tomorrow","Sowmya G","VIT University"],
-["AI Driving People-based Decisions","Ritu Gupta","IIM Raipur"],
-["Clean Energy and Climate Resilience","Bhuvaneskumar A","VIT Business School"],
-["Fintech–Economics–Technology Integration","Aruna Polisetty","VIT University"],
-["Sustainable Finance, ESG, and Behavioral Investment Decisions","Dharmendra Singh","Modern College of Business and Science, Oman"],
-["Human Capital, Labour Transitions and Decent Work in Changing Labour Markets","Basit Abdullah","IMT Hyderabad"],
-["Smart, Sustainable & Resilient Enterprises: AI, Industry 4.0 and Data-Driven Innovation for Future-Ready Operations, Markets and Supply Chains","Samyadip Chakraborty","IMI Kolkata"],
-["(Un)fair Labour Supply Chain","Nikunj Kumar Jain","IIM Nagpur"],
-["Redefining Employability & Career Readiness in the Agile Workplaces","Sweta Sinha","IMI Kolkata"],
-["Sustainable Finance, Financial Innovation and Policy for Resilient Growth","Deepak Tandon","IMS Ghaziabad"],
-["From Fragility to Strength: Risk, Innovation, and Resilience Amid Global Disruption & Beyond Digital Frontiers: Platform Innovation, Ecosystems and the Reinvention of Business Models","Shubhangini Rajput","FORE School of Management, New Delhi"],
-["Strategic CSR and Business Model Innovation for Sustainable and Inclusive Futures","Sudeepta Pradhan","IBS Hyderabad"],
-["Towards a Sustainable Business Landscape: Interdisciplinary Approaches to a Resilient Future","Santanu Roy","IILM Institute for Higher Education, New Delhi"],
-["Pedagogical Innovation in Management Education","Vinay Kumar Kalakbandi","IMT Hyderabad"],
-["Leadership, Human Capital and Organizational Well-Being","Anupam Sharma","Thapar Institute of Engineering & Technology, Patiala"],
-["ESG and Sustainability","Surendra Kansara","TISS, Mumbai"],
-["Entrepreneurship and Innovation in Resource Constrained and Challenging Contexts","Abrar Ali Saiyed","University of Glasgow"],
-["Careers in the Age of Disruption: Rethinking Talent, Mobility, and Sustainable Work","Akhila Veldandi","IMT Hyderabad"],
-["Sustainable Finance, Climate Risk, and Fintech Innovations for Inclusive Growth","Rahul Kumar","IIM Sambalpur"],
-["Leadership, Ethics, and Responsible People Management","Musarrat Shaheen","IMT Hyderabad"],
-["Common Good Human Resource Management for Sustainable Organizations","Subrata Ghosh","MAKAUT, West Bengal"],
-["Sustainable Supply Chain Management","Jighyasu Gaur","IIM Raipur"],
-["Geopolitics, Resilience and Sustainable Supply Chains","Saurav Negi","Modern College of Business and Science, Oman"],
-["Marketing Strategies for Circular Economy and Green Transformation","Suchita Vishwakarma","IILM Academy of Higher Learning, Lucknow"],
-["Pro-Social Organizing to Address Grand Challenges of Inequality, Precarity, and Marginalization","Ahmad Faraz Khan","IMT Hyderabad"],
-["AI for Grand Challenges: Responsible Innovation, Human-Centric Design, and Policy for Sustainable Futures","Vaibhav Mishra","IBS Hyderabad"],
-["Technology, Employees, and Organizations: Advancing Sustainable Growth Through Human-Centric Digital Transformation","Preshita Neha Tudu","IBS Hyderabad"],
-["Sustainable Marketing in the Digital Age","Parth Salunke","FLAME School of Business"],
-["Responsible Consumption, Consumer Well-Being, and Sustainable Marketing","Farrah Zeba","IBS Hyderabad"],
-["From Intent to Action: Consumer Attitudes and the Marketing of Sustainability in Emerging Economies","V V Gopal","IILM Lucknow"],
-["AI-Driven Financial Decision-Making: Trust, Bias, and Transparency in Sustainable Finance","Monika Mittal","IILM University, Gurugram"],
-["AI for Sustainable Finance and Social Inclusion","Indranil Ghosh","IMT Hyderabad"],
-["Technology, Change and Employee Well-Being for Sustainable and Inclusive Growth","Saboohi Nasim","FMSR, AMU"],
-["People, Technology and Workplace Transformation: Shaping the Future of Work","Namrata Chatterjee","IBS Hyderabad"],
-["Enabling Transformation through Institutions, Governance, and Incentives","Irfan Ahmad Shah","IMT Hyderabad"],
-["Digital and AI-Driven Behavioral Healthcare: Engagement, Ethics, and Decision-Making","Nishit Kumar Srivastava","IBS Hyderabad"],
-["Strategic Alignment of Knowledge Management and AIoT in the Healthcare Sector","Shailja Tripathi","IBS Hyderabad"],
-["Mindfulness, Wellbeing and Human Flourishing in AI-driven Organisations","Dipa Mitra","IISWBM, Kolkata"],
-["AI, Automation, and Business Intelligence","Saurabh Mishra","IIIT Allahabad"],
-["Education & Capacity Building","Manishkumar Varma","IILM University, Gurugram"],
-["Sustainable & Behavioural Finance with FinTech for Inclusive Growth","Mohd Shahid Ali","IILM University, Gurugram"],
-["Technological Transformation: Exploring the Impacts of Digitization and New Technology","Vidhisha Vyas","IILM University, Gurugram"],
-["AI-Enabled Management, Innovation and Responsible Digital Transformation for Sustainable Growth","Akash Agarwal","Deen Dayal Upadhyaya Gorakhpur University"],
-["Net-Zero, Climate Resilience, and Sustainable Business Transformation","Ruchi Mishra","IRMA"],
-["Advancing Sustainable Growth Through Regulatory Innovation: Sandboxes for InsurTech, HealthTech, ClimateTech, RegTech, and Digital Platforms","Abhijit K Chattoraj","Risk Management Association of India"],
-["Operations Management and Decision Sciences","Hari Prasath Jothiswaran","Saint Louis University"],
-["Algorithmic Management and Decent Work: Governance, Job Quality, and Accountability","Prashant Mehta","Symbiosis International (Deemed) University, Pune"],
-["International Business and Global Strategy: Emerging Paradigms, Disruptions and Strategic Responses","Namita Dixit","IILM University, Gurugram"],
-["Responsible AI, Research Innovation and Evidence-Based Decision-Making","Bhavna Pandey","Independent Researcher"],
-["AI for Sustainable Consumer Behaviour and Ethical Marketing","Atanu Manna","RV University"],
-["FinTech Solutions Enabling Financial Inclusion, Promoting Sustainability, and Bridging Gaps in Emerging Markets","Veena Madaan","Symbiosis Artificial Intelligence Institute"],
-["Supply Chain Management","Rajwinder Singh","Punjabi University, Patiala"],
-["Global Trade, Sustainable Agriculture and Rural Development for Inclusive Growth","Md Sikandar Azam","IBS Hyderabad"],
-["AI, MarTech and Sustainable Marketing: Reimagining Digital Consumer Engagement","Yatish Joshi","IIM Nagpur"],
-["Innovation and Sustainable Development","Sayan Banerjee","IMT Nagpur"],
-["Finance and Investment: Global Perspectives","Diwahar Sunder Nadar","IIM Sambalpur"],
-["AI-Driven Consumer Intelligence: Predictive Analytics, Behavioural Modelling and Decision-Making","Anoop TS","IIM Sambalpur"],
-["Creating the Future: Shaping Entrepreneurship, Innovation & Startup Ecosystems","Ambrish Singh","REC Azamgarh"],
-["Navigating Supply Chain Resilience During Turbulent Times","Sarbjit Singh Oberoi","IMT Nagpur"],
-["Sustainable Finance, Capital Markets and AI in Finance: ESG, Green Finance, Emerging Markets and Financial Innovation","Swamy Perumandla","IIM Nagpur"],
-["Sustainable Supply Chain Performance","Rupesh Kumar","O P Jindal Global University, Sonipat"],
-["Reimagining Human Capital: Emerging Trends in HR and Organizational Behaviour for the Future of Work with Sustainability","Satish Chander Sharma","Babu Banarasi Das University, Lucknow"],
-["Simulation, Technology and Innovation in Education and Learning","Sandip Solanki","Adani University"],
-["Green Innovation, Environmental Policy and FinTech for Inclusive and Sustainable Economic Growth","Ankur Gill","Swami Vivekanand Group of Institutions, Chandigarh"],
-["ESG, Sustainability & CSR: An Inclusive Growth","Deepmala Baghel","IIM Nagpur"],
-["Behavioural Operations Management","Aditya Kumar Sahu","IIM Nagpur"]
-];
 // type: keynote | plenary | panel | paper | workshop | break | social | meeting
 // room: leave "" until allocated (organisers can also set rooms live from the app)
 const SESSIONS = [];
-const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,28).replace(/-$/,"");
-const add = (day,start,end,type,title,o={}) => SESSIONS.push({id:o.id||`${day.slice(8)}-${start.replace(":","")}-${slug(title)}`, day,start,end,type,title,room:"",...o});
+const add = (day,start,end,type,title,o={}) => SESSIONS.push({id:o.id||`${day.slice(8)}-${start.replace(":","")}-${SESSIONS.length}`, day,start,end,type,title,room:"",...o});
 const tracks = (day,start,end,from,to,o={}) => { for(let i=from;i<=to;i++) add(day,start,end,"paper",`${o.prefix||"Technical Papers"} — Track ${i}`,{id:`${o.code||"TP"}-${day.slice(8)}-${start.replace(":","")}-T${i}`, track:"T"+i, series:o.series, desc:o.desc}); };
 const D0="2026-12-26", D1="2026-12-27", D2="2026-12-28", D3="2026-12-29";
+// Paper presentation tracks — from the final schedule for website (PDF, 2 Dec 2026).
+// p = [no, start, end, paper ID, title, authors, mode]
+const PAPER_TRACKS = [{"d":"2026-12-26","s":"10:30","e":"12:30","n":1,"t":"ESG Performance and Firm Value","r":"LT 1","c":"TBD","p":[[1,"10:30","10:50","77","Recalibrating ESG for Sustainable Financial Performance in Sin Industries: The Roles of Environmental Performance and Institutional Factors","Arulnandhisivam Shanmuganandham, Dr. Vijayabanu Chidambaram and Dr. Rajesh Kumar Bhaskaran","Online"],[2,"10:50","11:10","195","Who Drives Whom? A Lagged Analysis of the ESG-Firm Performance Relationship in Indian Manufacturing Firms","Suneera, Nithin Jose and Sheethal S","Online"],[3,"11:10","11:30","196","Do ESG Maturity and Migration Matter for Firm Performance? Evidence from Indian Manufacturing Firms","Sheethal S, Nithin Jose and Suneera","Online"],[4,"11:30","11:50","298","CRAFTING SUSTAINABILITY REPORTING FRAMEWORK FOR PORTS: A MIXED METHODS APPROACH IN INDIAN CONTEXT","Nitin Ram","Online"],[5,"11:50","12:10","362","An Empirical Analysis of the Relationship Between Dr. Reddy’s Laboratories Stock Returns and NIFTY Returns","Nila S P","Online"]]},{"d":"2026-12-26","s":"10:30","e":"12:30","n":2,"t":"Gender, Diversity and Inclusive Leadership","r":"LT 2","c":"TBD","p":[[1,"10:30","10:50","107","When Does Gender Diversity Create Organizational Value?","Pallav Datta, Shailendra Nigam, Alok Kumar Singh and Rakesh Gupta","In person"],[2,"10:50","11:10","257","ETHICAL LEADERSHIP AND CAREER ADAPTABILITY AMID DIGITAL TRANSFORMATION: THE MEDIATING ROLE OF JOB CRAFTING","Priya and Prof. Tripti Singh","In person"],[3,"11:10","11:30","280","Gender Diversity and Organizational Performance: A Multidimensional Exploration","Pallav Datta, Shailendra Nigam, Alok Kumar Singh and Rakesh Gupta","In person"],[4,"11:30","11:50","391","The Effect of Organizational Cronyism on Workplace Stress: A Mediation Model of Emotional Labor","Usha Thawrani","Online"],[5,"11:50","12:10","551","Development and Preliminary Psychometric Assessment of the Impact of Cognitive Diversity on Organisational Development (ICD–OD) Scale","Ananya Ghosh and Dr. Manodip Ray Chaudhuri","Online"]]},{"d":"2026-12-26","s":"10:30","e":"12:30","n":3,"t":"Climate, Energy and Sustainable Development Economics","r":"LT 3","c":"Dr. Vikram Hande","p":[[1,"10:30","10:50","91","Do Emissions Fall with Growth? State‑Specific EKCs Dynamics in India.","Anjali Anjali and Arfat Sofi","In person"],[2,"10:50","11:10","303","Spillover effect of globalisation on carbon emissions in Asian countries: A Spatial Econometric Analysis.","Mithun Kumar Rath","In person"],[3,"11:10","11:30","540","Bridging the Green Finance Gap: A Multi-Stage Framework of Digital Verification, Institutional Acceptance and Environmental Additionality in Agriculture","Gaurav Aras and Swamy Perumandla","In person"],[4,"11:30","11:50","108","Workplace Models as Climate Decisions: Hybrid Work as an Underused Sustainability Lever in the IT Sector","Sumit Das and Dibyendu Chattaraj","Online"],[5,"11:50","12:10","532","Innovation for Sustainable Energy Transition: An Empirical Analysis of Research and Development’s Role in the Energy Trilemma","Kali Minz, Mayank Parashar and Shalini Kumari","Online"]]},{"d":"2026-12-26","s":"10:30","e":"12:30","n":4,"t":"Capital Markets, Investment and Corporate Finance","r":"LT 4","c":"TBD","p":[[1,"10:30","10:50","52","A Study on the Impact of Environmental, Social, and Governance (ESG) Factors on Financial Performance","Sakshi G, Varsha Jhawar and Dr. Suraj Kumar","In person"],[2,"10:50","11:10","103","Risk Management Committees and Efficient Working Capital Management: Evidence from Indian Listed Firms","Vishnu Prasad Thiruvaloor, Dr.Usha C, Dr. Himanshu Seth and Mr. Prasanna Kumar","In person"],[3,"11:10","11:30","316","The Impact of Capital Expenditure on Accrual Earnings Management: The Moderating Effect of Long-Term Borrowing","Akankshi Sahani","In person"],[4,"11:30","11:50","150","ESG in Asset Pricing: Portfolio Evidence from the Indian Equity Market","Alina Mohanty, Arun Kumar Misra and Abhijeet Chandra","Online"],[5,"11:50","12:10","546","Does the Domestic Cushion Hold When It Is Needed? Evidence from Indian ESG and Broad-Market Equity","Rishit Nayak Salatry, Thilochan Raj L and Dr. Akila Ananthakrishnan","Online"]]},{"d":"2026-12-26","s":"10:30","e":"12:30","n":5,"t":"Sustainability Reporting, ESG Assurance and Corporate Sustainability Strategy","r":"Old MDP Room","c":"TBD","p":[[1,"10:30","10:50","38","Disclosure of ESG practices: A Study with Special Reference to Private Equity or Venture Capital Exits through IPO","Vadhiraju Nagakeerthana, Prof. S Sreenivasa Murthy and Dr. K. Bhavana Raj","In person"],[2,"10:50","11:10","99","Corporate sustainability as a source of competitive advantage in B2B markets: a literature review","Amit Dhar","In person"],[3,"11:10","11:30","433","Can CSR Governance Influence Corporate R&D Investment? Evidence from India","B Naresh Goud","In person"],[4,"11:30","11:50","539","Between Spending and Reporting: A Critical Literature Review of the CSR–ESG in India","Abhay Joshi","In person"],[5,"11:50","12:10","561","Institutional Investors and ESG Assurance: A Bibliometric Systematic Literature Review and Research Agenda","Subhashree Mohapatra","In person"]]},{"d":"2026-12-26","s":"10:30","e":"12:30","n":6,"t":"Employee Well-Being and Positive Workplaces","r":"LT 6","c":"Dr. Sowmya G","p":[[1,"10:30","10:50","29","Affective Commitment as a Mediator and Job Satisfaction as a Moderator in the Inclusive Leadership Gen Z Engagement Relationship.","Diyani Balthazaar","In person"],[2,"10:50","11:10","78","Building Organizational Resilience through Continuous Learning: A Conceptual Model for Sustainable Organizations","Sony Kennedy Singapogu","In person"],[3,"11:10","11:30","134","Catalysts for Positive Work Culture: Exploring the Contribution of Spiritual Practices to the Sustainable Work Culture.","Sarika Gulati Gupta","In person"],[4,"11:30","11:50","353","Promoting Researchers Health: How Multi-Factor Support Systems Affect Well-Being and the Mediating Effect of Resilience","Jyoti Maurya and Dr. Premalatha P.","In person"]]},{"d":"2026-12-26","s":"10:30","e":"12:30","n":7,"t":"Digital Finance, Payments and Financial Inclusion","r":"LT 7","c":"TBD","p":[[1,"10:30","10:50","122","From Cash to Clicks: A Comparative Analysis of the Mobile Wallet Adoption in the Rural and Urban Zones","Nagaveni Guduri, Mohana Krishna Irrinki and Repalle Giddaiah","In person"],[2,"10:50","11:10","187","Beyond Adoption: UPI Usage and Perceived Daily Financial Control Among Individuals: A UTAUT2 Perspective with Financial Self-Efficacy","Anuj Anant Talpallikar and Nishit Kumar Srivastava","In person"],[3,"11:10","11:30","202","Role of Algorithms in Modern Day Banking","Shrikant Kalluri","In person"],[4,"11:30","11:50","288","Towards Responsible Digital Credit: A Conceptual Framework for Sustainable Buy Now, Pay Later (BNPL) Adoption in India","Ayushi Baranwal and G. P. Sahu","In person"],[5,"11:50","12:10","379","Black Gold, Green Shock: Stress-Testing India's Banking Sector for a Disorderly Energy Transition","Dr. Piyush Kumar Singh and Saugat Das","In person"],[6,"12:10","12:30","45","Women's Financial Capability for Inclusive Prosperity: Examining the Behavioural Pathways Linking Perceived Financial Knowledge and Financial Well-Being","Dr Vijayalakshmi R","In person"]]},{"d":"2026-12-26","s":"10:30","e":"12:30","n":8,"t":"From Intent to Action: Consumer Attitudes and the Marketing of Sustainability in Emerging Economies","r":"LT 8","c":"V V Gopal (Education Consultant)","p":[[1,"10:30","10:50","42","The Doom Loop Effect: Accelerating Green Fatigue Through Climate Anxiety and Guilt-Based Sustainability Marketing","Swayam Subhrajit Sahoo, Hardik Mahajan, Swarnim Das and Dr. Suraj Kumar","In person"],[2,"10:50","11:10","61","Psychological Drivers of Circular Product Buying","Arijit Ghosh and Debankur Saha","In person"],[3,"11:10","11:30","147","Trust Under Siege: The Psychology of Consumer Skepticism and Greenwashing in Sustainability Marketing","Proteek Mukherjee and Christy Joselene","In person"],[4,"11:30","11:50","216","Decoding the Environmental Consciousness and the Intention to Purchase Electric Vehicles in India","Souvik Dey","In person"],[5,"11:50","12:10","383","Demystifying Motivation in Masstige Consumption: An Integrated Consumer Value Theory Perspective","Shifa Siddiqui and Dr. Rakesh Kumar","In person"]]},{"d":"2026-12-26","s":"10:30","e":"12:30","n":9,"t":"Behavioural and Responsible Supply Chain Operations","r":"LT 9","c":"TBD","p":[[1,"10:30","10:50","140","Invisible Labour, Unfair Chains: Exploitation in Indian Labour Supply Networks","Pranay Raj Rathore","In person"],[2,"10:50","11:10","299","Supplier-Induced Crises in Multi-Tier Supply Chains: A Systematic Review of Responsibility Transfer, Downstream Consequences and Managerial Responses.","Shweta Goswami and Gitesh Chavan","In person"],[3,"11:10","11:30","327","A study on strategies for easing barriers towards adoption of performance based contract (PBC) within Information Technology ecosystem","Rajesh Shastry, Firdaus Khan and Aditya Narvekar","In person"],[4,"11:30","11:50","328","Managerial Overconfidence and Perishable Food Replenishment under Demand Uncertainty: A Behavioural Newsvendor Experiment","Sidratul Muntaha","In person"],[5,"11:50","12:10","534","Climate Risk Exposure and Supply Chain Resilience in Agrifood Processing SMEs: The Moderating Role of Organisational Adaptive Capabilities in Eight Climate-Vulnerable Economies","Ivanio Muhongo","In person"]]},{"d":"2026-12-26","s":"10:30","e":"12:30","n":10,"t":"AI Governance, Trust and Responsible Technology","r":"LT 5","c":"TBD","p":[[1,"10:30","10:50","182","Redefining Managerial Decision Rights in the Age of Agentic ERP: Developing and Validating a Human–AI Decision Authority and Accountability Framework for Manufacturing Enterprises","Tarveen Durai and Dr. Preeti Sharma","In person"],[2,"10:50","11:10","258","Finfluencer Advice Adoption in an AI-Mediated Information Environment: A Conceptual Extension of the Information Adoption Model","Saurabh Sharma and Prof. Ganesh Prasad Sahu","In person"],[3,"11:10","11:30","373","A Comparative Analysis of AI Readiness assessment Frameworks for Governance, Risk Management, and Compliance environments","Gyanesh Ojha and Dr. Hemant Sahu","In person"],[4,"11:30","11:50","365","Temporal Nudge Decay Theory: A Governance Framework for AI-Mediated Consumer Environments","Monika Royal","Online"],[5,"11:50","12:10","393","Investigating the Human AI Authenticity Paradox in Digital Marketing and its Influence on Consumer Trust and Purchase Decision-Making","Kaavya V and Dr. Vinayagam K","Online"]]},{"d":"2026-12-26","s":"16:45","e":"18:15","n":11,"t":"HR Digitalisation and the Future of Work","r":"LT 1","c":"TBD","p":[[1,"16:45","17:00","157","Toward Flexible HR Structures: A TISM-MICMAC Readiness Assessment of the HR Business Partner Model","Kisa Zaidi, Naziya Rahman and Zeba Naaz","In person"],[2,"17:00","17:15","184","Beyond Adoption Intention: Explaining the Transition to AI Implementation in Construction Organisations","Abdul Gafoor K A","In person"],[3,"17:15","17:30","337","Human–AI relationship at work: A conceptual review and research agenda","Monika Soni and Dr Rahul Bodhi","In person"],[4,"17:30","17:45","158","Challenges Faced by HR Professionals in the Era of HR Digitalisation: A TISM-Based Study at EFS Facilities","Naziya Rahman, Kisa Zaidi and Zeba Naz","Online"],[5,"17:45","18:00","240","Drivers of Employability and global career Intention among students of Indian Higher Education Institutions: A grounded Theory Approach","Vineet Tuli, Sandhir Sharma and Meenal Arora","Online"]]},{"d":"2026-12-26","s":"16:45","e":"18:15","n":12,"t":"Digital and AI-Driven Consumer Behaviour","r":"LT 2","c":"TBD","p":[[1,"16:45","17:00","313","TECHNOLOGY-ENABLED SHOPPING EXPERIENCE (TESE) IN SHAPING YOUNG CONSUMERS' BUYING BEHAVIOUR: THROUGH BRAND ENGAGEMENT IN RETAIL BUSINESS","Neha Tiwari H","In person"],[2,"17:00","17:15","309","Trust Laundering: A Meta-Analysis of Trust Deficit when origin of the recommendation is disclosed","Parnab Naskar and Anogh Roy Acharya","In person"],[3,"17:15","17:30","311","The Role of Emotional Valence and Aesthetic Quality in Online Review Helpfulness","Jyoti Prajapati and Pradeep Kumar Roy","In person"],[4,"17:30","17:45","212","From Digital Stimuli to Impulse Buying: Featuring Purchase Temptation Effect in Quick Commerce - An S-O-R Model Approach","Shilpi Gupta, Sharanya Shrouthy and Suraj Kumar","Online"],[5,"17:45","18:00","283","The Psychology of AI – Driven Marketing: Cognitive, Affective, and Ethical Pathways to consumer Response” A Systematic Review and Mechanism-Based Framework","Tanu Mishra and Dr. Saurabh Mishra","Online"],[6,"18:00","18:15","296","Beyond the Digital Closet: Understanding Consumer Intention to Use Virtual Wardrobes for Sustainable Fashion Consumption","Akash Sharma and Saurabh Mishra","Online"]]},{"d":"2026-12-26","s":"16:45","e":"18:15","n":13,"t":"Healthcare Governance and Health Technology","r":"LT 3","c":"TBD","p":[[1,"16:45","17:00","369","On Exploration of Key Determinants of Health Care Governance through Systematic Literature Review (SLR) and their Analysis","Remica Aggarwal and Rajya Laxmi M","In person"],[2,"17:00","17:15","527","Can Health Cooperatives Deliver Accessible, Affordable, Quality and Timely Healthcare? A Systematic Scoping Review","Sumit Meshram and Dr Sagar Wadkar","In person"],[3,"17:15","17:30","295","From Engagement to Sustained Use: A Theory-Driven Systematic Review of Cognitive-Affective Pathways and Perceived Value in Wearable Health Technology","Tripti Pandey, Captain R.K.R. Kondasani and Dr. Divesh Kumar","Online"],[4,"17:30","17:45","370","AI-Based Cold Chain Monitoring for Medicines and Vaccines Using ESP32 with a Bilingual English–Tamil Interface","Magimaa Sree S, Madhu Mita S, Mamatha D and Dhanabal Rengasamy","Online"],[5,"17:45","18:00","382","An Integrated Embedded System for Blood Storage Monitoring, RFID-Based Traceability, And Expiry-Aware Inventory Prioritization","Sourish K, Anand S, Pranav D and Dhanabal Rengasamy","Online"]]},{"d":"2026-12-26","s":"16:45","e":"18:15","n":14,"t":"Financial Regulation, Taxation and Governance","r":"LT 4","c":"TBD","p":[[1,"16:45","17:00","348","Moderating Effect of General Anti-Avoidance Rule and Place of Effective Management in Controlling Profit Shifting of Indian MNC’s to Tax Havens","Arunima P, Velmurugan Palaniappan Shanmugam and K V Ramesh","In person"],[2,"17:00","17:15","577","Mandatory CSR and Corporate Financial Flexibility: Quasi-Experimental Evidence from India.","Raghu Babu Mannem","In person"],[3,"17:15","17:30","76","The Role of Payment Infrastructure in Trade De-Dollarization: Evidence from Asia and Russia, 2015–2025","K Gowri Shankar","Online"],[4,"17:30","17:45","96","Regulating the Invisible: AI-Driven Regulatory Intelligence and Governance Innovation in Emerging-Market Insurance Supervision","Mohsen Gharahkhani, Feryal Farakesh and Prawin Chandra Mishra","Online"],[5,"17:45","18:00","530","Financial Well-being and its Consequences: A Systematic Review of Literature and Future Research Agenda","Deepali Deepali, Rameshkumar Subramanian, Sunita Sunita, Ayushi Mehta and Aman Bansal","Online"]]},{"d":"2026-12-26","s":"16:45","e":"18:15","n":15,"t":"Higher Education, Careers and Employability","r":"LT 5","c":"Dr. Namita Dixit","p":[[1,"16:45","17:00","90","Integrating Generative AI into Management Education: Effects on Student Engagement, Learning Design, and Assessment Readiness","Himadri Shaktawat and Suraj Kumar","In person"],[2,"17:00","17:15","170","Workation as an Emerging Work Arrangement: A Study of Employee Outcomes in India","Oviyapriya K, Dr. Kavitha M, Jenithakarthiga S, Booma S and Sowmiya A","In person"],[3,"17:15","17:30","239","Leading Digital Transformation in Higher Education: A Grounded Theory of Academic Leadership Capabilities, Organizational Conditions and Institutional Outcomes.","Diyani Balthazaar","In person"],[4,"17:30","17:45","276","The Compounding Cost of Deferred Self-Knowledge: A Lifecycle Model Linking Adolescent Career-Decision Gaps to Adult Person–Job Mismatch and Organisational Attrition","Prof. Rajesh Bhatt and Asitkumar Shukla","In person"],[5,"17:45","18:00","305","Teachers as a Digital-Era Workforce: Essays on Online Teaching, Technology Adoption, and Care Labor in K-12 Education","Devi Priya S","In person"]]},{"d":"2026-12-27","s":"14:30","e":"16:00","n":1,"t":"(Un)fair Labour Supply Chain","r":"LT 1","c":"Nikunj Kumar Jain (IIM Nagpur)","p":[[1,"14:30","14:45","36","Working Conditions, Supply Chain Social Sustainability, and Supply Chain Transparency: An Integrated Framework","Jighyasu Gaur","In person"],[2,"14:45","15:00","350","Green supply chain Management Practices: A Study of Small & Medium Enterprises in Punjab","Rajwinder Singh","In person"],[3,"15:00","15:15","197","When Fairness Meets Uncertainty: Rethinking the Supply Chain Contract Design","Satender Pal Singh","Online"],[4,"15:15","15:30","201","Collaboration mechanism for an e-commerce supply chain under fairness concern","Arnab Adhikari","Online"],[5,"15:30","15:45","210","Fashion Apparel Supply Chain Coordination using the Specially-Designed Contract: A Game-Theoretic Application","Arnab Adhikari","Online"]]},{"d":"2026-12-27","s":"14:30","e":"16:00","n":2,"t":"AI for Grand Challenges: Responsible Innovation, Human-Centric Design and Policy for Sustainable Futures","r":"LT 2","c":"Vaibhav Mishra (IBS Hyderabad); Co-chair: Preshita Neha Tudu (IBS Hyderabad)","p":[[1,"14:30","14:45","112","AI-Generated Advertisements and Their Impact on Brand Recall and Consumer Behaviour Among Gen Z","Kairav Burnwal, Suraj Kumar and Naveen Hn","In person"],[2,"14:45","15:00","264","Evaluating Firm performance through Strategic Alignment of AIoT and Knowledge Management Practices in Healthcare Sector","Shailja Tripathi","In person"],[3,"15:00","15:15","279","From Connected to Cognitive Healthcare: AI-Enabled IoT for Context-Aware Decision-Making","Shailja Tripathi","In person"],[4,"15:15","15:30","100","Limited utilization of healthcare services under PMJAY Scheme: Blaming Information Asymmetry","Shashi Kant Sharma","Online"],[5,"15:30","15:45","151","Role of Perceived Sustainability in Metaverse-Based Medical Education","Samprada Dekate and Prashant Mehta","Online"]]},{"d":"2026-12-27","s":"14:30","e":"16:00","n":3,"t":"Green Innovation, Environmental Policy and FinTech for Inclusive and Sustainable Economic Growth","r":"LT 3","c":"Ankur Gill (Swami Vivekanand Group of Institutions)","p":[[1,"14:30","14:45","307","Investment, Financing, and Dividend Sustainability","Diwahar Nadar","In person"],[2,"14:45","15:00","550","Beyond Digital Inclusion: The Dual Pathways Linking Digital Financial Literacy, Payment Use and Financial Resilience","Divyanshi Agrawal and Prof. Tanuj Nandan","In person"],[3,"15:00","15:15","109","Digital Payments, Financial Inclusion, and Small-Enterprise Resilience across 21 Emerging and Advanced Economies","Mohd Shahid Ali","Online"],[4,"15:15","15:30","342","FinTech-enabled Financial Inclusion and Financial Resilience among Farmers: Implications for Sustainable Growth in Semi-Urban Areas","Pooja Jain and Rachit Jain","Online"],[5,"15:30","15:45","343","AI-Enabled Financial Inclusion and Digital Empowerment as Drivers of Sustainable Performance among Manufacturing SMEs in Madhya Pradesh","Pooja Jain","Online"]]},{"d":"2026-12-27","s":"14:30","e":"16:00","n":4,"t":"AI, MarTech and Sustainable Marketing: Reimagining Digital Consumer Engagement","r":"LT 4","c":"Yatish Joshi (IIM Nagpur)","p":[[1,"14:30","14:45","213","Beyond Authenticity: The CARE Framework for Responsible Influencer–Brand Partnerships in Sustainable Markets","Kalpak Kulkarni","In person"],[2,"14:45","15:00","67","Trust Architecture for Sustainable Brands: Integrating Certification, Blockchain, and AI Personalization","Nishchala Sripathi and Jatoth Sai Kirans","In person"],[3,"15:00","15:15","68","Green Digital Literacy and Sustainable Consumer Behaviour: The Mediating Role of Green Skepticism and Attitude","Athira A M and Dr Sujesh Cp","Online"],[4,"15:15","15:30","152","Sustainable Marketing at the Point of Sale: An Empirical Study of Electric-Vehicle Retailers' Practices, Perceptions, and Barriers in Karnataka, India","Shivabeerappa M, Priya K and Dr. T. P. Renuka Murthy","Online"],[5,"15:30","15:45","235","From Message to Motivation: The Role of Influencer Type and Framing in Shaping Sustainable Purchase Intention","Rashmita Saran and Mandakini Paruthi","Online"],[6,"15:45","16:00","268","Can GenAI drive Food Waste Reduction? Examining Sustainable Consumption Behaviour Among Indian Gen Z Consumers","Triveshika S S","Online"]]},{"d":"2026-12-27","s":"14:30","e":"16:00","n":5,"t":"Pedagogical Innovation in Management Education","r":"LT 5","c":"Vinay Kumar Kalakbandi (IMT Hyderabad)","p":[[1,"14:30","14:45","247","Navigating Complexity: Leveraging Simulation for Management Education","Sandip Solanki","In person"],[2,"14:45","15:00","252","Pramati Technologies: Belief Before Blueprint - Organizational Resilience and Culture-Led Adaptive Strategy","Kalyan Ram Kuppachi","In person"],[3,"15:00","15:15","378","Digital Payment Usage and Sustained Financial Inclusion among University Students: The Roles of Awareness, Financial Literacy and Satisfaction","Dr.C. Mallesha","In person"],[4,"15:15","15:30","269","Atmanirbhar Bharat and India's Strategic Positioning through Regional Groupings and Free Trade Agreements","Namita Dixit","In person"],[5,"15:30","15:45","18","Managing Programs for Digital Payments Integration and Financial Inclusion","Anand Lokhande","Online"],[6,"15:45","16:00","19","From Tools to Stewardship: Quantitative Case Journeys for Program Managers","Anand Lokhande","Online"]]},{"d":"2026-12-27","s":"14:30","e":"16:00","n":6,"t":"Technology, Change and Employee Well-Being for Sustainable and Inclusive Growth","r":"LT 6","c":"Saboohi Nasim (AMU Aligarh)","p":[[1,"14:30","14:45","27","Is JD-R theory a “good theory”? Evidence from a Bibliometric and Content Analysis","Ritu Gupta and Incy Pandey","In person"],[2,"14:45","15:00","58","Impact of AI-Augmented Leadership on Psychological Safety and Employee Engagement in Hybrid Work-Mediating AI Trust and Moderating AI Transparency","Renuka Dewangan and Raghavendra Sode","In person"],[3,"15:00","15:15","250","OSM-EMIA: A Systematic Review on Sustainability through Employee Engagement, Micro-Behaviour, Motivation & AI Personalization","Lalitha T","In person"],[4,"15:15","15:30","377","From gendered to gender-inclusive marketing praxis: A literature review of the conceptualization of gender","Nivedita Bhanja","In person"],[5,"15:30","15:45","524","Inclusion Policies for people with Disabilities: A case study of 2 Corporates in India","Ranjana Agarwal, Adya Rani and Amrita Kamalini Bhattacharayya","In person"],[6,"15:45","16:00","275","When Algorithms Watch,Set and Judge: Human Oversight and Employee Well-being in Algorithmic Management","Lavanya R S and Sowmya G","In person"]]},{"d":"2026-12-27","s":"14:30","e":"16:00","n":7,"t":"People, Technology and Workplace Transformation: Shaping the Future of Work","r":"LT 7","c":"Namrata Chatterjee (IBS Hyderabad)","p":[[1,"14:30","14:45","43","How Employees Build Personal Brand Equity in Hybrid Work Settings: The Influence of Job Crafting and the Mediating Role of Work Engagement","Ramesh Venkatraman, Swati Alok, Pavani Prabha Tanaji and Krishnamurthy Bindumadhavan","In person"],[2,"14:45","15:00","162","Employee - Perceived Artificial Intelligence Orientation and Business Model Innovation","Durgam Sathyanarayana and Dr.Sudeepta Pradhan","In person"],[3,"15:00","15:15","214","Keeping It Flexible or Making It Formal? Rethinking HR Formalization in Startups","Harita Malisetti and Punam Singh","In person"],[4,"15:15","15:30","234","Standing Out, Delivering Results: How Supervisor Support Builds Personal Brand Equity in Hybrid Work","Ramesh Venkatraman, Swati Alok, Pavani Prabha Tanaji and Krishnamurthy Bindumadhavan","In person"],[5,"15:30","15:45","552","Role of Employee Empowerment in Driving Performance","Affan Arshad","In person"]]},{"d":"2026-12-27","s":"14:30","e":"16:00","n":8,"t":"Innovation and Sustainable Development","r":"LT 8","c":"Sayan Banerjee (IMT Nagpur)","p":[[1,"14:30","14:45","191","Energy Disclosures and Firm Performance Nexus in Emerging market: Do Pollution Intensity Matter?","Gaurav Kumar and Matwal Singh","In person"],[2,"14:45","15:00","207","Digital Twins as Catalysts for Resource Efficiency: An Interdisciplinary Framework for Sustainable Business Transformation","Chanchal Kushwaha and Sanjiva Shankar Dubey Sanjiva Shankar Dubey","In person"],[3,"15:00","15:15","229","The nexus between Economic Growth and Global Uncertainty: Role of the Institutional Quality","Irfan Ahmad Shah and T M Sivadasan","In person"],[4,"15:15","15:30","384","Too Much Exploitation Too Soon? Impact-Measurement Capability and Accelerator Selection Across National Cultures","Aindrila Chatterjee and Saikat Banerjee","In person"],[5,"15:30","15:45","535","Renewable Energy Innovation and Sustainable Economic Growth: Trends, Challenges and Opportunities","Pragya Prashant Gupta","In person"],[6,"15:45","16:00","163","From Circularity to Climate Resilience: Uncovering the Capability Pathway in Indian Auto-Component Manufacturing Firms","Shubhangini Rajput","In person"]]},{"d":"2026-12-27","s":"14:30","e":"16:00","n":9,"t":"Creating the Future: Entrepreneurship, Innovation and Startup Ecosystems","r":"LT 9","c":"Ambrish Singh (REC Azamgarh)","p":[[1,"14:30","14:45","31","Structural Flexibility in Technology Consulting Firms: Dynamic Capabilities and Service Delivery Transitions","Siddharth Majhi","In person"],[2,"14:45","15:00","474","Performance and the Use of Contractual and Relational Governance in Franchise Relationships","Satyendra Pandey","In person"],[3,"15:00","15:15","272","Achieving competitive advantage in SMEs: A dynamic capabilities view","Aditya Kumar Sahu","In person"],[4,"15:15","15:30","526","Filling Voids, Drawing Boundaries: How a State-Built Exchange Reshapes Social Enterprises’ Access to Finance.","Satish Kumar and Dhirendra Mani Shukla","In person"],[5,"15:30","15:45","533","EXPLORING CULTURAL ENTREPRENEURSHIP OPPORTUNITIES IN THE DIASPORA MARKET SPACE INTEGRATING INDIAN HERITAGE CRAFTS WITH THE NOSTALGIA OF GLOBAL ETHNIC COMMUNITIES","Barathy Paramasivan and Dr Deepmala Baghel","In person"]]},{"d":"2026-12-27","s":"14:30","e":"16:00","n":10,"t":"Green Consumer Behaviour and Electric Vehicle Adoption","r":"Old MDP Room","c":"Santanu Roy (IILM New Delhi)","p":[[1,"14:30","14:45","88","Influence of Self and Social Determinants on Electric Vehicle Purchase Intention: Examining the Roles of Green Self-Identity, Self-Esteem, and Social Value in India","Nitin Gupta and Mahesh Ramalingam","In person"],[2,"14:45","15:00","123","Beyond the Barriers: How Trust and Concern for Future Consequences Shape Electric Vehicle Adoption","Nishtha Rai and Shaon Sen","In person"],[3,"15:00","15:15","215","Decoding Sustainable Packaging: A Qualitative Study of Consumer Meaning, Value, and Purchase Response","Yashoda Kulkarni and Gauri Joshi","In person"],[4,"15:15","15:30","321","Consumer Loneliness and Green Marketing: How Belonging-Focused Communication Influences Sustainable Purchase Intention","Alice Arya and Sourabh Arora","In person"],[5,"15:30","15:45","359","Factors impacting Electric Vehicle adoption among On-Demand Food Delivery riders: a Grounded Theory Approach","Praveen Puram","In person"]]},{"d":"2026-12-27","s":"16:15","e":"17:45","n":11,"t":"Regulatory Innovation: Sandboxes for InsurTech, HealthTech, ClimateTech, RegTech and Digital Platforms","r":"LT 1","c":"Abhijit K Chattoraj (Risk Management Association of India)","p":[[1,"16:15","16:30","211","Bank Failures, Risk Management and Regulatory Resilience for Sustainable Growth","Deepak Tandon, Dr Neelam Tandon and Aastha Tandon","In person"],[2,"16:30","16:45","528","Climate Finance Taxonomies as Governance Instruments: A Comparative Political Economy Perspective on the European Union, China and India","Ranjit G Nair and Hema Gwalani","Online"],[3,"16:45","17:00","129","A Structural Model of Regulatory Governance for Enhancing Insurance Industry Resilience: An ISM-MICMAC Approach","Sanaz Baee, Sara Haghighivand and Sharma Shashi Kant","Online"],[4,"17:00","17:15","133","GREEN SWAN RISKS AND SUSTAINABLE INSURANCE: EVALUATING IRDAI’S ROLE IN BUILDING CLIMATE-RESILIENT INSURANCE IN INDIA","Vidhi Singhal and Manoj Kumar Pandey","Online"],[5,"17:15","17:30","194","Tourism Governance and Community Empowerment: Reimagining Policy Frameworks for Sustainable Destination Development.","Dr. Sarani Bhaumik","Online"]]},{"d":"2026-12-27","s":"16:15","e":"17:45","n":12,"t":"Algorithmic Management and Decent Work: Governance, Job Quality and Accountability","r":"LT 2","c":"Prashant Mehta (Symbiosis International University)","p":[[1,"16:15","16:30","219","What does educated youth unemployment mean for households? Evidence of heterogeneous costs from India’s labour force","Basit Abdullah and Gargi Sridharan","In person"],[2,"16:30","16:45","340","Commuting Stress and Aggressive Driving: The Moderating Role of In-Vehicle Technology in Urban India","Preshita Tudu and Vaibhav Mishra","In person"],[3,"16:45","17:00","572","Can Algorithms and Humans Work Together? Socio-Technical Alignment, Spatial Proximity, and Collaboration in Logistics Platforms","Aruna Polisetty","In person"],[4,"17:00","17:15","15","The Effects of Platform Worker Behaviours on Customer Experiences in the Platform-Mediated Service Encounter","Swati Singh and Rhulia Nukhu","Online"],[5,"17:15","17:30","291","Governing the Gig: Algorithmic Control, Payment Design, and the Making of Worker Insecurity in India’s Platform Economy","Reet Bahl","Online"],[6,"17:30","17:45","181","Bridging Cultures, Enhancing Engagement: The role of Cultural Intelligence at workplace","Amitabh Kodwani and Tushita Kodwani","Online"]]},{"d":"2026-12-27","s":"16:15","e":"17:45","n":13,"t":"Strategic CSR and Business Model Innovation for Sustainable and Inclusive Futures","r":"LT 3","c":"Sudeepta Pradhan (IBS Hyderabad)","p":[[1,"16:15","16:30","9","Impact Assessment of CSR Initiatives of Firms: A Framework Integrating SDGs and IRIS+ Metrics","Ishika Sinha and Aindrila Chatterjee","In person"],[2,"16:30","16:45","121","Building Organizational Resilience through Strategic CSR: The Unilever Lifebuoy Case study","Ritisha Pabbaraju","In person"],[3,"16:45","17:00","141","Beyond the Foundation: Why Strategic CSR Forced Unilever to Retire “Fair” — Brand Negativity, Rebranding and Nudging in India","Manoj Kumar Puralasetty","In person"],[4,"17:00","17:15","290","Entrepreneurship in the Age of Digital Transformation: Emerging Opportunities at the Intersection of AI, Innovation and Sustainability","Lata Kumari Pandey and Ambrish Singh","In person"],[5,"17:15","17:30","246","Exploring Factors Shaping Crowdfunding Adoption Intentions in Developing Economies: Insights from UTAUT, TRA, and CB Theory","Sandip Solanki","In person"]]},{"d":"2026-12-27","s":"16:15","e":"17:45","n":14,"t":"Marketing Strategies for Circular Economy and Green Transformation","r":"LT 4","c":"Suchita Vishwakarma (IILM Lucknow)","p":[[1,"16:15","16:30","20","Environmental CSR Certification in a Vertical Two-Tier Market","Ajay Sharma","In person"],[2,"16:30","16:45","224","Analysing the Impact of Algorithmic Transparency and Data Privacy Concerns on Consumer Trust and Circular Economy Adoption","Shweta Soman","In person"],[3,"16:45","17:00","273","AI-Enabled Personalization and Customer Experience in Electronic Fashion Retail: A Bibliometric Review","Sayan Banerjee and Ajitabh Dash","In person"],[4,"17:00","17:15","293","Shall Ye (Not) Do It Thyself? Retailer Strategies to Validate Sustainability Attributes of Product","Ranit Saha","In person"],[5,"17:15","17:30","583","The Impact of Greenwashing on Consumer Trust in Sustainable Brands","Sweta Singh and Rahul Bhagat","In person"],[6,"17:30","17:45","82","Balancing Thrill and Sustainability: Drivers of Sustainable Adventure Tourism Intention","Sriram Soundararajan and Jatoth Sai Kiran","In person"]]},{"d":"2026-12-27","s":"16:15","e":"17:45","n":15,"t":"Enabling Transformation through Institutions, Governance and Incentives","r":"LT 5","c":"Irfan Ahmad Shah (IMT Hyderabad)","p":[[1,"16:15","16:30","228","Club Convergence and Neighbor’s Effect: Interfacing Economic Growth, Renewable Energy Consumption, and CO2 Emission","Arfat Ahmad Sofi","In person"],[2,"16:30","16:45","120","From Technology Acceptance to Sustainable Digital Public Services: Evidence from CSC 2.0 Village-Level Entrepreneurs in India","Kalicharan Sabat and Brinda Sampat","In person"],[3,"16:45","17:00","186","Pakistan’s Counterterrorism Approach and Regional Trade Disruption: Implications for India’s Connectivity Diversification","Divya Anand and Santanu Roy","In person"],[4,"17:00","17:15","573","The Role of Government Environmental Policies in Promoting Sustainable Development: Evidence from India","Ankur Gill","In person"],[5,"17:15","17:30","574","The Role of FinTech in Promoting Inclusive and Sustainable Economic Growth","Satish Chander Sharma","In person"],[6,"17:30","17:45","294","Transitioning from Regulatory Compliance to Regulatory Capability: Addressing the Adoption Gap in BFSI","Indrajeet Sen","Online"]]},{"d":"2026-12-28","s":"14:30","e":"16:00","n":1,"t":"Sustainable Finance, Financial Innovation and Policy for Resilient Growth","r":"LT 1","c":"Deepak Tandon (IMS Ghaziabad)","p":[[1,"14:30","14:45","254","FinTech Adoption and Growth of Small Entrepreneurial Ventures: The Mediating Role of Financial Inclusion","Neeraj Kumar Arya, Soumya Mishra and Dr. Ambrish Singh","In person"],[2,"14:45","15:00","124","Digital Platforms and Community-Based Insurance Distribution: Bima Sakhi Initiative for Achieving Insurance Inclusion","Saloni Sinha and Dr Abhijit K Chattoraj","Online"],[3,"15:00","15:15","189","Unmasking customer-centricity: Have we lost the plot in sustainable financial marketing?","Mallika Suresh and Githa Heggde","Online"],[4,"15:15","15:30","525","Financial Sustainability of MSME Handloom Clusters in India: Integrating ESG Practices, Green Finance and Circular Economy Principles","Sudha Balajee","Online"],[5,"15:30","15:45","536","Financial Performance and ESG Disclosure: A Cross-Sectoral Analysis Across Industries","Rafeya Mantasha, Sheafa Imtiyaz and Mayank Parashar","Online"]]},{"d":"2026-12-28","s":"14:30","e":"16:00","n":2,"t":"Finance and Investment: Global Perspectives","r":"LT 2","c":"Diwahar Sunder Nadar (IIM Sambalpur)","p":[[1,"14:30","14:45","317","Title: Decoding Herding Behaviour in Emerging Market: Evidence from Institutional vs Retail Trades","Apoorv Mathur and K. Kiran Kumar","In person"],[2,"14:45","15:00","75","Resilience or Reallocation? A Four-Country Comparative Study of Equity Market Reactions to Terrorism","Dhanush M N, Shivakashi Sharma and Dr. Haresh Barot","Online"],[3,"15:00","15:15","326","Investor Susceptibility to Greenwashing: Do Retail Investors Fall for ESG Marketing More Than Institutional Investors?","Sejal Verma, Sunaina Kamboj and Mohd Shahid Ali","Online"],[4,"15:15","15:30","17","Unveiling the nexus between Dividends and Firm Life Cycle: Evidence from India","Dr. Ravinder","Online"],[5,"15:30","15:45","86","Corporate Governance and Board Effectiveness in Driving Organizational Performance: The Mediating Role of Innovation Capability and the Moderating Role of CSR","Esteban Alfaro Cortes, Noelia Garcia Rubio and Osama Al Rebi","Online"]]},{"d":"2026-12-28","s":"14:30","e":"16:00","n":3,"t":"Technology, Employees and Organizations: Sustainable Growth through Human-Centric Digital Transformation","r":"LT 3","c":"Preshita Neha Tudu (IBS Hyderabad)","p":[[1,"14:30","14:45","548","Reimagining Faculty Roles in the Generative AI Era: A Multidimensional Conceptual Framework for Higher Education","Dr. Yogeshwari Giri","In person"],[2,"14:45","15:00","40","Agent-Infrastructure Fit: How AI Agents Are Redefining the Governance of Public Digital Data Infrastructure","Hema Raju Barri and Chandana Charitha Peddinti","Online"],[3,"15:00","15:15","132","Experiencing AI-Driven Organizational Transformation in Higher Education: Employee Perspectives on Work and Well-Being","Dr. Saloni Chitkara, Dr.Anju Tripathi and Dr.Sahil Gupta","Online"],[4,"15:15","15:30","281","Generative AI as a catalyst for research innovation: Pursuing epistemic validity and decision-making boundaries","Dr. Siddhartha Bhattacharya, Dr Charu Bansal, Dr. Sukhamaya Swain and Prof. Adrija Banerjee","Online"],[5,"15:30","15:45","529","Sustainable HR Analytics: A Capability–Legitimacy Framework for Responsible Performance Evaluation and Decision-Making","Priya K, Dr. T. P. Renuka Murthy, Shivabeerappa M and Manasa G.D","Online"]]},{"d":"2026-12-28","s":"14:30","e":"16:00","n":4,"t":"Reimagining Human Capital: Emerging Trends in HR and Organizational Behaviour for the Future of Work","r":"LT 4","c":"Satish Chander Sharma (Babu Banarasi Das University)","p":[[1,"14:30","14:45","37","Workforce Inflexibility Under Continuous Change: Organizational Change Fatigue as a Driver of Quiet Quitting in Academic Institutions","Zeba Naz, Fatima Rashid and Saboohi Nasim","In person"],[2,"14:45","15:00","85","AI ADOPTION AND QUIET QUITTING IN INDIAN IT SECTOR: INTEGRATING SYSTEMATIC LITERATURE REVIEW WITH EXPERTS INSIGHTS","Ramsha Khan and Saboohi Nasim","In person"],[3,"15:00","15:15","54","Employee Wellbeing and Workplace Outcomes in Indian Banking Sector : Building A Resilient Organization","Ishani Chakraborty and Saboohi Nasim","Online"],[4,"15:15","15:30","111","Green Human Resource Management as a Human Capital Development Strategy: Evidence from Higher Education Institutions","Riya Sharma","Online"],[5,"15:30","15:45","81","Building Sustainable Workplaces through Organizational Culture: The Role of Employee Well-being in Enhancing Retention in the Indian Pharmaceutical Industry","Suhasram Chadhuve and Dr Sireesha Rani Vasa","Online"]]},{"d":"2026-12-28","s":"14:30","e":"16:00","n":5,"t":"Business Analytics, Machine Learning and Forecasting Applications","r":"LT 5","c":"Jighyasu Gaur (IIM Raipur)","p":[[1,"14:30","14:45","278","Cluster Labeling in K-means and Hierarchical Cluster Analysis","Ram Kumar Dhurkari","In person"],[2,"14:45","15:00","263","Strategic Assessment of Supply Chain Digitization Barriers and Their Implications for the sustainability","Krishna Dadsena","Online"],[3,"15:00","15:15","387","Collaborative Edge-Based Road Hazard Detection and Mapping","Aksh Sheoran","Online"],[4,"15:15","15:30","566","Transparent Housing Valuation through Structural, Demographic, and Airborne Signals: An Open Modeling and Visualization Prototype","Era Bhanot","Online"],[5,"15:30","15:45","567","Ambiguity Premiums in Green Versus Brown Energy Finance: Evidence from China‘s Dual Carbon Transition","Era Bhanot","Online"]]},{"d":"2026-12-28","s":"14:30","e":"16:00","n":6,"t":"Supply Chain Management","r":"LT 6","c":"Rajwinder Singh (Punjabi University Patiala)","p":[[1,"14:30","14:45","1","An Integrated Causal and Dynamic Modeling Approach to Supply Chain Flexibility: Evidence from the Soap Manufacturing Industry","Rohit Singh and Sachin Modgil","In person"],[2,"14:45","15:00","47","Strategic Co-opetition and Service Differentiation in Automotive Rebadging: A Game-Theoretic Approach","Deepika Jain and Sirish Gouda","In person"],[3,"15:00","15:15","53","Tracing the Evolution of Supply Chain Resilience - A Review of Literature Reviews","Abhishek Tiwari and Anand Gurumurthy","In person"],[4,"15:15","15:30","389","Forecasting the air traffic, the lifeline of the North-Eastern Region of India","Ayush Kumar, Rupesh Kumar, Sarbjit Singh Oberoi and Priya Sukrithanandan","In person"],[5,"15:30","15:45","562","Optimizing Last-Mile Delivery with Balanced Workload Distribution and Cost-Effectiveness in Rapid Parcel Delivery Services","Rohit G, Ramesh Krishnan and P N Ram Kumar","In person"],[6,"15:45","16:00","587","Understanding Household Waste Separation Behavior among Urban Indian Residents: Extending the Model of Goal-Directed Behavior","Namrata Chatterjee","In person"]]},{"d":"2026-12-28","s":"14:30","e":"16:00","n":7,"t":"Smart, Sustainable & Resilient Enterprises: AI, Industry 4.0 and Data-Driven Innovation for Operations and Supply Chains","r":"LT 7","c":"Samyadip Chakraborty (IMI Kolkata)","p":[[1,"14:30","14:45","57","Agentic Intelligent Digital Twin Readiness for Capital Goods Sector in India: Fresh Insights from DEMATEL Inspired Framework","Surajit Ghosh Dastidar and Indranil Ghosh","In person"],[2,"14:45","15:00","65","Advancing Sustainable Cable Manufacturing Through AI Assisted Energy Prediction and Process Optimization","Vasamsheti Adarsh, Dr Sashikala Parimi, Dr. Vaibhav Mishra and Dr. Anusha Sreeram","In person"],[3,"15:00","15:15","66","OEE 4.0: Integrating Delivery, FTR, and Process Capability for Manufacturing Operational Excellence","Vasamsheti Adarsh, Dr Sashikala Parimi, Dr. Vaibhav Mishra and Dr. Anusha Sreeram","In person"],[4,"15:15","15:30","262","Strategic assessment of impact and benefits of industry 4.0 in pharmaceutical manufacturing: An Indian Perspective","Abhijeet Digalwar, Prasad Mane and Rishi Kumar","In person"],[5,"15:30","15:45","432","Beyond Traditional Econometrics: Implementing Causal Machine Learning for Enterprise-Level Price Elasticity Computation","Madhusudan Noolu, Sanyam Jain, Chiranjiv Das and Vishwesh Khandkar","In person"]]},{"d":"2026-12-28","s":"14:30","e":"16:00","n":8,"t":"Pro-social Organizing to Address Grand Challenges of Inequality, Precarity and Marginalization","r":"LT 8","c":"Ahmad Faraz Khan (IMT Hyderabad)","p":[[1,"14:30","14:45","13","Evaluating Workforce Participation, Gender Parity, and Ecological Resilience in Guaranteed Employment Schemes: A Structural TISM-MICMAC Analysis of MGNREGA","Dhanuja Shri Loganathan and Mythily M","In person"],[2,"14:45","15:00","361","Spatial Concentration of Child Malnutrition in India: A District-Level Theil Decomposition and Convergence Analysis (NFHS-4 to NFHS-5)","Owais Qadir, Rajorshi Sen Gupta and Arfat Ahmad Sofi","In person"],[3,"15:00","15:15","388","Learnings from past famines for future sustainable agriculture","Nivedita Bhanja","In person"],[4,"15:15","15:30","575","Adoption of Modern Agricultural Techniques among Farmers Leads to Sustainable Agricultural Productivity: A Systematic Literature Review","Durge Krancy Suresh","In person"]]},{"d":"2026-12-28","s":"14:30","e":"16:00","n":9,"t":"ESD, Sustainability & CSR: An Inclusive Growth","r":"LT 9","c":"Deepmala Baghel (IIM Nagpur)","p":[[1,"14:30","14:45","153","Understanding AI Washing in Organizations Through a Systematic Review","Prashant Mehta","In person"],[2,"14:45","15:00","177","Coal to Consciousness: Can Common Good HRM brings business responsibility in the Indian Power Sector?","Biswajit Chatterjee and Susmita Mukhopadhyay","In person"],[3,"15:00","15:15","259","Shareholder Approval of Material Related Party Transactions and Firm Risk: Evidence from India’s LODR Reform","A Sarath Babu and Rohan Kumar Mishra","In person"],[4,"15:15","15:30","344","Seeing Through Green Claims: An AI-Enabled Digital Twin Framework for Greenwashing Detection and Climate Risk in Sustainable Finance","Aditya Kakde and Chandra Shekar Mylavaram","In person"],[5,"15:30","15:45","559","Return Spillover Effects of Artificial Intelligence, Cyber Security, Clean Energy and Equity Markets","Bhuvaneskumar A","In person"]]},{"d":"2026-12-28","s":"14:30","e":"16:00","n":10,"t":"Responsible People Management, Green HRM and Technology at Work","r":"Old MDP Room","c":"Dr. Aruna Polisetty","p":[[1,"14:30","14:45","39","The Influence of Green HRM Practices on Employee Green Behavior and Sustainability Performance in Small Hotels","Harneet Kaur and Anupam Sharma","In person"],[2,"14:45","15:00","93","Green HRM Practices as Determinants of Employee Workplace Well-Being: An Empirical Study of Manufacturing Industries in Kerala & Tamil Nadu","Haridas P K","In person"],[3,"15:00","15:15","330","Contextual AR in Hotel Guest Services: Effects on Task Performance, Engagement, and Satisfaction","Anzar Mehmood Bhatti","In person"],[4,"15:15","15:30","484","The Employee-Side Consequences of AI-Enabled HRM: Competing Perceptual Pathways to Job Insecurity and the Moderating Roles of Transparency and Communication","Dr Ravichandra Bs, Dr. Jalaja Enamala, Dr. Sai Chandu Kandati, Dr Srinivas Donthamsetty and Dr. Neeraja Enamala","In person"],[5,"15:30","15:45","578","From Wrist to Drawer: A Stage-Based Model of Fitness Tracker Disengagement and Abandonment among Indian Users","Nishit Kumar Srivastava, Anuj Anant Talpallikar and Sanchari Ghosh","In person"]]},{"d":"2026-12-28","s":"16:15","e":"17:45","n":11,"t":"AI Driving People-Based Decisions","r":"LT 1","c":"Ritu Gupta (IIM Raipur)","p":[[1,"16:15","16:30","11","Exploring the barriers and enhancers of AI adoption in talent management practices: a grey influence analysis (GINA) approach","Esrafil Ali and Dr. Kailash Chandra Dash","Online"],[2,"16:30","16:45","171","From Compliance to Care: A Systems Model of Responsible People Management, Employee Well-Being, and Organizational Resilience","Dr.Leena","Online"],[3,"16:45","17:00","237","Inclusive Leadership, Human Capital, and Employee Economic Well-Being for Sustainable Growth","Susheel Chhabra, Deepak Tandon and Dr Neelam Tandon","Online"],[4,"17:00","17:15","261","LEAD, RIGHTLY LIGHT: A SYSTEMATIC REVIEW ON ETHICAL LEADERSHIP IN THE ERA OF ARTIFICAL INTELLIGENCE","Priyadharshini Vasudevan","Online"],[5,"17:15","17:30","265","AI Decision Autonomy, Trust, and Employee Discretion: A Moderated Mediation Perspective in Operations Management","Vanshika Tiwari","Online"]]},{"d":"2026-12-28","s":"16:15","e":"17:45","n":12,"t":"Clean Energy and Climate Resilience","r":"LT 2","c":"Bhuvaneskumar A (VIT Business School)","p":[[1,"16:15","16:30","271","Predicting Tariff and Adaptive Pricing Mechanisms for Economically Resilient EV Charging Infrastructure","Sudhanshu Ranjan Singh and Abhijeet K Digalwar","In person"],[2,"16:30","16:45","277","Prioritizing Barriers to Achieve Net-Zero through Indian Freight Business","Ram Kumar Dhurkari","In person"],[3,"16:45","17:00","363","LOW-EMISSIONS DEVELOPMENT STRATEGIES AND THE TRANSITION TOWARDS A NET-ZERO ECONOMY","Rahul Wagh, Ambrish Singh, Dr. Sonal Sharma, Jyoti Borde and Sandeep Dubey","In person"],[4,"17:00","17:15","139","Hyperspectral Remote Sensing for Parametric Insurance: Reducing Basis Risk and Building Climate Resilience in Coastal Bangladesh","Shubasish Barua, Yann-Henri Chemin and Shakil Tanvir","In person"],[5,"17:15","17:30","557","CLIMATE-RELATED SUSTAINABILITY UNCERTAINTY AND BANK RISK: EVIDENCE FROM INDIA'S BANKING SECTOR","Sandipan Banerjee and Swamy Perumandla","In person"]]},{"d":"2026-12-28","s":"16:15","e":"17:45","n":13,"t":"Simulation, Technology and Innovation in Education and Learning","r":"LT 3","c":"Sandip Solanki (Adani University)","p":[[1,"16:15","16:30","74","Technostress and Faculty Burnout in Higher Education: A Job Demand-Resource Perspective","Aparna Rani and Dr. Preshita Neha Tudu","In person"],[2,"16:30","16:45","225","Beyond the Case, Before the Simulation: Teaching Supply Chain Drivers with “CaseSim”","Vinay Kumar Kalakbandi","In person"],[3,"16:45","17:00","323","Love for All, Loyalty for None: Discount-Driven, Category-Specific Loyalty and Customer Lifetime Value in Fashion E-Commerce","Vanya Lochan and Sourabh Arora","In person"],[4,"17:00","17:15","547","Forecasting the rural fintech divide: A socio-technical legitimacy model of business-to-business mobile-payment adoption among micro-enterprises","Dr. Rajesh Kalepu, Dr. Sindhuja P N and Dr. Vishal Mishra","In person"]]},{"d":"2026-12-28","s":"16:15","e":"17:45","n":14,"t":"Navigating Supply Chain Resilience During Turbulent Times","r":"LT 4","c":"Sarbjit Singh Oberoi (IMT Nagpur)","p":[[1,"16:15","16:30","83","A ripple effect on Indian EV Supply chains - a risk prioritization framework for electric vehicles in Industry 5.0","Vijayendra Kumar Gupta","In person"],[2,"16:30","16:45","87","Linking Digital Twin Capability and Supply Chain Resilience: An Integrated Technology–Organization–Environment and Dynamic Capability Lens View","Samyadip Chakraborty, Tulika Chakravorty and Samir Biswas","In person"],[3,"16:45","17:00","95","Price Sensitivity and Customer Loyalty in Q-Commerce: A Study of Metropolitan India","Ms Joyita Chatterjee, Dr. Tanmoy Dasgupta and Dr. Samyadip Chakraborty","In person"],[4,"17:00","17:15","105","AI-Driven Capabilities, Supply Chain Resilience, and Sustainable Service Excellence in Quick Commerce: An Integrated Dual-Path Model","Dr. Samyadip Chakraborty and Prof. Joyita Chatterjee","In person"],[5,"17:15","17:30","270","A Multi-Agent Decision-Support Framework for Coordinating Railway Accident Response","Ajinkya Tanksale and Gyanesh Tripathi","In person"]]},{"d":"2026-12-28","s":"16:15","e":"17:45","n":15,"t":"Behavioural Operations Management","r":"LT 5","c":"Aditya Kumar Sahu (IIM Nagpur)","p":[[1,"16:15","16:30","63","Deceleration: A Behavioural Reasoning Perspective on Competing Motivations to Slow Down","Arijit Ghosh and Debankur Saha","In person"],[2,"16:30","16:45","113","Beyond Investor Attention: Measuring Finfluencer Market Influence and Its Implications for Stock Market Dynamics in India","Dr. Utkarsh","In person"],[3,"16:45","17:00","185","Beyond Good Intentions: Bridging the Attitude–Behaviour Gap in Responsible Consumption: An Integrated TPB–VBN Study among Indian Consumers","Dr Mahipal Reddy Mandadi, Dr Shankar Ch, Dr Sahyaja Ch and Dr Madhusudan Kumar Kota","In person"],[4,"17:00","17:15","266","Digital Cockpit as the New Frontier of Vehicle Evolution: Deriving the Relative Importance of Cockpit Features Using a Multi-Criteria Decision-Making Approach","Sudeep Pawar and Yatish Joshi","In person"],[5,"17:15","17:30","318","Behavioral biases and their influence on underreaction and overreaction: An Agent Based Modeling approach","Vardaan Mathur and Suman Saurabh","In person"]]},{"d":"2026-12-29","s":"09:15","e":"10:45","n":1,"t":"Human Capital, Labour Transitions and Decent Work in Changing Labour Markets","r":"LT 1","c":"Basit Abdullah (IMT Hyderabad)","p":[[1,"09:15","09:30","48","Understanding the Role of Informal Training in Facilitating Artificial Intelligence Adoption among Employees","Akhila Chavali and Namrata Chatterjee","In person"],[2,"09:30","09:45","130","Exploring Ephemeral Collective Organizing for Addressing Societal Grand Challenges of Gender Inequality","Reshma Sultana, Jeevan Vullinthala and Dr.Ahmad Faraz Khan","In person"],[3,"09:45","10:00","549","Beyond Single-Platform HRM: Integrating Cross-Platform Work Demands, Boundary Management, and Worker Well-Being in the Gig Economy","Sreeram Renusri","In person"],[4,"10:00","10:15","241","Digital Lending Applications, Financial Distress, and Over-Indebtedness among Gig Workers and Young Professionals: Evidence from Coimbatore District, India","Josephine Lalitha","Online"],[5,"10:15","10:30","284","SKILL DEMAND IN BUSINESS MANAGEMENT ROLES IN INDIA: Evidence from LinkedIn Job Postings, 2025–2026","Dr Shweta Tiwari","Online"]]},{"d":"2026-12-29","s":"09:15","e":"10:45","n":2,"t":"Towards a Sustainable Business Landscape: Interdisciplinary Approaches to a Resilient Future","r":"LT 2","c":"TBD","p":[[1,"09:15","09:30","154","Greenhushing in Corporate Sustainability: A Systematic Literature Review and Thematic Analysis.","Sudhanshu Singh and Dr. Prashant Mehta","In person"],[2,"09:30","09:45","230","Multi-Pollutant Effects of Greenhouse Gases on Health Indicators in India: Evidence from Regression, MANOVA, and Structural Equation Modeling","Shubhangi Urkude","In person"],[3,"09:45","10:00","30","Artificial Intelligence and Sustainable Consumption: Predicting Consumer Behavior for Sustainable Growth in Emerging Markets","Dr. Kavita Sasidharan Kulkarni","Online"],[4,"10:00","10:15","156","Leadership as the Catalytic Engine of Corporate Sustainability: A Systematic Review of Integrated Managerial Systems","Mainak Sengupta","Online"],[5,"10:15","10:30","390","Beyond Green Claims: Consumer Trust and Sustainable Purchase Decisions in Beauty Marketing - A Systematic Literature Review","Amandu Rasagnamishra","Online"]]},{"d":"2026-12-29","s":"09:15","e":"10:45","n":3,"t":"Knowledge Management and AIoT in the Healthcare Sector","r":"LT 3","c":"Shailja Tripathi (IBS Hyderabad)","p":[[1,"09:15","09:30","351","Moving Worlds, Witnessing Lives: A Travel-Based Research Methodology for Health, Justice, and Wellbeing","Gareth Davey","In person"],[2,"09:30","09:45","571","Reel Danger is the Real Danger: A Stimulus-Organism-Response Analysis of Binge Scrolling Behaviour among Students","Vaibhav Mishra, Preshita Neha Tudu and Bijeta Shaw","In person"],[3,"09:45","10:00","106","Pause the Bite, Restore the Night: A Digital Urge-Surfing Intervention for Nighttime Food Cravings","Vishal R, Dr. Theerthaana P and Shanmugapriya M","Online"],[4,"10:00","10:15","142","“Regulatory Innovation for an Ageing India: AI and Tech Innovations as Enablers for Affordable, Inclusive, Sustainable and Integrated Geriatric Healthcare”","Saloni Sinha, Dr Abhijit K Chattoraj and Manoj Kumar Pandey","Online"],[5,"10:15","10:30","144","HEALTH CARE NEEDS OF THE GERIATRIC POPULATION THROUGH GOVERNMENT HEALTH SCHEMES: LEVERAGING BETTER UTILIZATION WITH DIGITAL AND REGULATORY INTERVENTIONS","Prawin Mishra and Bibhas Chandra","Online"]]},{"d":"2026-12-29","s":"09:15","e":"10:45","n":4,"t":"Sustainable Supply Chain Management","r":"LT 4","c":"TBD","p":[[1,"09:15","09:30","149","Frugal Innovations for Driving Sustainability in Modern Supply Chain Operations: Integrating Circular Economy Principles","Dr. Vikram Hande and Dr. Madhavi Dhole","In person"],[2,"09:30","09:45","183","Does Fair Trade Trickle Down? Worker Outcomes in Labour-Intensive Supply Chains","Nikunj Kumar Jain","In person"],[3,"09:45","10:00","249","From Digital Supply Chain Transformation to Customer Engagement in retail","Sachin Modgil and Rituparna Basu","In person"],[4,"10:00","10:15","274","Bibliometric Trends in Predictive Analytics for Green Logistics: A Scopus-Based Review","Sarbjit Singh Oberoi","In person"],[5,"10:15","10:30","543","Exploring Sustainability in the Fashion Industry: A Literature Review of Material Supply Conditions in Fashion Operations","L Vishwani Geethanath and Deepmala Baghel","In person"]]},{"d":"2026-12-29","s":"09:15","e":"10:45","n":5,"t":"Sustainable and Digital Consumer Behaviour","r":"LT 5","c":"TBD","p":[[1,"09:15","09:30","84","Sustainability and Artificial Intelligence at Crossroads","Sandeep Chatterjee","In person"],[2,"09:30","09:45","102","The Role of Artificial Intelligence in Predicting Sustainable Consumer Behaviour.","Prof. Rajender Kumar","In person"],[3,"09:45","10:00","118","Sustainable Marketing and Consumer Attitude towards the Eco-Friendly Products: An Empirical Study on the People of Bengaluru","Rajeshwari S, Dara Vijaya Lakshmi, Aabhas Rachalwar, Suraj Kumar and Chandra Hasan","In person"],[4,"10:00","10:15","364","Global–local identity and access-based fashion consumption: The role of price–quality schema, price consciousness, and fashion leadership","Nitin Soni","In person"],[5,"10:15","10:30","381","Service attribute evaluations and overall customer experience in online food delivery","Akshay Joshi","In person"],[6,"10:30","10:45","581","Enhancing User Experience: Insights from User Ratings Towards Beauty Apps","Atanu Manna and Debarun Chakraborty","In person"]]}];
+PAPER_TRACKS.forEach(x=>{ const dc=x.d===D0, code=dc?"DC":"PP";
+  add(x.d,x.s,x.e,"paper",x.t,{id:`${code}-${x.d.slice(8)}-${x.s.replace(":","")}-T${x.n}`, track:code, series:code, num:x.n, tileName:`Track ${x.n}`,
+    color:TRACK_COLORS[(x.n-1)%TRACK_COLORS.length], room:x.r, chair:(x.c&&x.c!=="TBD")?x.c:"",
+    papers:x.p.map(([no,s,e,id,title,authors,mode])=>({no,start:s,end:e,id,title,authors,mode}))}); });
 
 // Day 0 — 26 Dec
 add(D0,"08:00","09:00","break","Registration & Networking Breakfast");
 add(D0,"09:00","10:30","plenary","Inaugural Session: Lamp Lighting",{track:"PL"});
-tracks(D0,"10:30","12:30",1,10,{prefix:"Doctoral Colloquium", code:"DC", series:"DC", desc:"Doctoral Colloquium technical paper session."});
 add(D0,"10:30","11:00","panel","Investor Welcome & Interaction — ISDSI Investment Summit",{track:"IS", speakers:INVESTORS, desc:"Hosted by IMT Hyderabad with the Wadhwani Foundation as knowledge partner. Connects early-stage entrepreneurs with investors."});
 add(D0,"11:00","13:30","panel","Speed Dating / Elevator Pitch — ISDSI Global Investment Summit 2026",{track:"IS", speakers:INVESTORS, desc:"Shortlisted start-ups pitch directly to investors in short elevator-pitch rounds."});
 add(D0,"13:30","14:30","break","Networking Lunch");
@@ -675,7 +620,6 @@ add(D0,"14:30","16:30","workshop","Workshop 1: Aligning Research with Case-based
 add(D0,"14:30","16:30","workshop","Workshop 2: Designing Field Experiments",{track:"WS", speakers:["vijaya-sunder"], desc:"Runs in parallel with Workshop 1."});
 add(D0,"16:30","16:45","break","Tea Break");
 add(D0,"16:45","19:45","workshop","Workshop 3: Qualitative Research — Ethics and Reflexivity Driven Contributions",{track:"WS", speakers:["israr-qureshi"]});
-tracks(D0,"16:45","18:15",1,5,{prefix:"Doctoral Colloquium", code:"DC", series:"DC", desc:"Doctoral Colloquium technical paper session."});
 add(D0,"20:00","22:00","social","Networking Dinner");
 
 // Day 1 — 27 Dec
@@ -687,10 +631,8 @@ add(D1,"12:15","13:30","workshop","Workshop 4: Gamification",{track:"WS", speake
 add(D1,"13:30","14:00","break","Networking Lunch");
 add(D1,"14:00","14:30","plenary","Spotlight Session (Main Sponsors)",{track:"PL"});
 add(D1,"14:30","16:00","panel","CEO Panel",{track:"PL", speakers:["acharya"], desc:"Panelists to be announced."});
-tracks(D1,"14:30","16:00",1,10);
 add(D1,"16:00","16:15","break","Tea Break");
 add(D1,"16:15","17:30","panel","Start-up Panel",{track:"IS", moderators:["ahmad-faraz-khan"], speakers:["bhavani-suresh","sathya-mokkapati","satyanarayana-vaddi","vishala-reddy"], desc:"Part of the ISDSI Global Investment Summit 2026."});
-tracks(D1,"16:15","17:45",1,10);
 add(D1,"16:30","19:30","workshop","Workshop 5: Meta Analysis",{track:"WS", speakers:["alok-raj"]});
 add(D1,"17:30","19:30","workshop","Workshop 6: Case Teaching",{track:"WS", speakers:["rituparna-basu","surajit-gd"]});
 add(D1,"17:30","18:00","meeting","General Body Meeting of ISDSI-Global",{track:"PL"});
@@ -704,10 +646,8 @@ add(D2,"11:00","11:15","break","Tea Break");
 add(D2,"11:15","12:30","panel","Accreditation Panel",{track:"PL", moderators:["ramachandran-n"], speakers:["mohua-banerjee","nishit-jain","prathap-das","shikha-taunk"], desc:"Academic Excellence."});
 add(D2,"12:30","13:30","panel","Publishing Panel / Editors' Panel",{track:"PL", moderators:["debarun-c"], speakers:["debasis-pradhan","gandolfo-dominici","nuttawuth"], desc:"Academic Excellence."});
 add(D2,"13:30","14:30","break","Networking Lunch");
-tracks(D2,"14:30","16:00",1,10);
 add(D2,"14:30","17:30","workshop","Workshop 8: Panel Data Analysis",{track:"WS", speakers:["nemiraja"]});
 add(D2,"16:00","16:15","break","Tea Break");
-tracks(D2,"16:15","17:45",1,10);
 add(D2,"17:30","19:30","workshop","Workshop 9: Case Writing",{track:"WS", speakers:["rituparna-basu","surajit-gd"]});
 add(D2,"19:30","22:00","social","Gala Dinner");
 
@@ -715,7 +655,6 @@ add(D2,"19:30","22:00","social","Gala Dinner");
 add(D3,"08:00","09:00","break","Networking Breakfast");
 add(D3,"09:00","09:15","keynote","Keynote Speech",{track:"PL", desc:"Speaker to be announced."});
 add(D3,"09:15","10:30","panel","Panel Discussion: Indian Knowledge Systems",{track:"PL", moderators:["pawan-singh"], speakers:["sushanta-mishra","ajay-kumar-jain"]});
-tracks(D3,"09:15","10:45",1,10);
 add(D3,"10:30","11:00","break","Tea Break");
 add(D3,"11:00","12:30","panel","Panel Discussion: Women Entrepreneurship",{track:"PL", moderators:["soni-agarwal"], speakers:["anita-manda","aparna-g","shruti-rawal","sundari-p","sudha-rani","vinita-passary","vijaya-a"], desc:"Inclusive Growth."});
 add(D3,"12:30","13:30","plenary","Valedictory Programme & Prize Distribution",{track:"PL"});
@@ -736,7 +675,7 @@ const fmtDay = (key, opts={weekday:"short", day:"numeric", month:"short"}) => ne
 const fmtAgo = ts => { const d=(Date.now()-ts)/1000; if(d<60) return "just now"; if(d<3600) return Math.floor(d/60)+" min ago"; if(d<86400) return Math.floor(d/3600)+" h ago"; return new Intl.DateTimeFormat("en-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Kolkata"}).format(new Date(ts)); };
 const OFFICIAL_PAGES = {key:["https://www.isdsiglobal.com/speakers","ISDSI Global — Speakers"], panel:["https://www.isdsiglobal.com/conference-panels","ISDSI Global — Conference Panels"], ws:["https://www.isdsiglobal.com/workshop","ISDSI Global — Workshops"], is:["https://www.isdsiglobal.com/isdsi-global-investment-summit","ISDSI Global — Investment Summit"], org:["https://www.isdsiglobal.com/leadership","ISDSI Global — Leadership"]};
 const safeUrl = u => { try{ const x=new URL(String(u)); return /^https?:$/.test(x.protocol)?x.href:""; }catch(e){ return ""; } };
-const safeAsset = u => { u=String(u||"").trim(); if(!u) return ""; if(/^[\w\-./]+\.(jpe?g|png|webp|gif)$/i.test(u) && !u.includes("..")) return u; return safeUrl(u); };
+const safeAsset = id => /^[A-Za-z0-9_-]{8,64}$/.test(String(id||"")) ? "/_blob/"+id : "";
 function avatar(p, size){
   const m=(S.spkMeta||{})[p.id]||{}, src=safeAsset(m.photo)||p.photo||"";
   const st=size?`width:${size}px;height:${size}px;font-size:${Math.round(size/3)}px;`:"";
@@ -770,17 +709,17 @@ const S = {
   spkQ: "", spkF: "ALL",
   noteF: "all",
   starred: new Set(store.get("starred", [])),
-  announcements: [],     // from Google Sheet
+  starredPapers: new Set(store.get("starredPapers", [])),
+  announcements: [],     // from db
   updates: {},           // sessionId -> {status, room, note, ts}
   spkMeta: {},           // speakerId -> {photo, url, bio}
   assets: null,
   config: {draft: true},
   lastSeen: store.get("lastSeen", 0),
   dismissedUrgent: store.get("dismissedUrgent", []),
-  isAdmin: false,
-  liveState: CONFIG.SHEET_ID ? "connecting" : "unconfigured", // connecting | live | stale | unconfigured
-  lastSync: 0,
-  settings: {},
+  db: null, user: null, uid: null,
+  isAdmin: false, canSaveCloud: false,
+  liveState: "connecting", // connecting | live | offline | stale
   remindedIds: new Set(store.get("reminded", []))
 };
 
@@ -804,12 +743,44 @@ function statusPill(s){
   return "";
 }
 function typeTag(s){
-  const labels={keynote:"Keynote",plenary:"Plenary",panel:"Panel",paper:"Paper session",workshop:"Workshop",social:"Social"};
+  const labels={keynote:"Keynote",plenary:"Plenary",panel:"Panel",paper:"Paper presentations",workshop:"Workshop",social:"Social"};
   if(s.series==="IS") return `<span class="tag" style="background:#FFEDD5;color:#C2410C">Investment Summit</span>`;
   if(s.series==="DC") return `<span class="tag" style="background:#F3E8FF;color:#7E22CE">Doctoral Colloquium</span>`;
   return labels[s.type] ? `<span class="tag ${s.type}">${labels[s.type]}</span>` : "";
 }
 function overlaps(a,b){ return a.day===b.day && a.start<b.end && b.start<a.end; }
+function effChair(s){ const u=S.updates[s.id]; return (u && u.chair) ? u.chair : (s.chair||""); }
+const pkey=(s,p)=>`${s.id}|${p.id}`;
+function paperByKey(k){ const [sid,pid]=String(k).split("|"); const s=sessById[sid]; const p=s&&s.papers&&s.papers.find(x=>x.id===pid); return p?{s,p}:null; }
+(function migrateStarredPapers(){
+  const fixed=new Set(); let changed=false;
+  S.starredPapers.forEach(k=>{ if(paperByKey(k)){ fixed.add(k); return; }
+    const pid=String(k).split("|")[1]; const s=SESSIONS.find(x=>(x.papers||[]).some(pp=>pp.id===pid));
+    if(s){ fixed.add(`${s.id}|${pid}`); } changed=true; });
+  if(changed){ S.starredPapers=fixed; store.set("starredPapers",[...fixed]); }
+})();
+function planItems(){
+  const items=[...S.starred].map(id=>sessById[id]).filter(Boolean).map(s=>({key:s.id,kind:"s",s,day:s.day,start:s.start,end:s.end,label:s.title}));
+  [...S.starredPapers].forEach(k=>{ const r=paperByKey(k); if(r) items.push({key:k,kind:"p",s:r.s,p:r.p,day:r.s.day,start:r.p.start,end:r.p.end,label:`Paper ${r.p.id}`}); });
+  return items.sort((a,b)=>(a.day+a.start).localeCompare(b.day+b.start));
+}
+function itemClashes(it, all){ return all.filter(o=>o!==it && o.s.id!==it.s.id && o.s.type!=="break" && overlaps(o,it)); }
+function pstar(s,p){ const k=pkey(s,p), on=S.starredPapers.has(k); return `<span class="pstar ${on?"on":""}" data-pstar="${esc(k)}" role="button" tabindex="0" aria-label="${on?"Remove":"Add"} paper ${esc(p.id)} ${on?"from":"to"} My Plan">${on?"★":"☆"}</span>`; }
+function paperCard(it, clashes){
+  const s=it.s, p=it.p, room=effRoom(s), online=/online/i.test(p.mode);
+  return `<div class="sess" data-sess="${s.id}" role="button" tabindex="0">
+    <div class="bar" style="background:${s.color||"#94A3B8"}"></div>
+    <div class="body">
+      <div><span class="tag">Paper ${esc(p.id)}</span> <span class="pmode ${online?"on":"ip"}">${online?"Online":"In person"}</span>${statusPill(s)}</div>
+      <div class="t">${esc(p.title)}</div>
+      <div class="m"><span>${ICON.clock}${esc(p.start)}–${esc(p.end)}</span>${room?`<span>${ICON.pin}${esc(room)}</span>`:""}<span><b>Track ${s.num}</b></span></div>
+      <div class="small pauthor" style="margin-top:3px">${esc(p.authors)}</div>
+      <div class="small muted" style="margin-top:2px">Track: ${esc(s.title)}</div>
+      ${clashes.length?`<div class="clash">⚠ Overlaps with: ${esc(clashes.map(c=>c.label).join("; "))}</div>`:""}
+    </div>
+    ${pstar(s,p)}
+  </div>`;
+}
 function clashesFor(s){ if(!S.starred.has(s.id)) return []; return [...S.starred].map(id=>sessById[id]).filter(o=>o && o.id!==s.id && o.type!=="break" && overlaps(o,s)); }
 function currentDayKey(){
   const k=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata"}).format(new Date());
@@ -977,7 +948,7 @@ function sessCard(s, opts={}){
   const isBreak=s.type==="break";
   const spk=[...(s.moderators||[]),...(s.speakers||[])].map(id=>spkById[id]?.name).filter(Boolean);
   const cls=["sess", isBreak?"break":"", st==="cancelled"?"cancelled":"", st==="live"?"live":""].join(" ");
-  const clash = opts.showClash ? clashesFor(s) : [];
+  const clash = opts.clashList || (opts.showClash ? clashesFor(s) : []);
   const u=S.updates[s.id];
   return `<div class="${cls}" data-sess="${s.id}" role="button" tabindex="0">
     <div class="bar" style="background:${isBreak?'transparent':(tr?tr.color:'#94A3B8')}"></div>
@@ -986,12 +957,13 @@ function sessCard(s, opts={}){
       ${isBreak?"":`<div>${typeTag(s)}${statusPill(s)}</div>`}
       <div class="t">${esc(s.title)}</div>
       <div class="m">
-        ${opts.showTime?`<span>${ICON.clock}${s.start}–${s.end}</span>`:""}
+        ${s.num?`<span><b>Track ${s.num}</b></span>`:""}${opts.showTime?`<span>${ICON.clock}${s.start}–${s.end}</span>`:""}
         ${room?`<span>${ICON.pin}${esc(room)}</span>`:""}
-        ${spk.length?`<span>${ICON.user}${esc(spk.slice(0,2).join(", "))}${spk.length>2?` +${spk.length-2}`:""}</span>`:""}
+        ${effChair(s)?`<span>${ICON.user}Chair: ${esc(effChair(s))}</span>`:""}${s.papers?.length?`<span>${s.papers.length} papers</span>`:""}${spk.length?`<span>${ICON.user}${esc(spk.slice(0,2).join(", "))}${spk.length>2?` +${spk.length-2}`:""}</span>`:""}
       </div>
       ${u && u.note && !isBreak ? `<div class="updnote">${esc(u.note)}</div>`:""}
-      ${clash.length?`<div class="clash">⚠ Overlaps with: ${esc(clash.map(c=>c.title).join("; "))}</div>`:""}
+      ${opts.q&&s.papers?s.papers.filter(p=>[p.id,p.title,p.authors].join(" ").toLowerCase().includes(opts.q)).slice(0,3).map(p=>`<div class="small hit" style="margin-top:6px;padding-left:8px;border-left:2px solid var(--accent)">${pstar(s,p)}<b>Paper ${esc(p.id)}</b> · ${esc(p.start)}–${esc(p.end)} · ${/online/i.test(p.mode)?"Online":"In person"}<br>${esc(p.title)}<br><span class="pauthor">${esc(p.authors)}</span></div>`).join(""):""}
+      ${clash.length?`<div class="clash">⚠ Overlaps with: ${esc(clash.map(c=>c.label||c.title).join("; "))}</div>`:""}
     </div>
     ${isBreak?"":`<button class="star ${S.starred.has(s.id)?"on":""}" data-star="${s.id}" aria-label="Add to my plan">${ICON.star}</button>`}
   </div>`;
@@ -1015,16 +987,16 @@ function renderHome(){
 
   // live now
   const live=SESSIONS.filter(s=>s.type!=="break" && effStatus(s)==="live");
-  $("#homeInstall").innerHTML = installCard();
+  renderHomeResults();
   $("#homeLive").innerHTML = live.length ? `<h3>Happening now</h3>${live.map(s=>sessCard(s,{showTime:true})).join("")}` : "";
 
   // next starred session
-  const upcoming=[...S.starred].map(id=>sessById[id]).filter(s=>s && T(s.day,s.end)>new Date() && effStatus(s)!=="cancelled").sort((a,b)=>T(a.day,a.start)-T(b.day,b.start));
+  const upcoming=planItems().filter(it=>T(it.day,it.end)>new Date() && effStatus(it.s)!=="cancelled");
   if(upcoming.length){
-    const s=upcoming[0];
-    $("#homeNext").innerHTML=`<h3>Next in your plan · ${fmtDay(s.day)}</h3>${sessCard(s,{showTime:true})}`;
+    const it=upcoming[0];
+    $("#homeNext").innerHTML=`<h3>Next in your plan · ${fmtDay(it.day)}</h3>${it.kind==="p"?paperCard(it,[]):sessCard(it.s,{showTime:true})}`;
   } else {
-    $("#homeNext").innerHTML=`<div class="card small" style="display:flex;gap:12px;align-items:center"><div style="color:var(--accent);width:28px;flex:none">${ICON.star}</div><div><b>Build your personal schedule</b><br><span class="muted">Tap the star on any session to add it to My Plan and get reminders.</span></div></div>`;
+    $("#homeNext").innerHTML=`<div class="card small" style="display:flex;gap:12px;align-items:center"><div style="color:var(--accent);width:28px;flex:none">${ICON.star}</div><div><b>Build your personal schedule</b><br><span class="muted">Star sessions or single paper presentations to add them to My Plan and get reminders.</span></div></div>`;
   }
 
   // latest notes
@@ -1049,7 +1021,7 @@ function renderAgenda(){
   if(S.track==="MINE") list=list.filter(s=>S.starred.has(s.id));
   else if(S.track!=="ALL") list=list.filter(s=>inTrack(s) || (s.type==="break" && !q));
   if(q) list=SESSIONS.filter(s=>{
-    const hay=[s.title,s.desc,effRoom(s),trackById[s.track]?.name,...[...(s.moderators||[]),...(s.speakers||[])].map(id=>spkById[id]?.name),...(s.papers||[])].join(" ").toLowerCase();
+    const hay=[s.title,s.desc,effRoom(s),trackById[s.track]?.name,...[...(s.moderators||[]),...(s.speakers||[])].map(id=>spkById[id]?.name),...(s.papers||[]).map(p=>[p.id,p.title,p.authors].join(" ")), s.chair||"", s.tileName||""].join(" ").toLowerCase();
     return hay.includes(q) && (S.track==="ALL" || (S.track==="MINE"?S.starred.has(s.id):inTrack(s)));
   });
   if(!list.filter(s=>s.type!=="break").length){
@@ -1060,7 +1032,7 @@ function renderAgenda(){
   $("#agendaList").innerHTML=Object.entries(groups).map(([k,arr])=>{
     const s0=arr[0], liveNow=arr.some(s=>effStatus(s)==="live");
     const papers=arr.filter(s=>s.type==="paper"), rest=arr.filter(s=>s.type!=="paper");
-    const grid = papers.length>=3 ? trackGrid(papers) : papers.map(s=>sessCard(s)).join("");
+    const grid = papers.length>=3 && !q ? trackGrid(papers) : papers.map(s=>sessCard(s,{q})).join("");
     return `<div class="slot"><div class="slot-time">${q?fmtDay(s0.day)+" · ":""}${arr.every(s=>s.end===s0.end) ? `${s0.start} – ${s0.end}` : `From ${s0.start}`}${liveNow?'<span class="nowtag">NOW</span>':""}</div>${rest.map(s=>sessCard(s,{showTime:!arr.every(x=>x.end===s0.end)})).join("")}${grid}</div>`;
   }).join("");
 }
@@ -1069,28 +1041,29 @@ function trackGrid(papers){
   const p0=papers[0], dc=p0.series==="DC", is=p0.series==="IS";
   const live=papers.some(s=>effStatus(s)==="live");
   return `<div class="card" style="padding:12px">
-    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span class="tag" style="${dc?"background:#F3E8FF;color:#7E22CE":is?"background:#FFEDD5;color:#C2410C":""}">${dc?"Doctoral Colloquium":is?"Investment Summit":"Technical Papers"}</span>${live?'<span class="status live">● LIVE</span>':""}<span class="small muted" style="margin-bottom:4px">${papers.length} parallel tracks · ${p0.start}–${p0.end}</span></div>
-    <div class="small muted" style="margin:2px 0 8px">Tap a track for details · ★ to add it to your plan</div>
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span class="tag" style="${dc?"background:#F3E8FF;color:#7E22CE":is?"background:#FFEDD5;color:#C2410C":""}">${dc?"Doctoral Colloquium · PhD papers":is?"Investment Summit":"Paper Presentations"}</span>${live?'<span class="status live">● LIVE</span>':""}<span class="small muted" style="margin-bottom:4px">${papers.length} parallel tracks · ${p0.start}–${p0.end}</span></div>
+    <div class="small muted" style="margin:2px 0 8px">Tap a track to see its papers and star single presentations · ★ here adds the whole track</div>
     <div class="tgrid">${papers.map(s=>{const tr=trackById[s.track], on=S.starred.has(s.id), u=S.updates[s.id];
-      return `<div class="tcell ${on?"on":""} ${u&&u.status==="cancelled"?"x":""}" data-sess="${s.id}" role="button" tabindex="0"><span class="dot" style="background:${s.color||tr?.color}"></span><span class="tn">${esc(s.tileName||tr?.name||"")}${u&&(u.status||u.room)?' <b style="color:var(--warn)">•</b>':""}${effRoom(s)?`<small>${esc(effRoom(s))}</small>`:""}</span><button class="tstar" data-star="${s.id}" aria-label="Star ${esc(s.tileName||tr?.name||"")}">${on?"★":"☆"}</button></div>`;}).join("")}</div>
+      return `<div class="tcell ${on?"on":""} ${u&&u.status==="cancelled"?"x":""}" data-sess="${s.id}" role="button" tabindex="0"><span class="dot" style="background:${s.color||tr?.color}"></span><span class="tn"><b class="tno">${esc(s.tileName||tr?.name||"")}</b>${effRoom(s)?`<span class="troom"> · ${esc(effRoom(s))}</span>`:""}${u&&(u.status||u.room)?' <b style="color:var(--warn)">•</b>':""}${s.num?`<small class="tt">${esc(s.title)}</small>`:""}${(()=>{const n=(s.papers||[]).filter(p=>S.starredPapers.has(pkey(s,p))).length;return n?`<small class="pcount">★ ${n} paper${n>1?"s":""} in my plan</small>`:"";})()}</span><button class="tstar" data-star="${s.id}" aria-label="Star ${esc(s.tileName||tr?.name||"")}">${on?"★":"☆"}</button></div>`;}).join("")}</div>
   </div>`;
 }
 function renderPlan(){
-  const mine=[...S.starred].map(id=>sessById[id]).filter(Boolean).sort((a,b)=>(a.day+a.start).localeCompare(b.day+b.start));
-  const cnt=$("#planCnt"); cnt.textContent=mine.length; cnt.classList.toggle("hidden", !mine.length);
-  if(!mine.length){
+  const items=planItems();
+  const cnt=$("#planCnt"); cnt.textContent=items.length; cnt.classList.toggle("hidden", !items.length);
+  if(!items.length){
     $("#planStats").innerHTML="";
-    $("#planList").innerHTML=`<div class="empty">${ICON.star}<b>Your plan is empty</b>Star sessions in the Agenda to build your personal schedule. You'll see clashes, room changes and get a reminder 15 minutes before each one.<br><br><button class="btn" data-go="agenda">Browse agenda</button></div>`;
+    $("#planList").innerHTML=`<div class="empty">${ICON.star}<b>Your plan is empty</b>Star whole sessions in the Agenda, or open a paper track and star single presentations. You'll see clashes, room changes and get a reminder 15 minutes before each one.<br><br><button class="btn" data-go="agenda">Browse agenda</button></div>`;
   } else {
-    const clashes=mine.filter(s=>clashesFor(s).length).length;
-    const changed=mine.filter(s=>S.updates[s.id]?.status).length;
-    $("#planStats").innerHTML=`<div class="statline"><div><b>${mine.length}</b><span>sessions</span></div><div><b style="color:${clashes?"var(--bad)":"inherit"}">${clashes}</b><span>overlaps</span></div><div><b style="color:${changed?"var(--warn)":"inherit"}">${changed}</b><span>changed</span></div></div>`;
+    const clashN=items.filter(it=>itemClashes(it,items).length).length;
+    const changed=items.filter(it=>S.updates[it.s.id]?.status).length;
+    const nP=items.filter(it=>it.kind==="p").length, nS=items.length-nP;
+    $("#planStats").innerHTML=`<div class="statline"><div><b>${nS}</b><span>sessions</span></div><div><b>${nP}</b><span>papers</span></div><div><b style="color:${clashN?"var(--bad)":"inherit"}">${clashN}</b><span>overlaps</span></div><div><b style="color:${changed?"var(--warn)":"inherit"}">${changed}</b><span>changed</span></div></div>`;
     $("#planList").innerHTML=DAYS.map(d=>{
-      const arr=mine.filter(s=>s.day===d.key); if(!arr.length) return "";
-      return `<h3>${esc(d.label)} · ${fmtDay(d.key,{weekday:"long",day:"numeric",month:"short"})}</h3>${arr.map(s=>sessCard(s,{showTime:true,showClash:true})).join("")}`;
+      const arr=items.filter(it=>it.day===d.key); if(!arr.length) return "";
+      return `<h3>${esc(d.label)} · ${fmtDay(d.key,{weekday:"long",day:"numeric",month:"short"})}</h3>${arr.map(it=>it.kind==="p"?paperCard(it,itemClashes(it,items)):sessCard(it.s,{showTime:true,clashList:itemClashes(it,items)})).join("")}`;
     }).join("");
   }
-  $("#planSync").textContent = "Your plan is saved on this phone.";
+  $("#planSync").textContent = S.canSaveCloud ? "Your plan is saved to your account and syncs across devices." : "Your plan is saved on this device.";
 }
 
 function shortTitle(t){ return /^Workshop \d+/.test(t) ? t.split(":")[0] : t.replace(/ — ISDSI.*$/,"").replace(/^Panel Discussion( \d+)?: /,"").replace(/ of ISDSI-Global$/,""); }
@@ -1099,10 +1072,33 @@ function parallelWith(s){
   SESSIONS.forEach(o=>{
     if(o===s || o.type==="break" || !overlaps(o,s)) return;
     const name = /^IS-/.test(o.id) ? "Investment Summit tracks"
-      : o.type==="paper" ? (o.series==="DC"?"Doctoral Colloquium tracks":"Technical paper tracks") : shortTitle(o.title);
+      : o.type==="paper" ? (o.series==="DC"?"Doctoral Colloquium tracks":"Paper presentation tracks") : shortTitle(o.title);
     if(!out.includes(name)) out.push(name);
   });
   return out;
+}
+function paperHit(s,p){
+  return `<div class="sess" data-sess="${s.id}" role="button" tabindex="0"><div class="bar" style="background:${s.color||"#94A3B8"}"></div><div class="body"><div><span class="tag">Paper ${esc(p.id)}</span> <span class="pmode ${/online/i.test(p.mode)?"on":"ip"}">${/online/i.test(p.mode)?"Online":"In person"}</span></div><div class="small pauthor" style="font-size:14px;margin-top:2px">${esc(p.authors)}</div><div class="t" style="font-size:13.5px;margin-top:3px">${esc(p.title)}</div><div class="m"><span>${ICON.cal}${fmtDay(s.day)}</span><span>${ICON.clock}${esc(p.start)}–${esc(p.end)}</span>${effRoom(s)?`<span>${ICON.pin}${esc(effRoom(s))}</span>`:""}<span><b>Track ${s.num}</b></span></div></div>${pstar(s,p)}</div>`;
+}
+function renderHomeResults(){
+  const box=$("#homeResults"); if(!box) return;
+  const q=(S.hq||"").trim().toLowerCase();
+  if(q.length<2){ box.innerHTML=""; return; }
+  const shown=new Set(speakerGroups().flatMap(g=>[...g.mods,...g.spk]));
+  const spk=SPEAKERS.filter(s=>shown.has(s.id) && (s.name+" "+s.org+" "+s.role).toLowerCase().includes(q));
+  const papers=[]; SESSIONS.forEach(s=>(s.papers||[]).forEach(p=>{ if([p.id,p.title,p.authors].join(" ").toLowerCase().includes(q)) papers.push({s,p}); }));
+  papers.sort((a,b)=>(a.s.day+a.p.start).localeCompare(b.s.day+b.p.start));
+  const sess=SESSIONS.filter(s=>s.type!=="break" && [s.title,s.desc,effRoom(s),trackById[s.track]?.name,s.num?"track "+s.num:"",effChair(s),...[...(s.moderators||[]),...(s.speakers||[])].map(id=>spkById[id]?.name)].join(" ").toLowerCase().includes(q))
+    .sort((a,b)=>(a.day+a.start).localeCompare(b.day+b.start));
+  const total=spk.length+papers.length+sess.length;
+  const more=(n,shownN,label)=> n>shownN?`<button class="linkbtn" data-homemore="${label}" style="margin:2px 2px 8px">Show all ${n} →</button>`:"";
+  const lim=S.hmore||{};
+  const nS=lim.spk?spk.length:4, nP=lim.pap?papers.length:5, nE=lim.ses?sess.length:5;
+  box.innerHTML = !total ? `<div class="card small muted">No matches for “${esc(S.hq.trim())}”. Try part of a name, a word from a paper title, a paper ID or a room such as LT 3.</div>` :
+    `${spk.length?`<div class="hrhead"><h3>Speakers & panelists (${spk.length})</h3></div>${spk.slice(0,nS).map(s=>spkRow(s)).join("")}${more(spk.length,nS,"spk")}`:""}
+     ${papers.length?`<div class="hrhead"><h3>Papers & authors (${papers.length})</h3></div>${papers.slice(0,nP).map(({s,p})=>paperHit(s,p)).join("")}${more(papers.length,nP,"pap")}`:""}
+     ${sess.length?`<div class="hrhead"><h3>Sessions & tracks (${sess.length})</h3></div>${sess.slice(0,nE).map(s=>`<div class="small muted" style="margin:6px 2px 3px">${fmtDay(s.day)}</div>${sessCard(s,{showTime:true})}`).join("")}${more(sess.length,nE,"ses")}`:""}
+     <button class="btn alt block" id="homeClear" style="margin:4px 0 14px">Clear search</button>`;
 }
 function speakerGroups(){
   // One group per event with named speakers, strictly in schedule order (day, then start time).
@@ -1138,7 +1134,11 @@ function renderSpeakers(){
   if(q){ // search: flat list
     const shown=new Set(speakerGroups().flatMap(g=>[...g.mods,...g.spk]));
     const list=SPEAKERS.filter(s=>shown.has(s.id) && (s.name+" "+s.org+" "+s.role).toLowerCase().includes(q));
-    $("#spkList").innerHTML = list.length ? list.map(s=>spkRow(s)).join("") : `<div class="empty">${ICON.user}<b>No speakers match</b></div>`;
+    const hits=[]; SESSIONS.forEach(s=>(s.papers||[]).forEach(p=>{ if(p.authors.toLowerCase().includes(q)) hits.push({s,p}); }));
+    hits.sort((a,b)=>(a.s.day+a.p.start).localeCompare(b.s.day+b.p.start));
+    const spkHtml = list.length ? list.map(s=>spkRow(s)).join("") : "";
+    const papHtml = hits.length ? `<h3>Paper presenters (${hits.length} paper${hits.length>1?"s":""})</h3>${hits.map(({s,p})=>paperHit(s,p)).join("")}` : "";
+    $("#spkList").innerHTML = (list.length && hits.length ? `<h3>Speakers & panelists</h3>` : "") + spkHtml + papHtml || `<div class="empty">${ICON.user}<b>No speakers or paper authors match</b>Try part of the name, e.g. a surname.</div>`;
     return;
   }
   const groups=speakerGroups().filter(g=>S.spkF==="ALL"||g.cat===S.spkF);
@@ -1166,12 +1166,12 @@ function renderMore(){
   const items=[
     ["alerts", ICON.bell, "Notifications", unread?`${unread} unread`:"Announcements & session changes"],
     ["venue", ICON.pin, "Venue & rooms", "IMT Hyderabad, rooms and travel"],
-    ["tracks", ICON.list, "Tracks", "Paper tracks, 68 track themes & chairs"],
+    ["tracks", ICON.list, "Tracks", "Paper tracks by day, chairs, rooms & all papers"],
     ["speakers", ICON.user, "Speakers", `${SPEAKERS.length} speakers, panelists & resource persons`],
   ];
   $("#moreList").innerHTML=items.map(([r,ic,t,s])=>`<button class="row" data-go="${r}"><div class="ic">${ic}</div><div class="grow"><b>${t}</b><div class="small muted">${s}</div></div><span class="chev">${ICON.chev}</span></button>`).join("")
    + `<a class="row" href="${EVENT.site}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="ic">${ICON.globe}</div><div class="grow"><b>Conference website</b><div class="small muted">isdsiglobal.com</div></div><span class="chev">${ICON.chev}</span></a>`
-   ;
+   + (S.isAdmin?`<button class="row" id="draftToggle"><div class="ic" style="background:var(--accent-soft);color:#A4501A">${ICON.help}</div><div class="grow"><b>Organiser: draft banner</b><div class="small muted">Currently ${S.config.draft?"shown":"hidden"} — tap to ${S.config.draft?"hide":"show"}</div></div></button>`:"");
 }
 
 function renderVenue(){
@@ -1195,20 +1195,30 @@ function renderVenue(){
 function renderTracks(){
   const card=t=>{ const n=SESSIONS.filter(s=>s.track===t.id||s.series===t.id).length;
     return `<button class="card" data-trackgo="${t.id}" style="display:block;width:100%;text-align:left;border-left:5px solid ${t.color}"><div style="display:flex;align-items:center;gap:8px"><b style="flex:1;font-size:15.5px">${esc(t.name)}</b><span class="small muted">${n} sessions</span></div><div class="small muted" style="margin-top:4px">${esc(t.desc)}</div></button>`; };
-  $("#trackList").innerHTML=`<h3>Programme strands</h3>${TRACKS.filter(t=>t.kind==="cat").map(card).join("")}<h3>Technical paper tracks</h3><div class="tgrid">${TRACKS.filter(t=>t.kind==="track").map(t=>{const n=SESSIONS.filter(s=>s.track===t.id).length;return `<button class="tcell" data-trackgo="${t.id}"><span class="dot" style="background:${t.color}"></span><span class="tn">${esc(t.name)}<small>${n} sessions</small></span></button>`;}).join("")}</div><p class="small muted">Which themes run in which of Tracks 1–10 will be announced.</p>
-  <h3>Track themes &amp; chairs (${TRACK_THEMES.length})</h3>
-  <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="themeSearch" type="search" placeholder="Search themes, chairs, institutions"></div>
+  const papersN=SESSIONS.reduce((a,s)=>a+(s.papers?s.papers.length:0),0), tracksN=SESSIONS.filter(s=>s.num).length;
+  $("#trackList").innerHTML=`<h3>Programme strands</h3>${TRACKS.filter(t=>t.kind==="cat").map(card).join("")}
+  <h3>Paper tracks by day (${tracksN} tracks · ${papersN} papers)</h3>
+  <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="themeSearch" type="search" placeholder="Search track, chair, room, paper title, author or paper ID"></div>
   <div id="themeList"></div>`;
-  const drawThemes=()=>{ const q=($("#themeSearch").value||"").toLowerCase();
-    const list=TRACK_THEMES.filter(t=>!q||t.join(" ").toLowerCase().includes(q));
-    $("#themeList").innerHTML=list.length?`<div class="group">${list.map(([t,c,i])=>`<div class="row" style="align-items:flex-start"><div class="grow"><b style="font-size:14px;line-height:1.3;display:block">${esc(t)}</b><div class="small muted" style="margin-top:2px">Chair: ${esc(c)} · ${esc(i)}</div></div></div>`).join("")}</div>`:'<div class="card small muted">No themes match.</div>'; };
-  $("#themeSearch").addEventListener("input", drawThemes); drawThemes();
+  const draw=()=>{ const q=($("#themeSearch").value||"").trim().toLowerCase();
+    const list=SESSIONS.filter(s=>s.num).filter(s=>!q||[s.title,effChair(s),effRoom(s),"track "+s.num,...s.papers.map(p=>[p.id,p.title,p.authors].join(" "))].join(" ").toLowerCase().includes(q))
+      .sort((a,b)=>(a.day+a.start).localeCompare(b.day+b.start)||a.num-b.num);
+    let lastKey="";
+    $("#themeList").innerHTML = list.length ? list.map(s=>{
+      const d=DAYS.find(x=>x.key===s.day), key=s.day+s.start;
+      const head = key!==lastKey ? `<div class="dayhead">${esc(d.label)} · ${fmtDay(s.day)} · ${s.start}–${s.end}${s.series==="DC"?" · PhD papers":""}</div>` : "";
+      lastKey=key;
+      const hits = q ? s.papers.filter(p=>[p.id,p.title,p.authors].join(" ").toLowerCase().includes(q)) : [];
+      return `${head}<button class="card" data-sess="${s.id}" style="display:block;width:100%;text-align:left;border-left:5px solid ${s.color}"><div style="display:flex;gap:8px;align-items:baseline"><b style="flex:1;font-size:14.5px;line-height:1.3">Track ${s.num}: ${esc(s.title)}</b><span class="small muted" style="white-space:nowrap">${s.papers.length} papers</span></div><div class="small muted" style="margin-top:4px">${esc(effRoom(s)||"Room TBA")} · ${effChair(s)?"Chair: "+esc(effChair(s)):"Chair to be announced"}</div>${hits.slice(0,3).map(p=>`<div class="small hit" style="margin-top:6px;padding-left:8px;border-left:2px solid var(--accent)">${pstar(s,p)}<b>Paper ${esc(p.id)}</b> · ${esc(p.start)} — ${esc(p.title)}<br><span class="pauthor">${esc(p.authors)}</span></div>`).join("")}</button>`;
+    }).join("") : '<div class="card small muted">No tracks or papers match.</div>';
+  };
+  $("#themeSearch").addEventListener("input", draw); draw();
 }
 
 /* ---------- notifications ---------- */
 function allNotes(){
   const ann=S.announcements.map(a=>({kind:"ann", id:a.id, ts:a.ts||0, title:a.title, body:a.body, priority:a.priority, sessionId:a.sessionId}));
-  const upd=Object.entries(S.updates).filter(([,u])=>u && u.ts && (u.status||u.note)).map(([sid,u])=>{
+  const upd=Object.entries(S.updates).filter(([,u])=>u && u.ts && (u.status||u.room||u.note)).map(([sid,u])=>{
     const s=sessById[sid]; if(!s) return null;
     let t = u.status==="cancelled"?"Cancelled":u.status==="delayed"?`Delayed${u.delayMin?` by ${u.delayMin} min`:""}`:u.status==="moved"?`Moved to ${u.room}`:u.room?`Room: ${u.room}`:"Update";
     return {kind:"upd", id:"u-"+sid, ts:u.ts, title:`${t}: ${s.title}`, body:u.note||`${fmtDay(s.day)} · ${s.start}–${s.end} · ${effRoom(s)||""}`, priority:S.starred.has(sid)?"urgent":"info", sessionId:sid};
@@ -1221,15 +1231,15 @@ function noteCard(n){
   return `<div class="note ${n.kind==="upd"?"update":""} ${n.priority==="urgent"?"urgent":""}">
     <div class="h"><b>${isNew?'<span class="new"></span>':""}${esc(n.title)}</b><span class="time">${fmtAgo(n.ts)}</span></div>
     ${n.body?`<p>${esc(n.body)}</p>`:""}
-    <div class="act">${n.sessionId && sessById[n.sessionId]?`<button class="linkbtn" data-sess="${esc(n.sessionId)}">View session</button>`:""}</div>
+    <div class="act">${n.sessionId && sessById[n.sessionId]?`<button class="linkbtn" data-sess="${esc(n.sessionId)}">View session</button>`:""}${S.isAdmin && n.kind==="ann"?`<button class="linkbtn danger" data-delann="${esc(n.id)}">Delete</button>`:""}</div>
   </div>`;
 }
 function renderAlerts(){
   document.querySelectorAll("#noteSeg button").forEach(b=>b.classList.toggle("on", b.dataset.f===S.noteF));
   let notes=allNotes(); if(S.noteF!=="all") notes=notes.filter(n=>n.kind===S.noteF);
   $("#noteList").innerHTML = notes.length ? notes.map(noteCard).join("") : `<div class="empty">${ICON.bell}<b>Nothing here yet</b>Announcements, shuttle timings and room changes will appear here in real time.</div>`;
-  $("#noteSync").textContent = syncText();
-  renderAlertOptIn();
+  $("#noteSync").textContent = {connecting:"Connecting to live updates…", live:"● Live — updates appear instantly", offline:"Live updates need you to be signed in to Claude. The programme still works offline.", stale:"Can't reach live updates right now — showing the last known information."}[S.liveState];
+  renderComposer();
   // mark read after showing
   setTimeout(()=>{ if(S.route==="alerts"){ markRead(); } }, 1200);
 }
@@ -1244,15 +1254,21 @@ function updateBadge(){
   const urgent=S.announcements.filter(a=>a.priority==="urgent" && !S.dismissedUrgent.includes(a.id) && Date.now()-(a.ts||0)<6*36e5).sort((a,b)=>b.ts-a.ts)[0];
   $("#urgentBar").innerHTML = urgent ? `<div class="livebar"><span>⚠</span><span><b>${esc(urgent.title)}</b>${urgent.body?" — "+esc(urgent.body):""}</span><button data-dismiss="${esc(urgent.id)}">✕</button></div>` : "";
 }
-function syncText(){
-  const t=S.lastSync?new Intl.DateTimeFormat("en-IN",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Kolkata"}).format(new Date(S.lastSync)):"";
-  return {connecting:"Checking for live updates…", live:`● Live — checks for updates every minute · last checked ${t}`, stale:`Offline — showing updates received${t?" at "+t:" earlier"}. The programme works offline.`, unconfigured:"Live updates are not switched on yet."}[S.liveState];
-}
-function renderAlertOptIn(){
+function renderComposer(){
   const box=$("#composer");
-  const can=("Notification" in window) && Notification.permission==="default";
-  box.classList.toggle("hidden", !can);
-  if(can) box.innerHTML=`<div class="card" style="display:flex;gap:12px;align-items:center"><div style="width:26px;color:var(--accent);flex:none">${ICON.bell}</div><div style="flex:1"><b>Turn on phone alerts</b><div class="small muted">Get a pop-up for announcements and changes to sessions in your plan while the app is open or in the background.</div></div><button class="btn accent" id="alertOn">Turn on</button></div>`;
+  if(!S.isAdmin){ box.classList.add("hidden"); return; }
+  box.classList.remove("hidden");
+  if(box.dataset.built) return;
+  box.dataset.built="1";
+  box.innerHTML=`<div class="card" style="border:2px solid var(--accent-soft)">
+    <b>Send an announcement</b><div class="small muted" style="margin-bottom:10px">Appears instantly for every participant with the app open.</div>
+    <div class="field"><label>Title</label><input id="annTitle" maxlength="90" placeholder="e.g. Shuttle to Novotel leaves at 6:15 pm"></div>
+    <div class="field"><label>Message (optional)</label><textarea id="annBody" maxlength="600" placeholder="Details for participants"></textarea></div>
+    <div class="field"><label>Link to a session (optional)</label><select id="annSess"><option value="">— none —</option>${DAYS.map(d=>`<optgroup label="${esc(d.label)} · ${fmtDay(d.key)}">${SESSIONS.filter(s=>s.day===d.key&&s.type!=="break").map(s=>`<option value="${s.id}">${s.start} ${esc(s.title)}</option>`).join("")}</optgroup>`).join("")}</select></div>
+    <div class="field"><label>Priority</label><div class="seg" id="annPri"><button class="on" data-p="info">Normal</button><button data-p="urgent">Urgent (banner)</button></div></div>
+    <button class="btn accent block" id="annSend">Send to all participants</button>
+    <div class="small" id="annMsg" style="margin-top:8px"></div>
+  </div>`;
 }
 
 /* ---------- sheets ---------- */
@@ -1279,12 +1295,28 @@ function sessionSheet(id){
     ${u.note?`<div class="updnote" style="margin-bottom:10px"><b>Organiser note:</b> ${esc(u.note)}</div>`:""}
     ${s.desc?`<p style="margin:4px 2px 12px">${esc(s.desc)}</p>`:""}
     ${menuFor(s)?menuHtml(menuFor(s)):""}
-    ${s.papers?.length?`<h3>Papers</h3><div class="card">${s.papers.map((p,i)=>`<div class="kv"><b style="color:var(--muted);min-width:18px">${i+1}</b><div>${esc(p)}</div></div>`).join("")}</div>`:""}
+    ${s.num?`<div class="card"><div class="kv">${ICON.list}<div>Track ${esc(String(s.num))}${effChair(s)?`<br><span class="muted small">Track chair</span><br><b>${esc(effChair(s))}</b>`:`<br><span class="muted small">Track chair to be announced</span>`}</div></div></div>`:""}
+    ${s.papers?.length?`<h3>Papers (${s.papers.length})</h3><div class="small muted" style="margin:-4px 2px 8px">☆ Star a single paper to add just that presentation to My Plan.</div>${s.papers.map(p=>`<div class="paper"><div class="ptop">${pstar(s,p)}<span class="ptime">${esc(p.start)}–${esc(p.end)}</span><span class="pid">Paper ${esc(p.id)}</span><span class="pmode ${/online/i.test(p.mode)?"on":"ip"}">${/online/i.test(p.mode)?"Online":"In person"}</span></div><div class="ptitle">${esc(p.title)}</div><div class="pauth">${esc(p.authors)}</div></div>`).join("")}`:""}
     ${spkBlock(s.moderators, "Moderator")}${spkBlock(s.speakers, s.moderators?.length?"Panelists":s.type==="workshop"?"Resource persons":(s.track==="IS"&&s.type!=="paper")?"Investors":"Speakers")}
     ${clash.length?`<div class="clash" style="margin:10px 2px">⚠ Overlaps with ${esc(clash.map(c=>c.title).join("; "))} in your plan</div>`:""}
     ${s.type!=="break"?`<button class="btn block ${S.starred.has(s.id)?"alt":"accent"}" data-star="${s.id}" style="margin-top:12px">${S.starred.has(s.id)?"★ In my plan — remove":"☆ Add to my plan"}</button>`:""}
-`;
+    ${S.isAdmin && s.type!=="break" ? adminSessEditor(s) : ""}`;
   openSheet(html);
+}
+function adminSessEditor(s){
+  const u=S.updates[s.id]||{};
+  return `<div class="card" style="margin-top:16px;border:2px solid var(--accent-soft)">
+    <b>Organiser: update this session</b><div class="small muted" style="margin-bottom:10px">Participants see the change live and get a notification (highlighted for those who starred it).</div>
+    <div class="field"><label>Status</label><select id="upStatus">
+      ${[["","On schedule"],["delayed","Delayed"],["cancelled","Cancelled"]].map(([v,l])=>`<option value="${v}" ${ (u.status||"")===v?"selected":""}>${l}</option>`).join("")}
+    </select></div>
+    <div class="field"><label>Delay (minutes)</label><input id="upDelay" type="number" min="0" max="240" value="${esc(u.delayMin||"")}" placeholder="e.g. 15"></div>
+    <div class="field"><label>Room / hall</label><input id="upRoom" maxlength="60" list="roomOpts" value="${esc(effRoom(s))}" placeholder="e.g. Auditorium, Room 204"><datalist id="roomOpts">${[...new Set(SESSIONS.map(effRoom).filter(Boolean))].map(r=>`<option value="${esc(r)}">`).join("")}</datalist></div>
+    ${s.num?`<div class="field"><label>Track chair</label><input id="upChair" maxlength="120" value="${esc(effChair(s))}" placeholder="Name (Institution)"></div>`:""}
+    <div class="field"><label>Note to participants</label><input id="upNote" maxlength="200" value="${esc(u.note||"")}" placeholder="Optional"></div>
+    <button class="btn block" data-saveupd="${s.id}">Publish update</button>
+    <div class="small" id="upMsg" style="margin-top:8px"></div>
+  </div>`;
 }
 function speakerSheet(id){
   const p=spkById[id]; if(!p) return;
@@ -1298,21 +1330,68 @@ function speakerSheet(id){
   ${own?`<a class="profbtn" href="${esc(own)}" target="_blank" rel="noopener"><div class="ic" style="width:34px;height:34px;border-radius:10px;background:#EEF2F7;display:grid;place-items:center;color:var(--navy-2)">${ICON.user}</div><span>${esc(ownLabel)}<small>${esc(host(own))}</small></span>${ICON.chev}</a>`:""}
   <a class="profbtn" href="${off[0]}" target="_blank" rel="noopener"><div class="ic" style="width:34px;height:34px;border-radius:10px;background:#EEF2F7;display:grid;place-items:center;color:var(--navy-2)">${ICON.globe}</div><span>Listed on the official site<small>${esc(off[1])}</small></span>${ICON.chev}</a>
   <h3>Sessions</h3>${ss.map(s=>`<div class="small muted" style="margin:6px 2px">${fmtDay(s.day)}</div>${sessCard(s,{showTime:true})}`).join("")||'<div class="muted small">Session to be announced.</div>'}
-`);
+  ${S.isAdmin?adminSpkEditor(p,m):""}`);
 }
+function adminSpkEditor(p,m){
+  return `<div class="card" style="margin-top:16px;border:2px solid var(--accent-soft)">
+    <b>Organiser: speaker profile</b><div class="small muted" style="margin-bottom:10px">Use the headshot the speaker shared with you (or one you have permission to use). JPG/PNG, resized automatically.</div>
+    <div class="field"><label>Photo</label>
+      <div style="display:flex;gap:10px;align-items:center">${avatar(p,56)}
+        <label class="btn alt" style="cursor:pointer">${S.assets?"Upload photo":"Upload unavailable"}<input type="file" accept="image/png,image/jpeg,image/webp" id="spkPhoto" data-pid="${p.id}" style="display:none" ${S.assets?"":"disabled"}></label>
+        ${m.photo?`<button class="linkbtn danger" data-rmphoto="${p.id}">Remove</button>`:""}
+      </div></div>
+    <div class="field"><label>Profile link (LinkedIn, faculty page…)</label><input id="spkUrl" type="url" maxlength="300" value="${esc(m.url||"")}" placeholder="https://"></div>
+    <div class="field"><label>Short bio (optional)</label><textarea id="spkBio" maxlength="600" placeholder="One or two lines">${esc(m.bio||"")}</textarea></div>
+    <button class="btn block" data-savespk="${p.id}">Save profile</button>
+    <div class="small" id="spkMsg" style="margin-top:8px"></div>
+  </div>`;
+}
+async function saveSpkMeta(id, patch){
+  const cur=S.spkMeta[id]||{};
+  const next={photo:cur.photo||"", url:cur.url||"", bio:cur.bio||"", ...patch, ts:Date.now()};
+  await S.db.doc("speakers/"+id).set(next);
+  S.spkMeta[id]=next;
+}
+function resizeImage(file, max=480){
+  return new Promise((res,rej)=>{
+    const img=new Image(), u=URL.createObjectURL(file);
+    img.onload=()=>{ const sc=Math.min(1,max/Math.max(img.width,img.height)); const c=document.createElement("canvas");
+      c.width=Math.round(img.width*sc); c.height=Math.round(img.height*sc); c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(u); c.toBlob(b=>b?res(b):rej(new Error("encode")),"image/jpeg",0.85); };
+    img.onerror=()=>{ URL.revokeObjectURL(u); rej(new Error("read")); };
+    img.src=u;
+  });
+}
+document.addEventListener("change", async e=>{
+  if(e.target.id!=="spkPhoto") return;
+  const f=e.target.files&&e.target.files[0], id=e.target.dataset.pid, msg=$("#spkMsg"); if(!f) return;
+  msg.textContent="Uploading photo…";
+  try{
+    const blob=await resizeImage(f);
+    const r=await S.assets.upload(blob,{type:"image/jpeg"});
+    const old=(S.spkMeta[id]||{}).photo;
+    await saveSpkMeta(id,{photo:r.id});
+    if(old && old!==r.id){ try{ await S.assets.delete(old); }catch(_){} }
+    render(); speakerSheet(id); $("#spkMsg").innerHTML='<span style="color:var(--ok)">✓ Photo saved</span>';
+  }catch(err){ msg.innerHTML=`<span style="color:var(--bad)">${err&&err.code==="too_large"?"File too large.":err&&err.code==="unsupported_type"?"Use a JPG or PNG image.":"Couldn't upload the photo. Try again."}</span>`; }
+});
+
 /* ---------- toast & reminders ---------- */
 let toastTimer;
-const toastQ=[]; let toastBusy=false;
-function toast(title, body, urgent){ toastQ.push([title,body,urgent]); if(!toastBusy) nextToast(); }
-function nextToast(){
-  const n=toastQ.shift(); if(!n){ toastBusy=false; return; } toastBusy=true;
-  const [title,body,urgent]=n, t=$("#toast"); t.className="toast"+(urgent?" urgent":""); t.innerHTML=`<b>${esc(title)}</b>${body?esc(body):""}`;
-  requestAnimationFrame(()=>t.classList.add("on")); clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>{ t.classList.remove("on"); setTimeout(nextToast,350); }, toastQ.length?3500:5000);
+function toast(title, body, urgent){
+  const t=$("#toast"); t.className="toast"+(urgent?" urgent":""); t.innerHTML=`<b>${esc(title)}</b>${body?esc(body):""}`;
+  requestAnimationFrame(()=>t.classList.add("on")); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("on"),5500);
 }
-$("#toast").onclick=()=>{ clearTimeout(toastTimer); $("#toast").classList.remove("on"); setTimeout(nextToast,300); };
 function checkReminders(){
   const now=Date.now();
+  [...S.starredPapers].forEach(k=>{
+    const r=paperByKey(k); if(!r || effStatus(r.s)==="cancelled") return;
+    const mins=(T(r.s.day,r.p.start).getTime()-now)/6e4;
+    if(mins>0 && mins<=15 && !S.remindedIds.has(k)){
+      S.remindedIds.add(k); store.set("reminded",[...S.remindedIds]);
+      toast(`Paper ${r.p.id} starts in ${Math.ceil(mins)} min`, `${r.p.title} · ${effRoom(r.s)||""}`);
+    }
+  });
   [...S.starred].forEach(id=>{
     const s=sessById[id]; if(!s || effStatus(s)==="cancelled") return;
     const st=T(s.day,s.start).getTime(), mins=(st-now)/6e4;
@@ -1344,23 +1423,41 @@ function render(){
   if(r==="venue") renderVenue();
   if(r==="tracks") renderTracks();
   if(r==="alerts") renderAlerts();
-  const cnt=$("#planCnt"); cnt.textContent=S.starred.size; cnt.classList.toggle("hidden", !S.starred.size);
+  const nPlan=planItems().length; const cnt=$("#planCnt"); cnt.textContent=nPlan; cnt.classList.toggle("hidden", !nPlan);
   $("#draftBar").classList.toggle("hidden", !S.config.draft);
   $("#adminPill").classList.toggle("hidden", !S.isAdmin);
   updateBadge();
 }
 
 /* ---------- actions ---------- */
+let planSaveTimer;
+function toggleStarPaper(k){
+  const r=paperByKey(k); if(!r) return;
+  if(S.starredPapers.has(k)) S.starredPapers.delete(k); else S.starredPapers.add(k);
+  store.set("starredPapers",[...S.starredPapers]);
+  const on=S.starredPapers.has(k);
+  document.querySelectorAll(`[data-pstar="${CSS.escape(k)}"]`).forEach(x=>{ x.classList.toggle("on",on); x.textContent=on?"★":"☆"; });
+  toast(on?`Paper ${r.p.id} added to My Plan`:`Paper ${r.p.id} removed from My Plan`, `${r.p.start}–${r.p.end} · ${effRoom(r.s)||""}`);
+  if(S.canSaveCloud){ clearTimeout(planSaveTimer); planSaveTimer=setTimeout(savePlanCloud, 800); }
+  render();
+}
 function toggleStar(id){
   if(S.starred.has(id)) S.starred.delete(id); else S.starred.add(id);
   store.set("starred",[...S.starred]);
   const s=sessById[id];
   toast(S.starred.has(id)?"Added to My Plan":"Removed from My Plan", s?s.title:"");
+  if(S.canSaveCloud){ clearTimeout(planSaveTimer); planSaveTimer=setTimeout(savePlanCloud, 800); }
   render();
   if($("#sheet").classList.contains("on") && s) sessionSheet(id);
 }
+async function savePlanCloud(){
+  try{ await S.db.doc(`data/users/${S.uid}/plan`).set({starred:[...S.starred], papers:[...S.starredPapers], ts:Date.now()}); }
+  catch(e){ S.canSaveCloud=false; if(S.route==="my-plan") renderPlan(); }
+}
+
 document.addEventListener("click", async e=>{
-  const el=e.target.closest("[data-star],[data-go],[data-sess],[data-spk],[data-dayc],[data-trk],[data-day],[data-spkf],[data-room],[data-trackgo],[data-dismiss],#noteSeg button,#alertOn,#installBtn,#installHide");
+  const pe=e.target.closest("[data-pstar]"); if(pe){ e.stopPropagation(); e.preventDefault(); toggleStarPaper(pe.dataset.pstar); return; }
+  const el=e.target.closest("[data-savespk],[data-rmphoto],[data-star],[data-go],[data-sess],[data-spk],[data-dayc],[data-trk],[data-day],[data-spkf],[data-room],[data-trackgo],[data-delann],[data-dismiss],[data-saveupd],#noteSeg button,#annPri button,#annSend,#draftToggle");
   if(!el) return;
   const d=el.dataset;
   if(d.star){ e.stopPropagation(); toggleStar(d.star); return; }
@@ -1375,151 +1472,125 @@ document.addEventListener("click", async e=>{
   if(d.room){ S.venueHi=d.room; closeSheet(); go("venue"); return; }
   if(d.dismiss){ S.dismissedUrgent.push(d.dismiss); store.set("dismissedUrgent",S.dismissedUrgent.slice(-50)); updateBadge(); return; }
   if(el.parentElement?.id==="noteSeg"){ S.noteF=d.f; renderAlerts(); return; }
-  if(el.id==="alertOn"){ try{ await Notification.requestPermission(); }catch(_){} renderAlerts(); return; }
-  if(el.id==="installBtn"){ if(deferredInstall){ deferredInstall.prompt(); try{ await deferredInstall.userChoice; }catch(_){} deferredInstall=null; } renderHome(); return; }
-  if(el.id==="installHide"){ store.set("installHidden",true); renderHome(); return; }
+  if(el.parentElement?.id==="annPri"){ el.parentElement.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===el)); return; }
+  if(el.id==="annSend"){ sendAnnouncement(el); return; }
+  if(el.id==="draftToggle"){ el.disabled=true; try{ await S.db.doc("config/app").set({...S.config, draft:!S.config.draft}); }catch(err){ toast("Couldn't update","Check your connection and try again."); } el.disabled=false; return; }
+  if(d.delann){ el.disabled=true; try{ await S.db.collection("announcements").doc(d.delann).delete(); }catch(err){ toast("Couldn't delete","Try again."); el.disabled=false; } return; }
+  if(d.saveupd){ saveUpdate(d.saveupd, el); return; }
+  if(d.savespk){ const msg=$("#spkMsg"); const url=$("#spkUrl").value.trim(), bio=$("#spkBio").value.trim();
+    if(url && !safeUrl(url)){ msg.innerHTML='<span style="color:var(--bad)">Enter a full link starting with https://</span>'; return; }
+    el.disabled=true; msg.textContent="Saving…";
+    try{ await saveSpkMeta(d.savespk,{url:safeUrl(url), bio}); render(); speakerSheet(d.savespk); $("#spkMsg").innerHTML='<span style="color:var(--ok)">✓ Saved</span>'; }
+    catch(err){ msg.innerHTML='<span style="color:var(--bad)">Couldn\'t save. Only organisers with edit access can change profiles.</span>'; el.disabled=false; }
+    return; }
+  if(d.rmphoto){ const id=d.rmphoto, old=(S.spkMeta[id]||{}).photo; el.disabled=true;
+    try{ await saveSpkMeta(id,{photo:""}); if(old&&S.assets){ try{ await S.assets.delete(old); }catch(_){} } render(); speakerSheet(id); }catch(err){ el.disabled=false; }
+    return; }
 });
 document.addEventListener("keydown", e=>{ if(e.key==="Enter" && e.target.matches("[data-sess][role=button]")) sessionSheet(e.target.dataset.sess); if(e.key==="Escape") closeSheet(); });
 $("#scrim").onclick=closeSheet; $("#sheetClose").onclick=closeSheet;
 $("#bellBtn").onclick=()=>go("alerts");
 $("#agendaSearch").addEventListener("input", e=>{ S.q=e.target.value; renderAgenda(); });
 $("#spkSearch").addEventListener("input", e=>{ S.spkQ=e.target.value; renderSpeakers(); });
+$("#homeSearch").addEventListener("input", e=>{ S.hq=e.target.value; S.hmore={}; renderHomeResults(); });
+document.addEventListener("click", e=>{
+  const m=e.target.closest("[data-homemore]"); if(m){ S.hmore=Object.assign({},S.hmore,{[m.dataset.homemore]:true}); renderHomeResults(); return; }
+  if(e.target.closest("#homeClear")){ S.hq=""; S.hmore={}; $("#homeSearch").value=""; renderHomeResults(); }
+});
 window.addEventListener("hashchange", ()=>{ const h=location.hash.slice(1); if(h && h!==S.route) go(h,false); });
 
-/* ---------- live updates from Google Sheet ---------- */
-function parseCSV(text){
-  const rows=[]; let row=[], f="", q=false;
-  for(let i=0;i<text.length;i++){
-    const c=text[i];
-    if(q){ if(c==='"'){ if(text[i+1]==='"'){ f+='"'; i++; } else q=false; } else f+=c; }
-    else if(c==='"') q=true;
-    else if(c===','){ row.push(f); f=""; }
-    else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n') i++; row.push(f); rows.push(row); row=[]; f=""; }
-    else f+=c;
-  }
-  if(f!==""||row.length){ row.push(f); rows.push(row); }
-  return rows;
-}
-function toObjects(rows){
-  if(!rows.length) return [];
-  const keys=rows[0].map(k=>k.trim().toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,""));
-  return rows.slice(1).map(r=>{ const o={}; keys.forEach((k,i)=>{ if(k) o[k]=(r[i]||"").trim(); }); return o; })
-    .filter(o=>Object.values(o).some(v=>v));
-}
-async function fetchTab(name){
-  const url=`https://docs.google.com/spreadsheets/d/${encodeURIComponent(CONFIG.SHEET_ID)}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(name)}&t=${Date.now()}`;
-  const r=await fetch(url,{cache:"no-store"});
-  if(!r.ok) throw new Error("HTTP "+r.status);
-  const t=await r.text();
-  if(/^\s*</.test(t)) throw new Error("Sheet is not shared publicly");
-  return toObjects(parseCSV(t));
-}
-const hash = s => { let x=5381; for(let i=0;i<s.length;i++) x=((x<<5)+x+s.charCodeAt(i))|0; return (x>>>0).toString(36); };
-function parseTime(v){
-  v=String(v||"").trim(); if(!v) return 0;
-  let m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})[ T](\d{1,2}):(\d{2})/);
-  if(m) return new Date(`${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}T${m[4].padStart(2,"0")}:${m[5]}:00+05:30`).getTime()||0;
-  m=v.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})[ ,]+(\d{1,2}):(\d{2})/);   // DD-MM-YYYY HH:MM (Indian order)
-  if(m) return new Date(`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}T${m[4].padStart(2,"0")}:${m[5]}:00+05:30`).getTime()||0;
-  m=v.match(/^(\d{1,2}):(\d{2})\s*(am|pm)?$/i);                                  // time only = today
-  if(m){ let hh=+m[1]; if(m[3]){ const pm=/pm/i.test(m[3]); if(pm&&hh<12) hh+=12; if(!pm&&hh===12) hh=0; }
-    const k=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata"}).format(new Date());
-    return new Date(`${k}T${String(hh).padStart(2,"0")}:${m[2]}:00+05:30`).getTime()||0; }
-  return 0;
-}
-const seen = store.get("seen", {});            // id/hash -> first time this phone saw it
-function firstSeen(key){ if(!seen[key]){ seen[key]=Date.now(); } return seen[key]; }
-function applySheet(data, initial){
-  const now=Date.now();
-  // Announcements
-  if(data.ann){
-    const before=new Set(S.announcements.map(a=>a.id));
-    S.announcements=data.ann.filter(r=>r.title).map((r,i)=>{
-      const id="a"+hash([r.title,r.message,r.posted_at].join("|"));
-      const ts=parseTime(r.posted_at) || (firstSeen(id)+i);
-      const pr=/urgent/i.test(r.priority||"")?"urgent":"info";
-      return {id, ts, title:r.title, body:r.message||"", priority:pr, sessionId:r.session_id||""};
-    });
-    if(!initial) S.announcements.filter(a=>!before.has(a.id)).forEach(a=>notify("📢 "+a.title, a.body, a.priority==="urgent"));
-  }
-  // Session updates (status / delay / room / note)
-  if(data.upd){
-    const prev=S.updates, next={}, sh=store.get("updHash",{});
-    data.upd.forEach(r=>{
-      const sid=r.session_id; if(!sid || !sessById[sid]) return;
-      const status=/cancel/i.test(r.status||"")?"cancelled":/delay/i.test(r.status||"")?"delayed":"";
-      const u={status, delayMin:parseInt(r.delay_min,10)||0, room:r.room||"", note:r.note||""};
-      if(!u.status && !u.room && !u.note) return;
-      const hk=hash([u.status,u.delayMin,u.note].join("|")), hr=hash(u.room);
-      const old=sh[sid]||{};
-      u.ts = (old.h===hk && old.ts) ? old.ts : now;
-      sh[sid]={h:hk, ts:u.ts, r:hr};
-      next[sid]=u;
-      if(!initial && S.starred.has(sid)){
-        const s=sessById[sid], p=prev[sid]||{};
-        if(old.h!==hk && (u.status||u.note)) notify("Change to a session in your plan", s.title+(u.status==="cancelled"?" — cancelled":u.status==="delayed"?` — delayed${u.delayMin?" "+u.delayMin+" min":""}`:"")+(u.note?" · "+u.note:""), true);
-        else if(p.room!==u.room && u.room) notify("Room for a session in your plan", `${s.title} → ${u.room}`, false);
-      }
-    });
-    Object.keys(sh).forEach(k=>{ if(!next[k]) delete sh[k]; });
-    store.set("updHash", sh);
-    S.updates=next;
-  }
-  // Speaker photos / profile links / bios
-  if(data.spk){
-    const m={}; data.spk.forEach(r=>{ if(r.speaker_id && spkById[r.speaker_id]) m[r.speaker_id]={photo:r.photo_url||"", url:r.profile_url||"", bio:r.bio||""}; });
-    S.spkMeta=m;
-  }
-  // Settings
-  if(data.set){
-    const s={}; data.set.forEach(r=>{ if(r.key) s[r.key.toLowerCase().trim()]=r.value||""; });
-    S.settings=s;
-    S.config={draft: !/^(no|off|false|0)$/i.test(s.banner_on||"yes")};
-    if(s.banner_text) $("#draftBar").textContent=s.banner_text;
-    if(s.wifi) EVENT.wifi=s.wifi;
-  }
-  store.set("seen", seen);
-}
-let syncing=false;
-async function syncSheet(initial){
-  if(!CONFIG.SHEET_ID || syncing) return;
-  syncing=true;
+async function sendAnnouncement(btn){
+  const title=$("#annTitle").value.trim(), body=$("#annBody").value.trim(), sessionId=$("#annSess").value;
+  const priority=$("#annPri .on")?.dataset.p||"info";
+  const msg=$("#annMsg");
+  if(!title){ msg.innerHTML='<span style="color:var(--bad)">Add a title first.</span>'; return; }
+  btn.disabled=true; msg.textContent="Sending…";
   try{
-    const [ann,upd,spk,set]=await Promise.all(["Announcements","Sessions","Speakers","Settings"].map(n=>fetchTab(n).catch(err=>{ console.warn("Sheet tab",n,err); return null; })));
-    if(!ann && !upd && !spk && !set) throw new Error("No tabs could be read");
-    const data={ann,upd,spk,set};
-    applySheet(data, initial);
-    store.set("sheetCache", data);
-    S.liveState="live"; S.lastSync=Date.now(); store.set("lastSync",S.lastSync);
+    await S.db.collection("announcements").add({title, body, priority, sessionId, ts:Date.now()});
+    $("#annTitle").value=""; $("#annBody").value=""; $("#annSess").value="";
+    msg.innerHTML='<span style="color:var(--ok)">✓ Sent to all participants</span>';
   }catch(err){
-    console.warn("Live updates unavailable:", err);
-    S.liveState="stale";
+    msg.innerHTML=`<span style="color:var(--bad)">${err?.code==="quota_exceeded"?"Storage is full — delete some old announcements.":"Couldn't send. Only organisers with edit access can post."}</span>`;
   }
-  syncing=false;
-  render();
+  btn.disabled=false;
 }
-function notify(title, body, urgent){
-  toast(title, body, urgent);
+async function saveUpdate(sid, btn){
+  const s=sessById[sid], status=$("#upStatus").value, note=$("#upNote").value.trim(), delayMin=parseInt($("#upDelay").value,10)||0;
+  const room=$("#upRoom").value.trim();
+  let st=status; if(!st && s.room && room && room!==s.room) st="moved";
+  const msg=$("#upMsg"); btn.disabled=true; msg.textContent="Publishing…";
   try{
-    if(document.hidden && ("Notification" in window) && Notification.permission==="granted"){
-      const opts={body, icon:"icons/icon-192.png", badge:"icons/icon-192.png", tag:hash(title+body)};
-      if(navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.ready.then(r=>r.showNotification(title,opts)).catch(()=>{});
-      else new Notification(title,opts);
-    }
-  }catch(_){}
+    const chairEl=$("#upChair"), chair=chairEl?chairEl.value.trim():"";
+    const body={status:st, room: room!==s.room?room:"", note, delayMin: st==="delayed"?delayMin:0, chair: chair && chair!==(s.chair||"") ? chair : "", ts:Date.now()};
+    await S.db.doc("updates/"+sid).set(body);
+    msg.innerHTML='<span style="color:var(--ok)">✓ Published</span>';
+  }catch(err){ msg.innerHTML='<span style="color:var(--bad)">Couldn\'t publish. Only organisers with edit access can update sessions.</span>'; }
+  btn.disabled=false;
 }
 
-/* ---------- install to home screen ---------- */
-let deferredInstall=null;
-window.addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); deferredInstall=e; if(S.route==="home") renderHome(); });
-function installCard(){
-  const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-  if(standalone || store.get("installHidden",false)) return "";
-  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-  const how = deferredInstall ? `<button class="btn accent" id="installBtn" style="margin-top:8px">Add to home screen</button>`
-    : ios ? `<div class="small muted">Tap the <b>Share</b> button in Safari, then <b>Add to Home Screen</b>.</div>`
-    : `<div class="small muted">Open your browser menu (⋮) and tap <b>Add to Home screen</b> or <b>Install app</b>.</div>`;
-  return `<div class="card" style="border:1px dashed var(--accent)"><div style="display:flex;gap:8px;align-items:flex-start"><div style="flex:1"><b>Install the app on your phone</b>${how}</div><button class="linkbtn" id="installHide" aria-label="Hide">✕</button></div></div>`;
+/* ---------- live data ---------- */
+async function initLive(){
+  let loadTimer=setTimeout(()=>{ if(S.liveState==="connecting"){ S.liveState="stale"; render(); } }, 10000);
+  let db=null, user=null;
+  try{ [db,user]=await Promise.all([window.claude?.use?.("db"), window.claude?.use?.("user")]); }catch(e){}
+  S.user=user||null;
+  S.isAdmin = !!(user && (user.canEdit?.() || user.isOwner?.()));
+  if(!db){ clearTimeout(loadTimer); S.liveState="offline"; render(); return; }
+  S.db=db;
+  const first={ann:false,upd:false};
+  const settle=(snap,k)=>{ first[k]=true; if(!snap.metadata.fromCache && first.ann && first.upd){ clearTimeout(loadTimer); S.liveState="live"; } };
+  let initialAnn=true;
+  db.collection("announcements").orderBy("ts","desc").limit(100).onSnapshot(snap=>{
+    const before=new Set(S.announcements.map(a=>a.id));
+    S.announcements=snap.docs.filter(d=>d.exists).map(d=>({id:d.id, ...d.data()})).filter(a=>a && typeof a.title==="string");
+    if(!initialAnn){
+      snap.docChanges().filter(c=>c.type==="added" && !before.has(c.doc.id)).forEach(c=>{
+        const a=c.doc.data()||{}; if(Date.now()-(a.ts||0)<10*6e4) toast("📢 "+(a.title||"Announcement"), a.body||"", a.priority==="urgent");
+      });
+    }
+    initialAnn=false; settle(snap,"ann"); render();
+  }, err=>{ clearTimeout(loadTimer); S.liveState="stale"; render(); });
+  let initialUpd=true;
+  db.collection("updates").limit(500).onSnapshot(snap=>{
+    const prev=S.updates, next={};
+    snap.docs.forEach(d=>{ if(d.exists) next[d.id]=d.data(); });
+    if(!initialUpd){
+      Object.entries(next).forEach(([sid,u])=>{
+        if(!prev[sid] || prev[sid].ts!==u.ts){
+          const s=sessById[sid]; if(s && u.status && S.starred.has(sid)) toast("Change to a session in your plan", s.title + (u.note?" — "+u.note:""), true);
+        }
+      });
+    }
+    S.updates=next; initialUpd=false; settle(snap,"upd"); render();
+  }, err=>{ clearTimeout(loadTimer); S.liveState="stale"; render(); });
+  db.collection("speakers").limit(500).onSnapshot(snap=>{
+    const m={}; snap.docs.forEach(d=>{ if(d.exists){ const v=d.data()||{}; m[d.id]={photo:typeof v.photo==="string"?v.photo:"", url:typeof v.url==="string"?v.url:"", bio:typeof v.bio==="string"?v.bio:""}; } });
+    S.spkMeta=m; render();
+  }, ()=>{});
+  if(S.isAdmin){ try{ S.assets = await window.claude.use("assets"); }catch(e){ S.assets=null; } }
+  db.doc("config/app").onSnapshot(snap=>{
+    const c=snap.exists?snap.data():null;
+    S.config={draft: c && typeof c.draft==="boolean" ? c.draft : true};
+    render();
+  }, ()=>{});
+  // personal plan sync
+  try{
+    S.uid = user && user.id ? await user.id() : null;
+    if(S.uid){
+      const writable = user.can ? user.can("data.write") : null;
+      const snap=await db.doc(`data/users/${S.uid}/plan`).get();
+      if(snap.exists && Array.isArray(snap.data().starred)){
+        snap.data().starred.forEach(id=>{ if(sessById[id]) S.starred.add(id); });
+        (Array.isArray(snap.data().papers)?snap.data().papers:[]).forEach(k=>{ if(paperByKey(k)) S.starredPapers.add(k); });
+        store.set("starred",[...S.starred]); store.set("starredPapers",[...S.starredPapers]);
+      }
+      if(writable!==false){
+        S.canSaveCloud=true;
+        if((S.starred.size||S.starredPapers.size) && (!snap.exists || snap.data().starred?.length!==S.starred.size || (snap.data().papers||[]).length!==S.starredPapers.size)) savePlanCloud();
+      }
+      render();
+    }
+  }catch(e){}
 }
 
 /* ---------- scroll to top / bottom ---------- */
@@ -1576,25 +1647,17 @@ function renderLogos(){
     return u ? `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(pt.name)}">${inner}</a>` : `<span aria-label="${esc(pt.name)}">${inner}</span>`; };
   const once = others.map(item).join("");
   $("#sponsorBar").insertAdjacentHTML("beforeend", `<div class="marq" aria-label="Supporting partners"><div class="track">${once}<span aria-hidden="true" style="width:0;padding:0"></span>${once}</div></div>`);
-  $("#homePartners").innerHTML = others.map(pt=>{ const src=okSrc(pt.logo), u=safeUrl(pt.url||"");
+  if($("#homePartners")) $("#homePartners").innerHTML = others.map(pt=>{ const src=okSrc(pt.logo), u=safeUrl(pt.url||"");
     const inner = src ? `<img src="${src}" alt="${esc(pt.name)}">` : esc(pt.name);
     return u ? `<a class="partner" href="${esc(u)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="partner">${inner}</div>`; }).join("");
 }
 renderLogos();
 
 /* ---------- boot ---------- */
-(function restoreCache(){
-  const c=store.get("sheetCache",null);
-  if(c){ try{ applySheet(c,true); }catch(_){} S.lastSync=store.get("lastSync",0); }
-})();
 go((location.hash||"").slice(1)||"home", false);
-syncSheet(true);
-setInterval(()=>{ if(!document.hidden) syncSheet(false); }, Math.max(20,CONFIG.REFRESH_SECONDS)*1000);
-document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) syncSheet(false); });
-window.addEventListener("online", ()=>syncSheet(false));
+initLive();
 setInterval(()=>{ checkReminders(); if(["home","agenda","my-plan","venue"].includes(S.route)) render(); }, 30000);
 checkReminders();
-if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>
