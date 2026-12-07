@@ -496,6 +496,7 @@ const SPEAKERS = [
   {id:"sathya-mokkapati", g:"panel", name:"Mr Sathya Raghu V Mokkapati", role:"Start-up Panel", org:"Founder, Soul Forest; Co-founder, CosmosGreen | Kheyti"},
   {id:"satyanarayana-vaddi", g:"panel", name:"Mr Satyanarayana Vaddi", role:"Start-up Panel", org:"CEO, FinAnomics Capital & Seed Consultant"},
   {id:"vishala-reddy", g:"panel", name:"Ms Vishala Reddy", role:"Start-up Panel", org:"Founder, Millet Bank & VISV Foundation"},
+  {id:"kiran-vangaveti", g:"panel", name:"Mr Kiran Vangaveti", role:"Start-up Panel", org:"Founder, CEO & CTO, Blusapphire"},
   // Accreditation Panel
   {id:"ramachandran-n", g:"panel", name:"Prof Ramachandran Natarajan", role:"Moderator · Accreditation Panel", org:"Board Member, ISDSI Global"},
   {id:"mohua-banerjee", g:"panel", name:"Prof Mohua Banerjee", role:"Accreditation Panel", org:"Director, International Management Institute, Kolkata"},
@@ -531,7 +532,7 @@ const SPEAKERS = [
   {id:"abrar-saiyed", g:"ws", name:"Prof Abrar Ali Saiyed", role:"Workshop 7", org:"University of Glasgow"},
   {id:"nemiraja", g:"ws", name:"Prof Nemiraja Jadiyappa", role:"Workshop 8", org:"IIM Kozhikode"},
   // Investment Summit
-  {id:"murali-b", g:"is", name:"Mr Murali Bukkapatnam", role:"Keynote · Investment Summit", org:"Volksy Technologies and EHAM"},
+  {id:"murali-b", g:"is", name:"Mr Murali Bukkapatnam", role:"Keynote · Investment Summit", org:"Founder & CEO, Volksy Technologies & EHAM; Chairman, TiE Global Board of Trustees (2025–26)"},
   {id:"anuj-sharma", g:"is", name:"Mr Anuj Sharma", role:"Investor · Investment Summit", org:"Alsisar Impact"},
   {id:"laxmikanth", g:"is", name:"Mr Laxmikanth", role:"Investor · Investment Summit", org:"Pavestone"},
   {id:"vikrant-varshney", g:"is", name:"Mr Vikrant Varshney", role:"Investor · Investment Summit", org:"SucSEED Indovation and Growth Funds"},
@@ -612,10 +613,12 @@ PAPER_TRACKS.forEach(x=>{ const dc=x.d===D0, code=dc?"DC":"PP";
 // Day 0 — 26 Dec
 add(D0,"08:00","09:00","break","Registration & Networking Breakfast");
 add(D0,"09:00","10:30","plenary","Inaugural Session: Lamp Lighting",{track:"PL"});
-add(D0,"10:30","11:00","panel","Investor Welcome & Interaction — ISDSI Investment Summit",{track:"IS", speakers:INVESTORS, desc:"Hosted by IMT Hyderabad with the Wadhwani Foundation as knowledge partner. Connects early-stage entrepreneurs with investors."});
+add(D0,"10:30","11:00","plenary","Investor Welcome & Keynote Address — ISDSI Investment Summit",{track:"IS", room:"Auditorium", keynote:["murali-b"], speakers:["murali-b",...INVESTORS], desc:"Keynote speaker: Mr Murali Bukkapatnam, Founder & CEO, Volksy Technologies & EHAM; Chairman, TiE Global Board of Trustees (2025–26). Hosted by IMT Hyderabad with the Wadhwani Foundation as knowledge partner."});
 add(D0,"11:00","13:30","panel","Speed Dating / Elevator Pitch — ISDSI Global Investment Summit 2026",{track:"IS", speakers:INVESTORS, desc:"Shortlisted start-ups pitch directly to investors in short elevator-pitch rounds."});
 add(D0,"13:30","14:30","break","Networking Lunch");
-for(let i=1;i<=5;i++) add(D0,"14:30","16:00","paper",`Investment Summit — IS Track ${i}`,{id:`IS-26-T${i}`, track:"IS", series:"IS", tileName:`IS Track ${i}`, color:TRACK_COLORS[i-1], desc:"IMT Hyderabad–ISDSI Global Investment Summit 2026 — parallel summit track."});
+const IS_DESC="IMT Hyderabad–ISDSI Global Investment Summit 2026 — parallel summit track.";
+for(let i=1;i<=10;i++) add(D0,"14:30","16:00","paper",`Investment Summit — IS Track ${i}`,{id:`IS-26-T${i}`, track:"IS", series:"IS", tileName:`IS Track ${i}`, color:TRACK_COLORS[(i-1)%TRACK_COLORS.length], desc:IS_DESC});
+for(let i=1;i<=10;i++) add(D0,"16:45","19:45","paper",`Investment Summit — IS Track ${i}`,{id:`IS-26-1645-T${i}`, track:"IS", series:"IS", tileName:`IS Track ${i}`, color:TRACK_COLORS[(i-1)%TRACK_COLORS.length], desc:IS_DESC});
 add(D0,"14:30","16:30","workshop","Workshop 1: Aligning Research with Case-based Teaching",{track:"WS", speakers:["debjit-roy"], desc:"Runs in parallel with Workshop 2."});
 add(D0,"14:30","16:30","workshop","Workshop 2: Designing Field Experiments",{track:"WS", speakers:["vijaya-sunder"], desc:"Runs in parallel with Workshop 1."});
 add(D0,"16:30","16:45","break","Tea Break");
@@ -625,6 +628,7 @@ add(D0,"20:00","22:00","social","Networking Dinner");
 // Day 1 — 27 Dec
 add(D1,"08:00","09:00","break","Registration & Networking Breakfast");
 add(D1,"09:00","10:30","plenary","Inaugural Session — Chief Guest & Keynote Address",{track:"PL", speakers:["anshu-gupta","bharat-bhasker"], desc:"Chief Guest: Mr Anshu Gupta, Founder, Goonj & Gram Swabhimaan (Ramon Magsaysay Awardee). Keynote address: Prof Bharat Bhasker, Director, IIM Ahmedabad."});
+for(let i=1;i<=10;i++) add(D1,"11:00","13:30","paper",`Investment Summit — IS Track ${i}`,{id:`IS-27-T${i}`, track:"IS", series:"IS", tileName:`IS Track ${i}`, color:TRACK_COLORS[(i-1)%TRACK_COLORS.length], desc:IS_DESC});
 add(D1,"10:45","12:00","panel","Panel Discussion 1: Director's Panel",{track:"PL", moderators:["amit-agnihotri"], speakers:["alok-rai","atish-c","neeraj-dwivedi","madhu-v","arun-elias"], desc:"Leadership Dialogues."});
 add(D1,"12:00","12:15","break","Tea Break");
 add(D1,"12:15","13:30","workshop","Workshop 4: Gamification",{track:"WS", speakers:["rik-paul"]});
@@ -632,7 +636,7 @@ add(D1,"13:30","14:00","break","Networking Lunch");
 add(D1,"14:00","14:30","plenary","Spotlight Session (Main Sponsors)",{track:"PL"});
 add(D1,"14:30","16:00","panel","CEO Panel",{track:"PL", speakers:["acharya"], desc:"Panelists to be announced."});
 add(D1,"16:00","16:15","break","Tea Break");
-add(D1,"16:15","17:30","panel","Start-up Panel",{track:"IS", moderators:["ahmad-faraz-khan"], speakers:["bhavani-suresh","sathya-mokkapati","satyanarayana-vaddi","vishala-reddy"], desc:"Part of the ISDSI Global Investment Summit 2026."});
+add(D1,"16:15","17:30","panel","Start-up Panel",{track:"IS", moderators:["ahmad-faraz-khan"], speakers:["bhavani-suresh","sathya-mokkapati","satyanarayana-vaddi","vishala-reddy","kiran-vangaveti"], desc:"Part of the ISDSI Global Investment Summit 2026."});
 add(D1,"16:30","19:30","workshop","Workshop 5: Meta Analysis",{track:"WS", speakers:["alok-raj"]});
 add(D1,"17:30","19:30","workshop","Workshop 6: Case Teaching",{track:"WS", speakers:["rituparna-basu","surajit-gd"]});
 add(D1,"17:30","18:00","meeting","General Body Meeting of ISDSI-Global",{track:"PL"});
@@ -1297,7 +1301,7 @@ function sessionSheet(id){
     ${menuFor(s)?menuHtml(menuFor(s)):""}
     ${s.num?`<div class="card"><div class="kv">${ICON.list}<div>Track ${esc(String(s.num))}${effChair(s)?`<br><span class="muted small">Track chair</span><br><b>${esc(effChair(s))}</b>`:`<br><span class="muted small">Track chair to be announced</span>`}</div></div></div>`:""}
     ${s.papers?.length?`<h3>Papers (${s.papers.length})</h3><div class="small muted" style="margin:-4px 2px 8px">☆ Star a single paper to add just that presentation to My Plan.</div>${s.papers.map(p=>`<div class="paper"><div class="ptop">${pstar(s,p)}<span class="ptime">${esc(p.start)}–${esc(p.end)}</span><span class="pid">Paper ${esc(p.id)}</span><span class="pmode ${/online/i.test(p.mode)?"on":"ip"}">${/online/i.test(p.mode)?"Online":"In person"}</span></div><div class="ptitle">${esc(p.title)}</div><div class="pauth">${esc(p.authors)}</div></div>`).join("")}`:""}
-    ${spkBlock(s.moderators, "Moderator")}${spkBlock(s.speakers, s.moderators?.length?"Panelists":s.type==="workshop"?"Resource persons":(s.track==="IS"&&s.type!=="paper")?"Investors":"Speakers")}
+    ${spkBlock(s.keynote, "Keynote Speaker")}${spkBlock(s.moderators, "Moderator")}${spkBlock((s.speakers||[]).filter(id=>!(s.keynote||[]).includes(id)), s.moderators?.length?"Panelists":s.type==="workshop"?"Resource persons":(s.track==="IS"&&s.type!=="paper")?"Investors":"Speakers")}
     ${clash.length?`<div class="clash" style="margin:10px 2px">⚠ Overlaps with ${esc(clash.map(c=>c.title).join("; "))} in your plan</div>`:""}
     ${s.type!=="break"?`<button class="btn block ${S.starred.has(s.id)?"alt":"accent"}" data-star="${s.id}" style="margin-top:12px">${S.starred.has(s.id)?"★ In my plan — remove":"☆ Add to my plan"}</button>`:""}
     ${S.isAdmin && s.type!=="break" ? adminSessEditor(s) : ""}`;
