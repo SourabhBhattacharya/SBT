@@ -312,7 +312,7 @@ h3{font-size:15px;margin:20px 0 10px;font-weight:700;color:var(--muted);text-tra
       <span class="badge hidden" id="bellBadge">0</span>
     </button>
   </header>
-  <div class="draftbar hidden" id="draftBar">Rooms for plenaries and workshops will be announced soon — watch Notifications. Find your paper in Tracks or by search in Agenda.</div>
+  <div class="draftbar hidden" id="draftBar">Rooms for the inaugural sessions will be announced soon — watch Notifications. Find your paper in Tracks or by search in Agenda.</div>
   <div id="urgentBar"></div>
 
   <main>
@@ -632,28 +632,28 @@ add(D1,"09:00","10:30","plenary","Inaugural Session — Chief Guest & Keynote Ad
 for(let i=1;i<=5;i++) add(D1,"10:30","13:30","paper",`Investment Summit — IS Track ${i}`,{id:`IS-27-T${i}`, track:"IS", series:"IS", tileName:`IS Track ${i}`, color:TRACK_COLORS[(i-1)%TRACK_COLORS.length], desc:IS_DESC});
 add(D1,"10:45","12:00","panel","Panel Discussion 1: Director's Panel",{room:"Auditorium", track:"PL", moderators:["amit-agnihotri"], speakers:["alok-rai","atish-c","madhu-v","arun-elias","dp-goyal","mahadeo-jaiswal"], desc:"Leadership Dialogues."});
 add(D1,"12:00","12:15","break","Tea Break");
-add(D1,"12:15","13:30","workshop","Workshop 4: Gamification",{track:"WS", speakers:["rik-paul"]});
+add(D1,"12:15","13:30","workshop","Workshop 4: Gamification",{room:"Seminar Hall", track:"WS", speakers:["rik-paul"]});
 add(D1,"13:30","14:00","break","Networking Lunch");
 add(D1,"14:00","14:30","plenary","Spotlight Session (Main Sponsors)",{track:"PL"});
 add(D1,"14:30","16:00","panel","CEO Panel",{room:"Auditorium", track:"PL", speakers:["acharya"], desc:"Panelists to be announced."});
 add(D1,"16:00","16:15","break","Tea Break");
 add(D1,"16:15","17:30","panel","Start-up Panel",{room:"Auditorium", track:"IS", moderators:["ahmad-faraz-khan"], speakers:["bhavani-suresh","sathya-mokkapati","satyanarayana-vaddi","vishala-reddy","kiran-vangaveti"], desc:"Part of the ISDSI Global Investment Summit 2026."});
-add(D1,"16:30","19:30","workshop","Workshop 5: Meta Analysis",{track:"WS", speakers:["alok-raj"]});
-add(D1,"17:30","19:30","workshop","Workshop 6: Case Teaching",{track:"WS", speakers:["rituparna-basu","surajit-gd"]});
+add(D1,"16:30","19:30","workshop","Workshop 5: Meta Analysis",{room:"Seminar Hall", track:"WS", speakers:["alok-raj"]});
+add(D1,"17:30","19:30","workshop","Workshop 6: Case Teaching",{room:"Auditorium", track:"WS", speakers:["rituparna-basu","surajit-gd"]});
 add(D1,"17:30","18:00","meeting","General Body Meeting of ISDSI-Global",{track:"PL"});
 add(D1,"18:00","18:30","meeting","Board Meeting of ISDSI-Global",{track:"PL"});
 add(D1,"19:30","22:00","social","Director's Welcome Dinner");
 
 // Day 2 — 28 Dec
 add(D2,"08:00","09:00","break","Registration / Networking Breakfast");
-add(D2,"09:30","11:00","workshop","Workshop 7: From Insights to Impact — Research for Community Transformation and Social Change",{track:"WS", speakers:["abrar-saiyed"], desc:"Social impact assessment methods."});
+add(D2,"09:30","11:00","workshop","Workshop 7: From Insights to Impact — Research for Community Transformation and Social Change",{room:"Seminar Hall", track:"WS", speakers:["abrar-saiyed"], desc:"Social impact assessment methods."});
 add(D2,"11:00","11:15","break","Tea Break");
 add(D2,"11:15","12:30","panel","Accreditation Panel",{room:"Auditorium", track:"PL", moderators:["ramachandran-n"], speakers:["mohua-banerjee","nishit-jain","prathap-das","shikha-taunk"], desc:"Academic Excellence."});
 add(D2,"12:30","13:30","panel","Publishing Panel / Editors' Panel",{room:"Auditorium", track:"PL", moderators:["debarun-c"], speakers:["debasis-pradhan","gandolfo-dominici","nuttawuth"], desc:"Academic Excellence."});
 add(D2,"13:30","14:30","break","Networking Lunch");
-add(D2,"14:30","17:30","workshop","Workshop 8: Panel Data Analysis",{track:"WS", speakers:["nemiraja"]});
+add(D2,"14:30","17:30","workshop","Workshop 8: Panel Data Analysis",{room:"Seminar Hall", track:"WS", speakers:["nemiraja"]});
 add(D2,"16:00","16:15","break","Tea Break");
-add(D2,"17:30","19:30","workshop","Workshop 9: Case Writing",{track:"WS", speakers:["rituparna-basu","surajit-gd"]});
+add(D2,"17:30","19:30","workshop","Workshop 9: Case Writing",{room:"Auditorium", track:"WS", speakers:["rituparna-basu","surajit-gd"]});
 add(D2,"19:30","22:00","social","Gala Dinner");
 
 // Day 3 — 29 Dec
