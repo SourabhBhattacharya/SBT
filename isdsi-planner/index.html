@@ -620,10 +620,10 @@ add(D0,"13:30","14:30","break","Networking Lunch");
 const IS_DESC="IMT Hyderabad–ISDSI Global Investment Summit 2026 — parallel summit track.";
 for(let i=1;i<=10;i++) add(D0,"14:30","16:00","paper",`Investment Summit — IS Track ${i}`,{id:`IS-26-T${i}`, track:"IS", series:"IS", tileName:`IS Track ${i}`, color:TRACK_COLORS[(i-1)%TRACK_COLORS.length], desc:IS_DESC});
 
-add(D0,"14:30","16:30","workshop","Workshop 1: Aligning Research with Case-based Teaching",{track:"WS", speakers:["debjit-roy"], desc:"Runs in parallel with Workshop 2."});
-add(D0,"14:30","16:30","workshop","Workshop 2: Designing Field Experiments",{track:"WS", speakers:["vijaya-sunder"], desc:"Runs in parallel with Workshop 1."});
+add(D0,"14:30","16:30","workshop","Workshop 1: Aligning Research with Case-based Teaching",{room:"Auditorium", track:"WS", speakers:["debjit-roy"], desc:"Runs in parallel with Workshop 2."});
+add(D0,"14:30","16:30","workshop","Workshop 2: Designing Field Experiments",{room:"Seminar Hall", track:"WS", speakers:["vijaya-sunder"], desc:"Runs in parallel with Workshop 1."});
 add(D0,"16:30","16:45","break","Tea Break");
-add(D0,"16:45","19:45","workshop","Workshop 3: Qualitative Research — Ethics and Reflexivity Driven Contributions",{track:"WS", speakers:["israr-qureshi"]});
+add(D0,"16:45","19:45","workshop","Workshop 3: Qualitative Research — Ethics and Reflexivity Driven Contributions",{room:"Auditorium", track:"WS", speakers:["israr-qureshi"]});
 add(D0,"20:00","22:00","social","Networking Dinner");
 
 // Day 1 — 27 Dec
