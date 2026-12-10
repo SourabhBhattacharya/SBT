@@ -6,6 +6,7 @@ Live pages (GitHub Pages):
 | --- | --- | --- |
 | SBT – Stochastic Business Toolkit (Monte Carlo simulation) | https://sourabhbhattacharya.github.io/SBT/ | [`index.html`](index.html) |
 | Undergraduate Entrance Exam Planner 2027 | https://sourabhbhattacharya.github.io/SBT/exam-planner/ | [`exam-planner/index.html`](exam-planner/index.html) |
+| ISDSI Conference: The Match (animation) | https://sourabhbhattacharya.github.io/SBT/isdsi-match/ | [`isdsi-match/index.html`](isdsi-match/index.html) |
 
 To add another page, put it in its own folder as `folder-name/index.html`. Uploading a file named `index.html` at the top level replaces the toolkit.
 
