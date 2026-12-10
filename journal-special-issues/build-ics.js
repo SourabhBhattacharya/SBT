@@ -33,7 +33,7 @@ const est = f => (f ? " (estimated)" : "");
 const remind = n => [["-P13DT15H", `${n}: deadline in 14 days`], ["-P1DT15H", `${n}: deadline in 2 days`]];
 
 for (const c of CALLS) {
-  if (c.close < keepFrom) continue;
+  if (c.tbc || c.close < keepFrom) continue;
   const n = `${c.abbr} special issue`;
   const info = `${c.journal}: ${c.title}\nABDC 2025: ${c.abdc}${c.ft50 === 1 || c.ft50 === 3 ? " · FT50" : ""}\nCall: ${c.url}\n${c.note || ""}\nPlanner: ${PAGE}`;
   add("si-" + c.id + "-close", c.close, addDay(c.close), `DEADLINE: ${c.abbr} SI – ${c.title}${est(c.closeExp)}`, info, c.url, remind(n));
