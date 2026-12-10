@@ -125,8 +125,9 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
 <script>
 {
 const KEY='plant-under-pressure-v1';
-/* Address of the facilitator's Google Sheet web app (Apps Script). Leave '' to turn automatic sending off. */
-const RESULTS_URL='';
+/* Finished games are sent to the facilitator's Google Form. Set RESULTS_URL to '' to turn automatic sending off. */
+const RESULTS_URL='https://docs.google.com/forms/d/e/1FAIpQLSfH5-eBS19LZK0hsMn_aRK9J85geeu3vXWvefeLjp_qM4GSjw/formResponse';
+const RESULTS_FIELD='entry.2087597591';
 const STOPS=[['Month-end call','Round 1'],['Planning meeting','Round 2'],['Supply crisis','Round 3'],['Year-end budget','Round 4']];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const L=v=>(v<0?'−':v>0?'+':'')+'₹'+Math.abs(v).toFixed(1)+' lakh';
@@ -389,7 +390,8 @@ function send(){
   if(S.sent){m.textContent='Your results have been sent to your facilitator.';return}
   m.textContent='Sending your results to your facilitator…';
   const d=rowData();
-  fetch(RESULTS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({gameId:S.gameId||'',head:d.head,row:d.row})})
+  const text=['Game id: '+(S.gameId||'')].concat(d.head.map((h,i)=>h+': '+String(d.row[i]).replace(/[\r\n]+/g,' '))).join('\n');
+  fetch(RESULTS_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({[RESULTS_FIELD]:text})})
    .then(()=>{S.sent=true;save();m.textContent='Your results have been sent to your facilitator.'})
    .catch(()=>{m.textContent='Your results could not be sent automatically. Please use Copy results or Download below.'});
 }
