@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ISDSI conference: the match</title>
-<meta name="claude:search" content="A full-screen animated football match that tells the story of organising the ISDSI conference. The conference chair and co-chair pass the ball back and forth as footballers run it up a green pitch from the December 2025 kick-off, past red challengers like marketing, budget approval and speaker cancellations, through a change of coach and an injured volunteer, into the D for the final four days. A broadcast-style date bug tracks the timeline; tap to pause.">
+<meta name="claude:search" content="A full-screen animated football match that tells the story of organising the ISDSI conference. The conference chair and co-chair pass the ball back and forth as footballers run it up a green pitch from the December 2025 kick-off, past red challengers like marketing, budget approval and speaker cancellations, through a change of coach and an injured volunteer, into the D for the final four days. A broadcast-style date bug tracks the timeline, a sneaky tiptoeing cartoon tune and comic sound effects play once sound is tapped on, and tapping again pauses.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -62,6 +62,11 @@ html,body{height:100%;margin:0;background:#0c2615;overflow:hidden}
     <g transform="translate(18,12)">
       <rect width="74" height="34" rx="5" fill="#1f7a45"/><text x="37" y="25" text-anchor="middle" font-size="22" fill="#fff">ISDSI</text>
       <rect x="74" width="150" height="34" fill="#ffc83d"/><text id="clock" x="149" y="25" text-anchor="middle" font-size="22" fill="#18210f">25 Dec 2025</text>
+    </g>
+    <g id="snd" transform="translate(824,12)" style="cursor:pointer">
+      <rect width="158" height="34" rx="17" fill="#0d1f15" opacity=".85"/>
+      <g id="sndic"><path d="M14 13h6l7-6v20l-7-6h-6z" fill="#ffc83d"/><path d="M31 11q5 6 0 12M35 8q8 9 0 18" fill="none" stroke="#ffc83d" stroke-width="2.2" stroke-linecap="round"/></g>
+      <text id="sndtx" x="98" y="24" text-anchor="middle" font-size="19" fill="#fff">Tap for sound</text>
     </g>
     <rect id="bnbg" rx="10" fill="#0d1f15" opacity="0"/>
     <text id="banner" x="500" y="96" text-anchor="middle" font-size="36" fill="#fff" opacity="0"></text>
@@ -223,12 +228,77 @@ function render(t,dt){
 }
 
 let T=0,hold=0,last=null,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+// ---------- sound: an original oom-pah tune and cartoon effects, all synthesised ----------
+let AC=null,master,music,sfx,muted=false,nextNote=0,step=0;
+// original sneaky "tiptoe" tune: swung triplet grid, 112 bpm, D minor
+const TK=60/112/3, LOOP=96;
+const BASS=[38,41,45,43, 38,41,45,46, 43,46,50,48, 43,41,40,37, 38,41,45,43, 46,45,43,41, 45,49,52,49, 38,45,38,37];
+// [bar, beat, tick (0 or 2), midi, length in ticks]
+const TIP=[[0,0,0,62,1],[0,0,2,65,1],[0,1,0,69,1],[0,2,2,67,1],[0,3,0,65,2],
+ [1,0,2,62,1],[1,1,2,62,1],[1,2,0,74,2],
+ [2,0,0,67,1],[2,0,2,70,1],[2,1,0,74,1],[2,2,0,72,1],[2,2,2,70,1],[2,3,0,67,2],
+ [3,0,0,69,1],[3,1,0,64,1],[3,1,2,61,1],[3,2,0,57,3],
+ [4,0,0,62,1],[4,0,2,65,1],[4,1,0,69,1],[4,2,2,67,1],[4,3,0,65,2],
+ [5,0,0,70,1],[5,0,2,69,1],[5,1,0,67,1],[5,1,2,65,1],[5,2,0,62,2],
+ [6,0,0,69,1],[6,0,2,73,1],[6,1,0,76,2],[6,2,2,73,1],[6,3,0,69,2],
+ [7,0,0,62,1],[7,2,0,50,4]];
+const EVT={};TIP.forEach(([bar,bt,tk,m,l])=>{(EVT[bar*12+bt*3+tk]??=[]).push([m,l])});
+const hz=m=>440*2**((m-69)/12);
+let noiseBuf=null;
+function voice(type,f,t,d,g,dest,{bp,lp,vib,slide}={}){const o=AC.createOscillator(),a=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
+  if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
+  let n=o;if(bp){const b=AC.createBiquadFilter();b.type='bandpass';b.frequency.value=bp;b.Q.value=2.2;n.connect(b);n=b}
+  if(lp){const b=AC.createBiquadFilter();b.type='lowpass';b.frequency.value=lp;n.connect(b);n=b}
+  if(vib){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=vib;lg.gain.value=18;l.connect(lg);lg.connect(o.detune);l.start(t);l.stop(t+d+.05)}
+  a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+.012);a.gain.setTargetAtTime(g*.6,t+.03,.08);a.gain.setTargetAtTime(0,t+d-.03,.02);
+  n.connect(a);a.connect(dest);o.start(t);o.stop(t+d+.1)}
+function pluck(f,t,g){const o=AC.createOscillator(),a=AC.createGain(),l=AC.createBiquadFilter();o.type='triangle';o.frequency.value=f;l.type='lowpass';l.frequency.value=700;
+  a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(l);l.connect(a);a.connect(music);o.start(t);o.stop(t+.4)}
+function noise(t,d,g,dest,hp,lp){const s=AC.createBufferSource();s.buffer=noiseBuf;const a=AC.createGain();let n=s;
+  if(hp){const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=hp;n.connect(f);n=f}
+  if(lp){const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=lp;n.connect(f);n=f}
+  a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+d);n.connect(a);a.connect(dest);s.start(t);s.stop(t+d+.02)}
+function playStep(s,t){const e=s%LOOP,beat=Math.floor(e/3),tk=e%3,bib=beat%4;
+  if(tk===0)pluck(hz(BASS[beat]),t,.5);
+  for(const[m,l]of EVT[e]||[])voice('square',hz(m),t,Math.max(.09,l*TK*.55),.11,music,{lp:m<55?700:1100});
+  if(tk===0&&(bib===1||bib===3))noise(t,.05,.35,music,1800,4200);
+  if(tk===2)noise(t,.03,.05,music,6000);
+  if(e===LOOP-3){voice('sine',520,t,.3,.12,music,{slide:180});voice('sine',260,t+.02,.3,.06,music,{slide:700})}}
+function scheduler(){if(!AC||AC.state!=='running')return;while(nextNote<AC.currentTime+.15){playStep(step,nextNote);nextNote+=TK*(step%3===0?1.15:step%3===1?.85:1);step++}}
+const FX={
+ whistle(){const t=AC.currentTime;for(const[o,d]of[[0,.18],[.24,.5]]){const os=AC.createOscillator(),a=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();os.frequency.value=2700;l.frequency.value=38;lg.gain.value=180;l.connect(lg);lg.connect(os.frequency);
+   a.gain.setValueAtTime(0,t+o);a.gain.linearRampToValueAtTime(.12,t+o+.02);a.gain.setValueAtTime(.12,t+o+d-.03);a.gain.linearRampToValueAtTime(0,t+o+d);os.connect(a);a.connect(sfx);os.start(t+o);l.start(t+o);os.stop(t+o+d+.05);l.stop(t+o+d+.05)}},
+ boing(){const t=AC.currentTime;voice('sine',520,t,.22,.18,sfx,{slide:260});voice('sine',300,t+.01,.25,.08,sfx,{slide:620})},
+ slideUp(){voice('sine',400,AC.currentTime,.45,.14,sfx,{slide:1500,vib:9})},
+ slideDown(){voice('sine',1400,AC.currentTime,.7,.14,sfx,{slide:250,vib:9});noise(AC.currentTime+.68,.12,.3,sfx,0,600)},
+ ding(){const t=AC.currentTime;voice('triangle',hz(88),t,.35,.12,sfx);voice('triangle',hz(95),t+.09,.45,.1,sfx)},
+ kaching(){const t=AC.currentTime;noise(t,.08,.2,sfx,3000);voice('triangle',hz(96),t+.07,.5,.14,sfx);voice('triangle',hz(100),t+.13,.6,.12,sfx)},
+ sad(){const t=AC.currentTime;[[63,.32],[62,.32],[61,.32],[60,1.1]].reduce((o,[n,d])=>{voice('sawtooth',hz(n-12),t+o,d,.16,sfx,{lp:900,vib:d>1?5:0});return o+d+.04},0)},
+ cheer(){const t=AC.currentTime,s=AC.createBufferSource(),f=AC.createBiquadFilter(),a=AC.createGain();s.buffer=noiseBuf;s.loop=true;f.type='bandpass';f.frequency.value=1100;f.Q.value=.7;
+   a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(.22,t+.4);a.gain.linearRampToValueAtTime(0,t+2.2);s.connect(f);f.connect(a);a.connect(sfx);s.start(t);s.stop(t+2.3);
+   for(let i=0;i<5;i++)voice('sine',hz(76+i*3),t+.15+i*.07,.25,.03,sfx)},
+ honk(){const t=AC.currentTime;voice('square',hz(50),t,.2,.12,sfx,{lp:1200});voice('square',hz(47),t+.24,.35,.12,sfx,{lp:1200})},
+ roll(){const t=AC.currentTime;for(let i=0;i<18;i++)noise(t+i*.055,.06,.05+i*.008,sfx,1200,6000);noise(t+1.02,.5,.35,sfx,0,3000);voice('triangle',hz(60),t+1,.6,.3,sfx,{lp:800})}};
+// events on the match clock
+const EV=[[0.05,'whistle'],[3.6,'boing'],[12.6,'kaching'],[17,'cheer'],[CT,'honk'],[24,'sad'],[31.5,'roll'],[37,'slideDown'],[41.5,'cheer']];
+BALL.forEach(([t],j)=>{if(j&&t<END-.01&&!EV.some(e=>Math.abs(e[0]-t)<.3))EV.push([t,'boing'])});
+OPP.forEach(o=>{if(o[3])EV.push([o[3],'slideUp'])});
+TAGS.forEach(([t,,bad])=>{if(!bad&&t!==12.6)EV.push([t+.05,'ding'])});
+function fire(a,b){if(!AC||muted||b<=a)return;for(const[t,n]of EV)if(t>a&&t<=b)FX[n]()}
+function startAudio(){if(AC)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{AC=new C()}catch(e){return}
+  master=AC.createGain();master.gain.value=.55;master.connect(AC.destination);music=AC.createGain();music.gain.value=.6;music.connect(master);sfx=AC.createGain();sfx.gain.value=.9;sfx.connect(master);
+  noiseBuf=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  nextNote=AC.currentTime+.05;setInterval(scheduler,25);if(T<.2)FX.whistle();setSound()}
+function setSound(){if(!AC)return;const on=playing&&!muted;if(on&&AC.state!=='running'){AC.resume();nextNote=AC.currentTime+.05}if(!on&&AC.state==='running')AC.suspend();
+  $('sndtx').textContent=muted?'Sound off':'Sound on';$('sndic').setAttribute('opacity',muted?.35:1)}
+
 function frame(ts){const dt=last===null?0:Math.min(.1,(ts-last)/1000);last=ts;
-  if(playing){if(T<END)T=Math.min(END,T+dt*SPEED);else if((hold+=dt)>5){T=0;hold=0;hist.length=0}}
+  if(playing){const a=T;if(T<END)T=Math.min(END,T+dt*SPEED);else if((hold+=dt)>5){T=0;hold=0;hist.length=0;if(AC&&!muted)FX.whistle()}fire(a,T)}
   render(T,playing?dt:0);requestAnimationFrame(frame)}
-const toggle=()=>{playing=!playing};
-$('stage').addEventListener('click',toggle);
-addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();toggle()}});
+const toggle=()=>{playing=!playing;setSound()};
+$('stage').addEventListener('click',()=>{if(!AC){startAudio();return}toggle()});
+$('snd').addEventListener('click',e=>{e.stopPropagation();if(!AC){startAudio();return}muted=!muted;setSound()});
+addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();if(!AC)startAudio();else toggle()}if(e.key==='m'||e.key==='M'){if(!AC)startAudio();else{muted=!muted;setSound()}}});
 if(!playing)T=END;
 requestAnimationFrame(frame);
 }
