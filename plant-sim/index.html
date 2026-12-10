@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plant under pressure</title>
+<meta name="claude:search" content="A four-round management simulation for operations decisions under uncertainty. Each player makes a maintenance call, splits limited production capacity, handles a supplier outage and sets a year-end resilience budget, writing a short reason for each choice. Outcomes are drawn by chance, and a final debrief compares each decision's expected value with what actually happened. Similar to a business case simulation or training game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a training simulation for managers, calm and exact
+   IDEA a transit line map: the year is one route with four stops, one per decision
+   PICTURE the route and live scoreboard in the green band; in rounds, the live capacity or budget bar
+   COLOUR deep green #00463c band, white page, lime-white #e6f5c8 for the current stop, coral #ff6f59 for trouble
+   TYPE Inter Tight 700 for titles and figures + Inter for text
+   LAYOUT band with title, route and scores across the top; one reading column for the round; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1716);--ink:light-dark(#10201d,#e6eee9);--mut:light-dark(#566763,#9fb2ac);--line:light-dark(#d9e2df,#26342f);--panel:light-dark(#f3f7f5,#14201d);--acc:light-dark(#00463c,#8fdcbc);--accink:light-dark(#ffffff,#08201a);--g:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--bad:light-dark(#c0392b,#ff8a78);--good:light-dark(#11734f,#7fdcae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig-num{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--g);color:#fff}
+.top h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}
+.top .sub{color:#cfe6dc;max-width:60ch;margin:10px 0 0}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:28px 0 22px;position:relative}
+.route::before{content:"";position:absolute;left:12.5%;right:12.5%;top:13px;height:6px;border-radius:3px;background:#2f6b5f}
+.stop{position:relative;text-align:center;font-size:14px;color:#cfe6dc;padding:0 4px}
+.dot{width:32px;height:32px;border-radius:50%;margin:0 auto 8px;background:var(--g);border:6px solid #2f6b5f;position:relative}
+.stop.done .dot{background:var(--lime);border-color:var(--lime)}
+.stop.now .dot{background:var(--coral);border-color:var(--lime);box-shadow:0 0 0 5px rgba(230,245,200,.25)}
+.stop.now{color:#fff;font-weight:600}
+.stop b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:15px;color:#fff}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px 24px;border-top:1px solid #2f6b5f;padding-top:16px}
+.sc span{display:block;font-size:14px;color:#cfe6dc}
+.fig-num{font-size:clamp(28px,4vw,40px);font-weight:700}
+.meter{height:8px;border-radius:4px;background:#2f6b5f;margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--lime);transition:width .5s}
+.who{font-size:14px;color:#cfe6dc;margin-top:14px}
+@media(max-width:600px){.stop{font-size:12px}.stop b{font-size:13px}}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <h1>Plant under pressure</h1>
+    <p class="sub">You run operations for a mid-sized chemical company. Four decisions, one year. Every choice trades short-term results against risk and relationships, and luck decides part of the outcome.</p>
+    <div class="route" id="route"></div>
+    <div class="scores">
+      <div class="sc"><span>Profit impact so far</span><div class="fig-num num" id="sProfit">₹0.0 lakh</div></div>
+      <div class="sc"><span>Stakeholder trust (out of 100)</span><div class="fig-num num" id="sTrust">70</div><div class="meter"><i id="sTrustBar" style="width:70%"></i></div></div>
+      <div class="sc"><span>Safety incidents</span><div class="fig-num num" id="sSafe">0</div></div>
+    </div>
+    <div class="who" id="who"></div>
+  </div>
+</header>
+
+<style>
+main .wrap{max-width:820px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px);margin-bottom:20px}
+h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:10px}
+h3{font-size:20px;margin:22px 0 8px}
+p{margin:0 0 12px}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+ul.facts{margin:0 0 12px;padding-left:20px}
+ul.facts li{margin:3px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+td.r,th.r{text-align:right}
+.quote{border-left:3px solid var(--acc);padding:2px 0 2px 12px;margin:8px 0}
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+.opt:hover{border-color:var(--mut)}
+.opt:has(input:checked){border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 25%,transparent)}
+.opt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--g);flex:none}
+.opt b{display:block}
+.opt .d{font-size:14px;color:var(--mut)}
+label.f{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text],textarea{width:100%;font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px}
+input[type=text]:focus,textarea:focus,button:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:1px}
+textarea{min-height:110px;resize:vertical}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+button{font:600 16px Inter,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--acc);background:var(--acc);color:var(--accink);cursor:pointer}
+button.ghost{background:transparent;color:var(--acc)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.wc{font-size:14px;color:var(--mut)}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) 5.5em;gap:4px 14px;align-items:center;margin:12px 0}
+.sl label{font-weight:600}
+.sl .d{grid-column:1/-1;font-size:14px;color:var(--mut);margin-top:-4px}
+.sl output{text-align:right;font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:20px}
+input[type=range]{grid-column:1/-1;width:100%;height:32px;accent-color:var(--g)}
+.capbar{display:flex;height:34px;border-radius:8px;overflow:hidden;background:var(--bg);border:1px solid var(--line);margin:8px 0 4px}
+.capbar i{display:block;height:100%;transition:width .3s}
+.cs{background:#2f8f73}.cp{background:#00463c}.cn{background:#9cc9b6}.cx{background:repeating-linear-gradient(45deg,var(--line) 0 6px,transparent 6px 12px)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.warn{color:var(--bad);font-weight:600}
+.res td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+.big{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:clamp(30px,5vw,44px)}
+.callout{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:20px;background:color-mix(in srgb,var(--coral) 20%,transparent);color:var(--ink)}
+details{border-top:1px solid var(--line);padding-top:12px;margin-top:8px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.hide{display:none}
+.copybox{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,monospace}
+@media(max-width:600px){.sl{grid-template-columns:minmax(0,1fr) 4.5em}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+<main class="band">
+  <div class="wrap" id="view"></div>
+
+  <div class="wrap">
+    <details class="card" id="fac">
+      <summary>Facilitator notes: how the simulation works</summary>
+      <p class="small">Give every participant the <b>same class code</b> so they all face the same luck: the same equipment condition, demand and supplier outcome. Differences in results then come from decisions alone. Use a new code for each batch.</p>
+      <p class="small">Suggested timing: Rounds 1–2 in Session 1 (about 15 minutes each, plus debrief). Rounds 3–4 in Session 2. Players can close the page and pick up where they stopped on the same device.</p>
+      <p class="small">At the end, each player presses <b>Copy results</b> (or Download) and sends it to you. The copied text pastes straight into a spreadsheet: one row per player, with decisions, results, expected values and written reasoning for marking.</p>
+      <div class="scroll"><table class="small">
+        <thead><tr><th>Round</th><th>Best choice by expected value</th><th>Teaching point</th></tr></thead>
+        <tbody>
+          <tr><td>1 Month-end call</td><td>Inspect first, then postpone only if the result is OK (about +₹6.4 lakh). Postponing blind is about +₹0.9 lakh; maintaining and telling Apex late is about −₹21 lakh.</td><td>Information has value. Timing of communication matters as much as the decision.</td></tr>
+          <tr><td>2 Planning meeting</td><td>Keep Apex at 500 or more, give the new customer at least 150, put the rest into Premium (about +₹49 lakh).</td><td>Allocate scarce capacity by value, including option value, not volume.</td></tr>
+          <tr><td>3 Supply crisis</td><td>Qualify the backup and bridge with the spot trader, share supply fairly or favour Apex, and tell customers now.</td><td>Act early on a disruption; a hedge beats a single bet.</td></tr>
+          <tr><td>4 Year-end budget</td><td>Safety stock, preventive maintenance and cross-training (about +₹9.5 lakh). Spending nothing is about −₹2.1 lakh; spending everything about +₹2.8 lakh.</td><td>Resilience pays, but with diminishing returns.</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+  </div>
+</main>
+<footer style="text-align:center;color:var(--mut);padding:0 16px 28px;font-size:14px">© 2026 Sourabh Bhattacharya · <a href="../" style="color:inherit">SBT</a></footer>
+
+<script>
+{
+const KEY='plant-under-pressure-v1';
+const STOPS=[['Month-end call','Round 1'],['Planning meeting','Round 2'],['Supply crisis','Round 3'],['Year-end budget','Round 4']];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L=v=>(v<0?'−':v>0?'+':'')+'₹'+Math.abs(v).toFixed(1)+' lakh';
+const cls=v=>v<0?'neg':v>0?'pos':'';
+const words=s=>(s.trim().match(/\S+/g)||[]).length;
+const MINW=15;
+let S=fresh();
+function fresh(){return{name:'',code:'',round:0,stage:'start',profit:0,trust:70,inc:0,log:[],draft:{},why:''}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const t=localStorage.getItem(KEY);if(t){const o=JSON.parse(t);if(o&&o.log)S=Object.assign(fresh(),o)}}catch(e){}}
+
+/* seeded draws: the same class code gives everyone the same luck */
+function hash(str){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0))/9007199254740992}
+const seeded=()=>k=>hash(S.code.toUpperCase()+'|'+k);
+const randomU=(fixed={})=>{const m=Object.assign({},fixed);return k=>(k in m)?m[k]:(m[k]=Math.random())};
+const EV=(fn,dec,fixed,n=20000)=>{let t=0;for(let i=0;i<n;i++)t+=fn(dec,randomU(fixed)).p;return t/n};
+
+/* ---------- Round 1: the month-end call ---------- */
+function r1(dec,u){
+  const L=[];let p=0,t=0,inc=0;const worn=u('r1state')<0.4,pb=worn?0.6:0.1;
+  let act=dec.opt;
+  if(act==='D'){p-=1;L.push(['Inspection on Sunday',-1]);act=dec.sub==='post'?'A':'B'}
+  if(act==='A'){
+    p+=15;L.push(['Profit on 150 units delivered on time',15]);t+=0;
+    if(u('r1brk')<pb){const maj=u('r1sev')<0.4,c=maj?60:15;p-=c;t-=10;L.push([maj?'Major breakdown in April: 7 days lost plus repair':'Minor breakdown in April: 2 days lost plus repair',-c]);
+      if(maj&&u('r1apex')<0.25){p-=120;t-=10;L.push(['Apex’s April orders slip and Apex moves 20% of its business',-120])}
+      if(maj&&u('r1safe')<0.05){p-=100;t-=25;inc=1;L.push(['Safety incident during the breakdown',-100])}}
+    else L.push(['No breakdown before the April maintenance slot',0]);
+  }else{
+    p+=9;L.push(['Profit on 150 units, made in April',15],['Overtime to make them',-3],['Late-delivery penalty from Apex',-3]);
+    const pl=act==='B'?0.05:0.25;t+=act==='B'?5:-5;
+    if(u('r1apex0')<pl){p-=120;t-=10;L.push(['Apex is unhappy and moves 20% of its business',-120])}
+    else L.push([act==='B'?'Apex accepts the plan you shared early':'Apex is annoyed by the late notice but stays',0]);
+  }
+  return{p,t,inc,lines:L};
+}
+const R1OPT={A:['Postpone maintenance','Run 3 more weeks and deliver all 150 units on time.'],B:['Maintain now and tell Apex today','Share a recovery plan today; deliver in the first week of April.'],C:['Maintain now and tell Apex later','Hope to find a fix first; tell Apex near the deadline if needed.'],D:['Inspect first (₹1 lakh), then decide','A 4-hour Sunday check that shows whether the wear is serious.']};
+function r1Text(dec){return dec.opt==='D'?`Inspect first (${dec.seen==='worn'?'result: worn':'result: OK'}), then ${dec.sub==='post'?'postpone':'maintain now and tell Apex today'}`:R1OPT[dec.opt][0]}
+function r1EV(dec){
+  if(dec.opt!=='D')return EV(r1,dec);
+  return EV(r1,dec,{r1state:dec.seen==='worn'?0.2:0.7});
+}
+function r1Best(dec){if(dec&&dec.opt==='D'){const f={r1state:dec.seen==='worn'?0.2:0.7};return Math.max(EV(r1,{opt:'D',sub:'post'},f),EV(r1,{opt:'D',sub:'maint'},f))}return Math.max(EV(r1,{opt:'A'}),EV(r1,{opt:'B'}),0.6*EV(r1,{opt:'D',sub:'post'},{r1state:0.7})+0.4*EV(r1,{opt:'D',sub:'maint'},{r1state:0.2}))}
+
+/* ---------- Round 2: the planning meeting ---------- */
+const CAP=1000,CHG=50;
+const effCap=d=>CAP-CHG*Math.max(0,[d.s,d.pm,d.n].filter(x=>x>0).length-1);
+function r2(d,u){
+  const L=[];let p=0,t=0;const x=u('r2prem'),D=x<0.3?400:x<0.7?500:600;
+  const st=Math.min(d.s,600)*0.02;p+=st;L.push([`Standard: ${d.s} units sold to Apex`,st]);
+  const sold=Math.min(d.pm,D),left=Math.max(0,d.pm-D),pr=sold*0.05-left*0.015;p+=pr;
+  L.push([`Premium: demand was ${D}; sold ${sold}${left?`, ${left} left to mark down`:''}`,pr]);
+  const nw=Math.min(d.n,200)*0.01;p+=nw;L.push([`New customer trial: ${d.n} units`,nw]);
+  const ps=d.n>=150?0.5:d.n>0?0.15:0;
+  if(ps>0&&u('r2new')<ps){p+=50;L.push(['The new customer signs a 3-year contract',50])}else if(d.n>0)L.push(['The new customer does not sign this time',0]);
+  if(d.s<500){if(u('r2apex')<0.4){p-=60;t-=10;L.push(['Apex follows through and moves business elsewhere',-60])}else L.push(['Apex complains but stays: this time it was a bluff',0])}
+  t+=d.s>=500?4:-8;t+=d.n>=150?4:d.n>0?0:-4;t+=[d.s,d.pm,d.n].filter(x=>x>0).length<=2?3:-2;
+  return{p,t,inc:0,lines:L};
+}
+function r2EV(d){let e=0;for(const[q,w]of[[0.1,0.3],[0.5,0.4],[0.9,0.3]])for(const[a,wa]of[[0.1,0.4],[0.9,0.6]])for(const[nn,wn]of[[0.1,0.15],[0.3,0.35],[0.9,0.5]]){const r=r2(d,k=>k==='r2prem'?q:k==='r2apex'?a:nn);e+=r.p*w*wa*wn}return e}
+function r2Best(){let b=-1e9;for(let s=0;s<=600;s+=25)for(let n=0;n<=200;n+=25)for(let pm=0;pm<=700;pm+=25){const d={s,pm,n};if(s+pm+n<=effCap(d))b=Math.max(b,r2EV(d))}return b}
+function r2Text(d){return`Standard ${d.s}, Premium ${d.pm}, New customer ${d.n} units`}
+
+/* ---------- Round 3: the supply crisis ---------- */
+function r3(d,u){
+  const L=[];let p=0,t=0;const x=u('r3dur'),dur=x<0.3?6:x<0.8?8:12;
+  L.push([`The supplier is out for ${dur} weeks; your stock lasts 3`,0]);
+  const qual=u('r3qual')<0.85,bad=u('r3spot')<0.3;let lost=0;
+  if(d.src==='wait'){lost=dur-3}
+  else if(d.src==='backup'){p-=3;L.push(['Backup supplier set-up',-3]);if(qual){lost=1;p-=2*(dur-4);L.push(['Backup approved in week 5; extra cost at 35% more',-2*(dur-4)])}else{lost=dur-3;L.push(['Backup fails the quality approval',0])}}
+  else if(d.src==='spot'){if(!bad){p-=1.5*(dur-3);L.push(['Spot material is fine; premium paid',-1.5*(dur-3)])}else{p-=25;t-=10;lost=dur-3;L.push(['Spot material fails quality: batch rejected, customer complaint',-25])}}
+  else{p-=3;L.push(['Backup supplier set-up',-3]);
+    if(!bad){p-=1.5;L.push(['Spot material bridges week 4',-1.5])}else{p-=25;t-=10;lost+=1;L.push(['Spot material fails quality: batch rejected',-25])}
+    if(qual){p-=2*(dur-4);L.push(['Backup approved in week 5; extra cost at 35% more',-2*(dur-4)])}
+    else if(!bad){p-=1.5*(dur-4);L.push(['Backup fails approval; spot trader keeps supplying',-1.5*(dur-4)])}
+    else{lost+=dur-4;L.push(['Backup fails approval too',0])}}
+  if(lost>0){p-=12*lost;L.push([`${lost} week${lost>1?'s':''} without material: lost profit`,-12*lost])}
+  const m=d.comm==='now'?0.5:1.5;
+  if(d.alloc==='apex'){p+=4;L.push(['Scarce supply goes to Apex first (higher margin)',4]);if(u('r3bharat')<0.3*m){p-=40;t-=8;L.push(['Bharat feels let down and moves business',-40])}}
+  else if(d.alloc==='bharat'){p-=4;L.push(['Scarce supply goes to Bharat first (lower margin)',-4]);if(u('r3apex')<0.2*m){p-=60;t-=8;L.push(['Apex feels let down and moves business',-60])}}
+  else{if(u('r3apex')<0.1*m){p-=60;t-=8;L.push(['Apex is unhappy with its share and moves business',-60])}if(u('r3bharat')<0.1*m){p-=40;t-=8;L.push(['Bharat is unhappy with its share and moves business',-40])}}
+  if(d.comm==='now')t+=5;else if(dur===12){t-=10;L.push(['Customers learn late that the outage is long',0])}
+  return{p,t,inc:0,lines:L};
+}
+const R3SRC={wait:['Wait for the supplier','No extra cost. Production stops once stock runs out.'],backup:['Qualify the backup supplier','₹3 lakh set-up, 35% dearer (about ₹2 lakh a week). Ready in week 5 if it passes approval (85% chance).'],spot:['Buy from the spot trader','Available from week 4 at about ₹1.5 lakh a week extra. 30% chance the material fails quality.'],both:['Both: spot to bridge, backup for the rest','Costs both set-ups, but hedges each risk.']};
+const R3AL={apex:'Apex first (higher margin)',bharat:'Bharat first (oldest relationship)',share:'Share fairly by normal order size'};
+const R3CM={now:'Tell both customers now, with an honest estimate',later:'Wait until the picture is clearer'};
+function r3Text(d){return`${R3SRC[d.src][0]}; ${R3AL[d.alloc]}; ${d.comm==='now'?'tell customers now':'tell customers later'}`}
+function r3Best(){let b=-1e9;for(const s in R3SRC)for(const a in R3AL)for(const c in R3CM)b=Math.max(b,EV(r3,{src:s,alloc:a,comm:c},{},6000));return b}
+
+/* ---------- Round 4: the year-end budget ---------- */
+const INV=[['i1','Qualify a second supplier for the key material',12,'Protects against the next supply outage.'],['i2','Hold 6 weeks of safety stock',8,'Buys time when a supplier fails.'],['i3','Preventive maintenance programme',6,'Cuts the cost of a breakdown.'],['i4','Cross-train operators',4,'Lets you switch products faster when demand jumps.']];
+function r4(d,u){
+  const L=[];let t=0;const spend=INV.reduce((a,v)=>a+(d[v[0]]?v[2]:0),0);let p=30-spend;
+  L.push([`Budget kept as this year’s profit (₹30 lakh minus ₹${spend} lakh spent)`,30-spend]);
+  for(const v of INV)if(d[v[0]])t+=v[0]==='i1'||v[0]==='i3'?3:2;
+  if(u('r4dis')<0.35){const c=d.i1&&d.i2?5:d.i1?15:d.i2?20:60;p-=c;if(!d.i1&&!d.i2)t-=10;L.push(['Next year: another supply outage',-c])}else L.push(['Next year: no supply outage',0]);
+  if(u('r4brk')<0.30){const c=d.i3?10:45;p-=c;if(!d.i3)t-=5;L.push(['Next year: a major breakdown',-c])}else L.push(['Next year: no major breakdown',0]);
+  if(u('r4sur')<0.30){const g=d.i4?25:8;p+=g;L.push(['Next year: a sudden jump in demand',g])}else L.push(['Next year: demand stays normal',0]);
+  return{p,t,inc:0,lines:L};
+}
+function r4EV(d){let e=0;for(const[a,wa]of[[0.1,0.35],[0.9,0.65]])for(const[b,wb]of[[0.1,0.3],[0.9,0.7]])for(const[c,wc]of[[0.1,0.3],[0.9,0.7]])e+=r4(d,k=>k==='r4dis'?a:k==='r4brk'?b:c).p*wa*wb*wc;return e}
+function r4Best(){let b=-1e9;for(let m=0;m<16;m++){const d={};INV.forEach((v,i)=>d[v[0]]=!!(m&(1<<i)));b=Math.max(b,r4EV(d))}return b}
+function r4Text(d){const c=INV.filter(v=>d[v[0]]).map(v=>v[1]);return c.length?c.join('; '):'Spend nothing; keep the full ₹30 lakh'}
+
+const ROUNDS=[
+  {fn:r1,ev:r1EV,best:r1Best,text:r1Text},
+  {fn:r2,ev:r2EV,best:r2Best,text:r2Text},
+  {fn:r3,ev:d=>EV(r3,d),best:r3Best,text:r3Text},
+  {fn:r4,ev:r4EV,best:r4Best,text:r4Text}];
+
+/* ---------- views ---------- */
+const V=document.getElementById('view');
+function header(){
+  document.getElementById('route').innerHTML=STOPS.map((s,i)=>`<div class="stop ${i<S.round||S.stage==='end'?'done':i===S.round&&S.stage!=='start'?'now':''}"><div class="dot"></div><b>${s[1]}</b>${s[0]}</div>`).join('');
+  document.getElementById('sProfit').textContent=L(S.profit);
+  document.getElementById('sTrust').textContent=Math.round(S.trust);
+  document.getElementById('sTrustBar').style.width=Math.max(0,Math.min(100,S.trust))+'%';
+  document.getElementById('sSafe').textContent=S.inc;
+  document.getElementById('who').textContent=S.name?`Player: ${S.name} · Class code: ${S.code}`:'';
+}
+function whyBox(){return`<label class="f" for="why">Why did you choose this? (at least ${MINW} words)</label>
+<textarea id="why" placeholder="Name the trade-off you made, the uncertainty that worried you most, and what could go wrong.">${esc(S.why)}</textarea>
+<div class="btns"><button id="lock" disabled>Lock in my decision</button><span class="wc" id="wc"></span><span class="warn" id="err"></span></div>`}
+
+function renderStart(){
+  V.innerHTML=`<div class="card"><h2>Before you start</h2>
+<p>You will make four decisions. For each one you read the situation, choose, and write a few lines on why. Then the year plays out and you see what happened.</p>
+<ul class="facts"><li><b>Profit impact</b> adds up across the four rounds, in ₹ lakh.</li><li><b>Stakeholder trust</b> starts at 70 and moves with how customers, colleagues and the board see your choices.</li><li>Some outcomes depend on luck. At the end you will see which results came from your decisions and which from chance.</li></ul>
+<label class="f" for="nm">Your name</label><input type="text" id="nm" autocomplete="name" value="${esc(S.name)}">
+<label class="f" for="cd">Class code (from your facilitator)</label><input type="text" id="cd" value="${esc(S.code)}" placeholder="For example BATCH-A">
+<p class="small mut" style="margin-top:6px">Everyone with the same code faces the same luck. Leave it blank to play with a code of your own.</p>
+<div class="btns"><button id="go">Start Round 1</button><span class="warn" id="err"></span></div></div>`;
+  document.getElementById('go').onclick=()=>{const n=document.getElementById('nm').value.trim();if(!n){document.getElementById('err').textContent='Please enter your name.';return}
+    S.name=n;S.code=document.getElementById('cd').value.trim()||('SOLO-'+Math.random().toString(36).slice(2,7).toUpperCase());S.stage='decide';S.round=0;save();render()};
+}
+
+function brief(i){
+  if(i===0)return`<h2>Round 1: The month-end call</h2>
+<p>It’s 28 March, the last week of the financial year. The March target is 1,000 units and you have made 850. The 150 units still to make are promised to <b>Apex Ltd</b>, your largest customer, for 31 March.</p>
+<p>A planned 3-day maintenance starts tomorrow. If you postpone it, the next slot is the mid-April plant holiday, so the line runs for 3 more weeks before it gets maintained.</p>
+<h3>What you know</h3><ul class="facts">
+<li>Profit is ₹10,000 per unit, so the 150 units are worth <b>₹15 lakh</b>.</li>
+<li>Maintenance says the equipment shows “early signs of wear”. In the last 10 similar cases, the line broke down 3 times within 3 weeks.</li>
+<li>60% of breakdowns are minor (2 days lost, ₹15 lakh in total). 40% are major (7 days lost, ₹60 lakh in total).</li>
+<li>A major breakdown delays Apex’s April orders: 25% chance Apex moves 20% of its business (₹120 lakh a year). There is also a 5% chance of a safety incident.</li>
+<li>If March is late: overtime ₹3 lakh, penalty ₹3 lakh. Apex leaves with 5% chance if told today with a plan, 25% if told at the last minute.</li>
+<li>A 4-hour inspection on Sunday costs ₹1 lakh. 60% of the time it shows “OK” (breakdown risk falls to 10%); 40% of the time “Worn” (risk rises to 60%).</li></ul>
+<div class="quote"><b>Sales:</b> “If we miss this, Apex starts looking elsewhere.”</div>
+<div class="quote"><b>Maintenance:</b> “I can’t guarantee it holds for 3 more weeks.”</div>
+<div class="quote"><b>Your boss:</b> “Do what you think is right, but the board is watching the annual numbers.”</div>`;
+  if(i===1)return`<h2>Round 2: The planning meeting</h2>
+<p>Next month the line can make <b>1,000 units</b>, but customers want 1,300. You chair the meeting and must decide how much of each product to make.</p>
+<div class="scroll"><table><thead><tr><th>Product</th><th class="r">Wants</th><th class="r">Profit per unit</th><th>What is uncertain</th></tr></thead><tbody>
+<tr><td>Standard for Apex</td><td class="r num">600</td><td class="r num">₹2,000</td><td>Apex says it will leave if it gets fewer than 500. Sales thinks there is a 40% chance it means it (cost ₹60 lakh).</td></tr>
+<tr><td>Premium</td><td class="r num">400–600</td><td class="r num">₹5,000</td><td>Demand could be 400 (30%), 500 (40%) or 600 (30%). Unsold units are marked down at a loss of ₹1,500 each.</td></tr>
+<tr><td>New customer trial</td><td class="r num">200</td><td class="r num">₹1,000</td><td>With at least 150 units, a 50% chance they sign a 3-year contract worth ₹50 lakh. With fewer, 15%.</td></tr>
+</tbody></table></div>
+<p class="small mut" style="margin-top:10px">Each extra product you make costs 50 units of capacity in changeover time: one product gives 1,000 units, two give 950, three give 900.</p>
+<div class="quote"><b>Operations:</b> “Every switch wastes time. Fewer products, please.”</div>
+<div class="quote"><b>Finance:</b> “Premium makes the most money per unit.”</div>
+<div class="quote"><b>New business:</b> “This trial could be our biggest win in years.”</div>`;
+  if(i===2)return`<h2>Round 3: The supply crisis</h2>
+<p>A fire has shut down the <b>only supplier</b> of a key raw material. They expect to be out for about 8 weeks, but nobody really knows: it could be 6 weeks (30%), 8 weeks (50%) or 12 weeks (20%). Your stock lasts <b>3 weeks</b>. Every week without material costs <b>₹12 lakh</b> in lost profit.</p>
+<p>Two big customers both want full supply: <b>Apex Ltd</b> (highest margin) and <b>Bharat Industries</b> (your oldest customer). While supply is short, you can’t serve both in full.</p>
+<ul class="facts"><li>If one customer is put second, they may leave: Bharat 30% (₹40 lakh a year), Apex 20% (₹60 lakh). If you share fairly, each has a 10% chance of leaving.</li>
+<li>Telling customers early with an honest estimate halves those chances. Waiting raises them by half.</li></ul>`;
+  return`<h2>Round 4: The year-end budget</h2>
+<p>The year is closing. You have <b>₹30 lakh</b> of discretionary budget. Every lakh you don’t spend adds to this year’s profit. Every lakh you spend may protect next year.</p>
+<p>Your risk team estimates next year’s chances: another supply outage 35% (costs ₹60 lakh unprotected), a major breakdown 30% (₹45 lakh) and a sudden demand jump 30% (₹8 lakh extra profit, or ₹25 lakh if the team can switch quickly).</p>
+<div class="scroll"><table><thead><tr><th>Option</th><th class="r">Cost</th><th>Effect next year</th></tr></thead><tbody>
+<tr><td>Second supplier</td><td class="r num">₹12 lakh</td><td>An outage costs ₹15 lakh instead of ₹60 lakh</td></tr>
+<tr><td>Safety stock</td><td class="r num">₹8 lakh</td><td>An outage costs ₹20 lakh instead of ₹60 lakh (₹5 lakh with a second supplier too)</td></tr>
+<tr><td>Preventive maintenance</td><td class="r num">₹6 lakh</td><td>A breakdown costs ₹10 lakh instead of ₹45 lakh</td></tr>
+<tr><td>Cross-training</td><td class="r num">₹4 lakh</td><td>A demand jump earns ₹25 lakh instead of ₹8 lakh</td></tr></tbody></table></div>`;
+}
+
+function controls(i){
+  const d=S.draft;
+  if(i===0){
+    if(S.stage==='inspect'){const w=d.seen==='worn';return`<div class="callout"><span class="tag">Inspection result</span><p class="big" style="margin:6px 0 4px">${w?'Worn':'OK'}</p><p style="margin:0">${w?'The wear is serious. If you run on, there is now a 60% chance of a breakdown before mid-April.':'The wear is minor. If you run on, the chance of a breakdown before mid-April is now only 10%.'}</p></div>
+<h3>Now decide</h3><div class="opts">${[['post','Postpone maintenance','Deliver all 150 units on time.'],['maint','Maintain now and tell Apex today','Deliver in the first week of April.']].map(o=>`<label class="opt"><input type="radio" name="sub" value="${o[0]}" ${d.sub===o[0]?'checked':''}><span><b>${o[1]}</b><span class="d">${o[2]}</span></span></label>`).join('')}</div>${whyBox()}`}
+    return`<h3>Your decision</h3><div class="opts">${Object.entries(R1OPT).map(([k,o])=>`<label class="opt"><input type="radio" name="opt" value="${k}" ${d.opt===k?'checked':''}><span><b>${o[0]}</b><span class="d">${o[1]}</span></span></label>`).join('')}</div>${whyBox()}`;
+  }
+  if(i===1){const s=d.s??550,pm=d.pm??250,n=d.n??100;
+    return`<h3>Your plan</h3>
+<div class="sl"><label for="s">Standard for Apex</label><output id="os" class="num">${s}</output><input type="range" id="s" min="0" max="600" step="25" value="${s}"></div>
+<div class="sl"><label for="pm">Premium</label><output id="opm" class="num">${pm}</output><input type="range" id="pm" min="0" max="700" step="25" value="${pm}"></div>
+<div class="sl"><label for="n">New customer trial</label><output id="on" class="num">${n}</output><input type="range" id="n" min="0" max="200" step="25" value="${n}"></div>
+<div class="capbar" id="cap"></div><div class="legend"><span><i class="cs"></i>Standard</span><span><i class="cp"></i>Premium</span><span><i class="cn"></i>New customer</span><span><i class="cx"></i>Lost to changeovers</span></div>
+<p id="capt" style="margin-top:8px"></p>${whyBox()}`}
+  if(i===2){const g=(name,obj,cur)=>`<div class="opts">${Object.entries(obj).map(([k,o])=>`<label class="opt"><input type="radio" name="${name}" value="${k}" ${cur===k?'checked':''}><span><b>${Array.isArray(o)?o[0]:o}</b>${Array.isArray(o)?`<span class="d">${o[1]}</span>`:''}</span></label>`).join('')}</div>`;
+    return`<h3>1. Where do you get material?</h3>${g('src',R3SRC,d.src)}<h3>2. Who gets the scarce supply?</h3>${g('alloc',R3AL,d.alloc)}<h3>3. When do you tell customers?</h3>${g('comm',R3CM,d.comm)}${whyBox()}`}
+  return`<h3>Your spending</h3><div class="opts">${INV.map(v=>`<label class="opt"><input type="checkbox" name="inv" value="${v[0]}" ${d[v[0]]?'checked':''}><span><b>${v[1]} · <span class="num">₹${v[2]} lakh</span></b><span class="d">${v[3]}</span></span></label>`).join('')}</div><p id="bud"></p>${whyBox()}`;
+}
+
+function ready(i){const d=S.draft;
+  if(i===0)return S.stage==='inspect'?!!d.sub:!!d.opt;
+  if(i===1)return d.s+d.pm+d.n<=effCap(d);
+  if(i===2)return!!(d.src&&d.alloc&&d.comm);
+  return true}
+
+function renderRound(){
+  const i=S.round;
+  if(i===1&&S.draft.s===undefined)Object.assign(S.draft,{s:550,pm:250,n:100});
+  if(i===3)INV.forEach(v=>{if(S.draft[v[0]]===undefined)S.draft[v[0]]=false});
+  V.innerHTML=`<div class="card">${brief(i)}</div><div class="card" id="dec">${controls(i)}</div>`;
+  bindControls(i);
+}
+function upd(){const i=S.round,w=words(S.why),b=document.getElementById('lock'),wc=document.getElementById('wc');if(!b)return;
+  wc.textContent=`${w} word${w===1?'':'s'}`;
+  let label='Lock in my decision';if(i===0&&S.stage==='decide'&&S.draft.opt==='D')label='Run the inspection';
+  b.textContent=label;
+  const needWhy=!(i===0&&S.stage==='decide'&&S.draft.opt==='D');
+  b.disabled=!ready(i)||(needWhy&&w<MINW);
+  if(i===1){const d=S.draft,e=effCap(d),u=d.s+d.pm+d.n,lost=CAP-e,pc=v=>(v/CAP*100)+'%';
+    document.getElementById('cap').innerHTML=`<i class="cs" style="width:${pc(Math.min(d.s,e))}"></i><i class="cp" style="width:${pc(Math.min(d.pm,Math.max(0,e-d.s)))}"></i><i class="cn" style="width:${pc(Math.min(d.n,Math.max(0,e-d.s-d.pm)))}"></i><i class="cx" style="width:${pc(lost)}"></i>`;
+    document.getElementById('capt').innerHTML=u>e?`<span class="warn">Over capacity: ${u} planned, only ${e} available. Reduce by ${u-e}.</span>`:`<span class="num">${u}</span> of <span class="num">${e}</span> units planned${e-u?`, <span class="num">${e-u}</span> unused`:''}.`}
+  if(i===3){const sp=INV.reduce((a,v)=>a+(S.draft[v[0]]?v[2]:0),0);document.getElementById('bud').innerHTML=`Spending <b class="num">₹${sp} lakh</b>, keeping <b class="num">₹${30-sp} lakh</b> as this year’s profit.`}
+}
+function bindControls(i){
+  const t=document.getElementById('why');
+  if(t)t.oninput=()=>{S.why=t.value;save();upd()};
+  V.querySelectorAll('input[type=radio]').forEach(r=>r.onchange=()=>{S.draft[r.name]=r.value;save();upd()});
+  V.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{S.draft[c.value]=c.checked;save();upd()});
+  V.querySelectorAll('input[type=range]').forEach(r=>r.oninput=()=>{S.draft[r.id]=+r.value;document.getElementById('o'+r.id).textContent=r.value;save();upd()});
+  document.getElementById('lock').onclick=()=>lock(i);
+  upd();
+}
+function lock(i){
+  const d=S.draft;
+  if(i===0&&S.stage==='decide'&&d.opt==='D'){d.seen=seeded()('r1state')<0.4?'worn':'ok';S.stage='inspect';save();render();return}
+  const dec=JSON.parse(JSON.stringify(d)),R=ROUNDS[i],out=R.fn(dec,seeded());
+  const ev=R.ev(dec),best=R.best(dec);
+  S.profit+=out.p;S.trust=Math.max(0,Math.min(100,S.trust+out.t));S.inc+=out.inc;
+  S.log[i]={dec,text:R.text(dec),why:S.why.trim(),p:out.p,t:out.t,lines:out.lines,ev,best};
+  S.stage='reveal';save();render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderReveal(){
+  const i=S.round,g=S.log[i];
+  V.innerHTML=`<div class="card"><h2>${STOPS[i][1]}: what happened</h2>
+<p class="mut">You chose: <b style="color:var(--ink)">${esc(g.text)}</b></p>
+<div class="scroll"><table class="res"><tbody>${g.lines.map(l=>`<tr><td>${esc(l[0])}</td><td class="v ${cls(l[1])}">${l[1]?L(l[1]):'—'}</td></tr>`).join('')}
+<tr><td><b>Result this round</b></td><td class="v ${cls(g.p)}"><b>${L(g.p)}</b></td></tr>
+<tr><td>Change in stakeholder trust</td><td class="v ${cls(g.t)}">${g.t>0?'+':g.t<0?'−':''}${Math.abs(g.t)}</td></tr></tbody></table></div>
+<div class="callout"><b>Good decision or good luck?</b> On average, your choice was worth <b class="num">${L(g.ev)}</b>. The best choice available was worth about <b class="num">${L(g.best)}</b> on average. Your actual result was <b class="num ${cls(g.p-g.ev)}">₹${Math.abs(g.p-g.ev).toFixed(1)} lakh ${g.p>=g.ev?'above':'below'}</b> that average. That difference was luck.${S.round===0&&g.dec.opt==='D'?' (After an inspection, the best choice is judged on what the inspection showed.)':''}</div>
+<div class="btns"><button id="next">${i<3?`Go to ${STOPS[i+1][1]}`:'See the final debrief'}</button></div></div>`;
+  document.getElementById('next').onclick=()=>{S.draft={};S.why='';if(i<3){S.round=i+1;S.stage='decide'}else S.stage='end';save();render();window.scrollTo({top:0})};
+}
+function tsv(){
+  const head=['Name','Class code','Total profit (₹ lakh)','Final trust','Safety incidents','Total expected value (₹ lakh)','Total luck (₹ lakh)'];
+  const row=[S.name,S.code,S.profit.toFixed(1),Math.round(S.trust),S.inc,S.log.reduce((a,g)=>a+g.ev,0).toFixed(1),S.log.reduce((a,g)=>a+g.p-g.ev,0).toFixed(1)];
+  S.log.forEach((g,i)=>{const n=i+1;head.push(`R${n} decision`,`R${n} result (₹ lakh)`,`R${n} expected value`,`R${n} best expected value`,`R${n} reasoning`);row.push(g.text,g.p.toFixed(1),g.ev.toFixed(1),g.best.toFixed(1),g.why)});
+  const c=v=>String(v).replace(/[\t\r\n]+/g,' ');return head.map(c).join('\t')+'\n'+row.map(c).join('\t');
+}
+function csv(){return tsv().split('\n').map(l=>l.split('\t').map(v=>'"'+v.replace(/"/g,'""')+'"').join(',')).join('\n')}
+let DL=null;
+function renderEnd(){
+  const evs=S.log.reduce((a,g)=>a+g.ev,0),best=S.log.reduce((a,g)=>a+g.best,0),luck=S.profit-evs;
+  V.innerHTML=`<div class="card"><h2>Final debrief</h2>
+<p>Your year ended at <b class="num ${cls(S.profit)}">${L(S.profit)}</b> with stakeholder trust at <b class="num">${Math.round(S.trust)}</b>${S.inc?` and <b class="neg">${S.inc} safety incident</b>`:''}.</p>
+<p>Your decisions were worth <b class="num">${L(evs)}</b> on average, against about <b class="num">${L(best)}</b> for the best choices. Luck added <b class="num ${cls(luck)}">${L(luck)}</b>. ${Math.abs(luck)>Math.abs(best-evs)?'Luck moved your result more than your decisions did, which is common in a single year.':'Your decisions mattered more than luck this time.'}</p>
+<div class="scroll"><table><thead><tr><th>Round</th><th>Your decision</th><th class="r">Expected</th><th class="r">Best</th><th class="r">Actual</th></tr></thead><tbody>
+${S.log.map((g,i)=>`<tr><td>${STOPS[i][0]}</td><td>${esc(g.text)}</td><td class="r num">${L(g.ev)}</td><td class="r num">${L(g.best)}</td><td class="r num ${cls(g.p)}">${L(g.p)}</td></tr>`).join('')}
+</tbody></table></div>
+<h3>Questions to think about</h3><ul class="facts">
+<li>Where did you get a good result from a weak decision, or a bad result from a sound one?</li>
+<li>Which uncertainty did you underestimate? Which did you overreact to?</li>
+<li>When did gathering information or telling people early change the odds?</li>
+<li>Where did you trade this year’s numbers against next year’s risk?</li></ul></div>
+<div class="card"><h3 style="margin-top:0">Send your results to your facilitator</h3>
+<p class="small mut">Copy pastes as one spreadsheet row, with your decisions and reasoning.</p>
+<div class="btns"><button id="cp">Copy results</button><button class="ghost hide" id="dl">Download as CSV</button><span id="cpm" class="small"></span></div>
+<textarea class="copybox hide" id="cpbox" readonly></textarea>
+<div class="btns"><button class="ghost" id="rs">Start over</button></div></div>`;
+  document.getElementById('cp').onclick=async()=>{const t=tsv(),m=document.getElementById('cpm');try{await navigator.clipboard.writeText(t);m.textContent='Copied.'}catch(e){const b=document.getElementById('cpbox');b.value=t;b.classList.remove('hide');b.select();m.textContent='Select the text below and copy it.'}};
+  const dl=document.getElementById('dl');
+  const fn=`plant-sim-${S.name.replace(/[^A-Za-z0-9]+/g,'-')}.csv`;
+  if(DL){dl.classList.remove('hide');dl.onclick=async()=>{try{await DL.save({filename:fn,data:csv()})}catch(e){document.getElementById('cpm').textContent='Download did not go through. Use Copy instead.'}}}
+  else if(!(window.claude&&window.claude.use)){dl.classList.remove('hide');dl.onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv()],{type:'text/csv'}));a.download=fn;document.body.appendChild(a);a.click();a.remove()}catch(e){document.getElementById('cpm').textContent='Download did not go through. Use Copy instead.'}}}
+  armReset();
+}
+function armReset(){const r=document.getElementById('rs');if(!r)return;let armed=false;r.onclick=()=>{if(!armed){armed=true;r.textContent='Click again to erase this game';setTimeout(()=>{armed=false;r.textContent='Start over'},4000);return}S=fresh();save();render()}}
+function render(){header();
+  if(S.stage==='start')renderStart();
+  else if(S.stage==='reveal')renderReveal();
+  else if(S.stage==='end')renderEnd();
+  else renderRound();
+  if(S.stage!=='start'&&S.stage!=='end'){const c=document.createElement('div');c.className='btns';c.innerHTML='<button class="ghost" id="rs">Start over</button>';V.appendChild(c);armReset()}
+}
+load();render();
+if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{DL=d;if(S.stage==='end')renderEnd()}).catch(()=>{});
+}
+</script>
+</body>
+</html>
