@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISDSI conference: the match</title>
+<meta name="claude:search" content="A full-screen animated football match that tells the story of organising the ISDSI conference. Footballers run and pass the ball up a green pitch from the December 2025 kick-off, past red challengers like marketing, budget approval and speaker cancellations, through a change of coach and an injured volunteer, into the D for the final four days. A broadcast-style date bug tracks the timeline; tap to pause.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a match replay, nothing around it.
+   IDEA: the TV broadcast itself: pitch, players, a score bug.
+   PICTURE: the whole screen is the pitch; footballers run, pass and get beaten past.
+   COLOUR and TYPE: pitch green, chalk white, gold for the final group, red for challenges; Saira Condensed + Manrope.
+   LAYOUT: one full-screen stage, letterboxed in deep green. */
+html,body{height:100%;margin:0;background:#0c2615;overflow:hidden}
+.stage{position:fixed;inset:0;cursor:pointer}
+.stage svg{width:100%;height:100%;display:block}
+.chalk{fill:none;stroke:#ffffffd9;stroke-width:3}
+.tag rect{fill:#0d1f15e6}.tag text{fill:#fff;font:700 16px Manrope,sans-serif}
+.opp text{fill:#fff;font:700 14px Manrope,sans-serif;paint-order:stroke;stroke:#5a1414;stroke-width:4px}
+.pl text{fill:#fff;font:700 13px Manrope,sans-serif;paint-order:stroke;stroke:#0d1f15;stroke-width:4px}
+.hud text{font-family:'Saira Condensed',sans-serif;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<svg id="svg" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated football match telling the story of the ISDSI conference">
+  <defs>
+    <radialGradient id="light" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient>
+    <radialGradient id="ballg" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfd6d0"/></radialGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+  <rect x="-200" y="-200" width="1400" height="1040" fill="#1a6236"/>
+  <g id="stripes"></g>
+  <rect width="1000" height="640" fill="url(#light)"/>
+  <g class="chalk">
+    <rect x="30" y="30" width="940" height="580"/>
+    <line x1="500" y1="30" x2="500" y2="610"/>
+    <circle cx="500" cy="320" r="78"/>
+    <rect x="30" y="190" width="141" height="260"/><rect x="30" y="265" width="48" height="110"/>
+    <path d="M171 265 A91 91 0 0 1 171 375"/>
+    <rect x="829" y="190" width="141" height="260"/><rect x="922" y="265" width="48" height="110"/>
+    <path d="M829 265 A91 91 0 0 0 829 375"/>
+    <rect x="970" y="284" width="16" height="72" fill="#ffffff55"/><rect x="14" y="284" width="16" height="72" fill="#ffffff55"/>
+  </g>
+  <circle cx="500" cy="320" r="4" fill="#fff"/><circle cx="876" cy="320" r="4" fill="#fff"/><circle cx="124" cy="320" r="4" fill="#fff"/>
+  <path id="dFill" d="M829 265 A91 91 0 0 0 829 375 Z" fill="#ffc83d" opacity="0"/>
+  <rect x="430" y="566" width="140" height="44" fill="none" stroke="#ffffff88" stroke-width="2" stroke-dasharray="6 5"/>
+  <g id="links"></g>
+  <g id="trail"></g>
+  <g id="coach" class="pl"></g>
+  <g id="opps" class="opp"></g>
+  <g id="players" class="pl"></g>
+  <circle id="halo" r="34" fill="#ffc83d" opacity="0" filter="url(#glow)"/>
+  <ellipse id="shadow" rx="9" ry="4" fill="#0006"/>
+  <g id="ball"><circle r="8" fill="url(#ballg)" stroke="#18210f" stroke-width="1.2"/><path d="M0-3.4 3.2-1 2 2.7H-2L-3.2-1Z" fill="#18210f"/></g>
+  <g id="tags"></g>
+  <g id="hud" class="hud">
+    <g transform="translate(18,12)">
+      <rect width="74" height="34" rx="5" fill="#1f7a45"/><text x="37" y="25" text-anchor="middle" font-size="22" fill="#fff">ISDSI</text>
+      <rect x="74" width="150" height="34" fill="#ffc83d"/><text id="clock" x="149" y="25" text-anchor="middle" font-size="22" fill="#18210f">25 Dec 2025</text>
+    </g>
+    <rect id="bnbg" rx="10" fill="#0d1f15" opacity="0"/>
+    <text id="banner" x="500" y="96" text-anchor="middle" font-size="36" fill="#fff" opacity="0"></text>
+  </g>
+</svg>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const svg=$('svg');
+const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e};
+for(let i=0;i<10;i++)mk('rect',{x:30+i*94,y:30,width:94,height:580,fill:i%2?'#1f7340':'#1b6a3a'},$('stripes'));
+
+const END=46, SPEED=.4;
+const BALL=[[0,500,320],[1.5,330,250],[3,250,390],[4.5,300,300],[6,220,420],[7.5,290,335],[9,250,215],[10.5,330,300],[12,345,320],[13.8,285,352],[15.2,420,200],[17.4,560,270],[19.5,630,360],[22.2,690,220],[24,700,430],[25.6,705,425],[27.2,760,260],[29,770,380],[31,805,320],[34,805,320],[35.1,700,262],[36.3,682,332],[37.5,757,440],[38.7,826,440],[39.9,805,320],[END,805,320]];
+// [name, position per phase 0..3 (null = off the pitch), off-pitch spot, highlight phase]
+const R=[
+ ['Conference chair',[[170,250],[360,330],[600,320],null],[600,690],1],
+ ['Co-chair',[[170,400],[440,420],[610,455],null],[610,690],1],
+ ['Track chairs',[[300,170],[470,160],[680,160],null],[680,-50]],
+ ['Session chairs',[[300,470],[470,490],[680,500],null],[680,690]],
+ ['Delegates',[[430,250],[560,430],[740,440],null],[740,690]],
+ ['Reviewers',[[400,105],[390,235],[650,245],null],[400,-50],1],
+ ['Sponsors',[null,[580,290],[700,390],null],[560,690],1],
+ ['Faculty',[null,null,null,[684,250]],[684,-50],3],
+ ['Faculty',[null,null,null,[832,448]],[832,690],3],
+ ['Staff',[null,null,null,[735,195]],[735,-50],3],
+ ['Staff',[null,null,null,[757,452]],[757,690],3],
+ ['Students',[null,null,null,[665,320]],[560,690],3],
+ ['Students',[null,null,null,[684,390]],[684,690],3],
+ ['Students',[null,null,null,[800,160]],[800,-50],3]];
+const TR=[[8,12],[15,19],[31,34]], PHT=[0,12,20,31];
+// challenges: [name, spot, press start, beaten at (null = still standing)]
+const OPP=[['Stakeholder management',[300,150],0,6.5],['Understanding scope',[330,470],1.5,8.5],['Marketing the event',[410,380],4,11],['Budget approval',[470,190],6.5,12.6],['Speaker cancellations',[720,470],23.4,26.6],['Schedule change requests',[900,215],null,null],['Last-minute changes',[900,425],null,null],['Delivery on the day',[955,320],null,null]];
+const TAGS=[[3.2,'Paper review under way'],[6.2,'Pre-conference workshops planned'],[9.2,'Acceptances going out'],[12.6,'Budget approved'],[16,'Reviewers sorted'],[18,'Sponsors sorted'],[20.4,'Subscriptions started'],[24,'Speaker cancellations',1],[26,'Good speakers identified'],[28.2,'Team coming together']];
+const DAYS=[34,36,38,40];
+const DATES=[[0,Date.UTC(2025,11,25)],[12,Date.UTC(2026,4,1)],[20,Date.UTC(2026,7,1)],[31,Date.UTC(2026,11,10)]];
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const INJ=12, CT=21.3;
+
+const ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2, clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), lerp=(a,b,k)=>a+(b-a)*k;
+function ballAt(t){for(let i=0;i<BALL.length-1;i++){const[a,x1,y1]=BALL[i],[b,x2,y2]=BALL[i+1];if(t<=b){const k=ease(clamp((t-a)/(b-a||1),0,1));return[lerp(x1,x2,k),lerp(y1,y2,k)]}}return BALL.at(-1).slice(1)}
+function phaseOf(t){let p=0;PHT.forEach((s,i)=>{if(t>=s)p=i});return p}
+function dateAt(t){for(let i=0;i<DATES.length-1;i++){const[a,d1]=DATES[i],[b,d2]=DATES[i+1];if(t<=b)return new Date(lerp(d1,d2,clamp((t-a)/(b-a),0,1)))}return new Date(DATES.at(-1)[1])}
+function baseOf(i,t){let fi=0,k=0;TR.forEach(([a,b],j)=>{if(t>=a){fi=j;k=ease(clamp((t-a)/(b-a),0,1))}});
+  const r=R[i],A=r[1][fi],B=r[1][fi+1],pa=A||r[2],pb=B||r[2];return{x:lerp(pa[0],pb[0],k),y:lerp(pa[1],pb[1],k),o:lerp(A?1:0,B?1:0,k)}}
+
+// who receives each pass: the nearest teammate on the pitch at that moment
+const RCV=[];BALL.forEach(([t,x,y],j)=>{if(!j||t>=END-.01||(t>30.5&&t<34.5))return;const pv=BALL[j-1];if(pv[1]===x&&pv[2]===y)return;
+  let best=-1,bd=1e9;R.forEach((r,i)=>{if(i===INJ&&t>36)return;const b=baseOf(i,t);if(b.o<.6)return;const d=Math.hypot(b.x-x,b.y-y);if(d<bd){bd=d;best=i}});if(best>=0)RCV.push([t,x,y,best])});
+
+// a side-on footballer: legs and arms swing with running speed
+const SKIN=['#8d5524','#c68642','#e0ac69','#a0663c'];
+function footballer(parent,jersey,shorts,sock,n){const root=mk('g',{},parent);
+  mk('ellipse',{cx:0,cy:16,rx:9,ry:2.8,fill:'#0006'},root);
+  const body=mk('g',{},root),skin=SKIN[n%4];
+  const leg=()=>{const g=mk('g',{},body);mk('line',{x1:0,y1:0,x2:0,y2:13,stroke:skin,'stroke-width':4.2,'stroke-linecap':'round'},g);mk('line',{x1:0,y1:7.5,x2:0,y2:12.5,stroke:sock,'stroke-width':4.6,'stroke-linecap':'round'},g);mk('ellipse',{cx:2,cy:14.4,rx:3.6,ry:2,fill:'#111'},g);return g};
+  const arm=()=>{const g=mk('g',{},body);mk('line',{x1:0,y1:-12,x2:0,y2:-2.5,stroke:skin,'stroke-width':3.3,'stroke-linecap':'round'},g);mk('line',{x1:0,y1:-12,x2:0,y2:-8,stroke:jersey,'stroke-width':4.8,'stroke-linecap':'round'},g);return g};
+  const legB=leg(),armB=arm();
+  mk('rect',{x:-6,y:-15,width:12,height:14.5,rx:4,fill:jersey,stroke:'#0003'},body);
+  mk('rect',{x:-5.8,y:-2.5,width:11.6,height:6,rx:2,fill:shorts},body);
+  const legF=leg(),armF=arm();
+  mk('circle',{cx:0,cy:-20.5,r:5.4,fill:skin},body);
+  mk('path',{d:'M-5.4-21a5.4 5.4 0 0 1 10.8 0c-3-1.3-7.6-1.3-10.8 0z',fill:'#1a1410'},body);
+  return{root,body,legF,legB,armF,armB,ph:n,dir:1,amp:0,px:null,py:null}}
+function pose(f,x,y,s,rot,dt){
+  if(f.px!==null&&dt>0){const d=Math.hypot(x-f.px,y-f.py);f.ph+=d*.2;if(Math.abs(x-f.px)>.25)f.dir=x>f.px?1:-1;f.amp=lerp(f.amp,clamp(d/dt/55,0,1),.15)}
+  f.px=x;f.py=y;const a=Math.sin(f.ph)*40*f.amp;
+  f.legF.setAttribute('transform',`rotate(${a})`);f.legB.setAttribute('transform',`rotate(${-a})`);
+  f.armF.setAttribute('transform',`rotate(${-a*.9} 0 -12)`);f.armB.setAttribute('transform',`rotate(${a*.9} 0 -12)`);
+  f.root.setAttribute('transform',`scale(${f.dir*s},${s}) rotate(${rot})`)}
+
+const pl=R.map(([n,,,hl],i)=>{const g=mk('g',{opacity:0},$('players'));
+  const ring=mk('ellipse',{cy:16,rx:20,ry:7,fill:'none',stroke:'#ffc83d','stroke-width':3,opacity:0},g);
+  const f=hl===3?footballer(g,'#f0a81c','#18210f','#f0a81c',i):footballer(g,'#1f7a45','#ffffff','#1f7a45',i);
+  const tx=mk('text',{y:36,'text-anchor':'middle'},g);tx.textContent=n;return{g,ring,tx,f,pos:[0,0]}});
+{const b=mk('g',{opacity:0,transform:'translate(14,-30)'},pl[INJ].g);mk('circle',{r:9,fill:'#fff'},b);mk('path',{d:'M-2-6h4v4h4v4h-4v4h-4v-4h-4v-4h4z',fill:'#d62828'},b);pl[INJ].badge=b}
+const op=OPP.map(([n],i)=>{const g=mk('g',{},$('opps'));const gk=i===OPP.length-1;
+  g.f=gk?footballer(g,'#7a1f1f','#111','#7a1f1f',i+3):footballer(g,'#c43c3c','#2a0d0d','#c43c3c',i+3);
+  const tx=mk('text',{y:-34,'text-anchor':gk?'end':'middle',x:gk?14:0},g);tx.textContent=n;g.tx=tx;return g});
+const CO=[['Coach','#2d3a33',[500,588],[300,588]],['New coach','#1b4d89',[760,588],[505,588]]].map(([n,c,a,b],i)=>{const g=mk('g',{},$('coach'));
+  const f=footballer(g,c,'#222','#222',i+1);const tx=mk('text',{y:-34,'text-anchor':'middle'},g);tx.textContent=n;return{g,f,a,b,tx}});
+function oppAt(i,t){const[,sp,a,b]=OPP[i];const wob=[Math.sin(t*1.3+i)*5,Math.cos(t*1.1+i)*5];
+  if(a===null||t<a){if(a===null&&t>31){const[bx,by]=ballAt(t);const k=clamp((t-31)/3,0,1)*.25;return[lerp(sp[0],bx,k)+wob[0],lerp(sp[1],by,k)+wob[1]]}return[sp[0]+wob[0],sp[1]+wob[1]]}
+  const tt=Math.min(t,b);const[bx,by]=ballAt(tt);const an=i*1.7+tt*1.2,r=44+Math.sin(tt*3+i)*8;const k=ease(clamp((tt-a)/1.2,0,1));
+  return[lerp(sp[0],bx+Math.cos(an)*r,k),lerp(sp[1],by+Math.sin(an)*r,k)]}
+const links=R.map(()=>mk('line',{stroke:'#ffc83d','stroke-width':2.5,'stroke-dasharray':'6 6',opacity:0},$('links')));
+const comms=[0,1,2,3,4,5].map(()=>mk('line',{stroke:'#fff','stroke-width':2,'stroke-dasharray':'3 7',opacity:0},$('links')));
+const tags=TAGS.map(([,label,bad])=>{const g=mk('g',{class:'tag',opacity:0},$('tags'));const r=mk('rect',{rx:8,height:32,y:-70,fill:bad?'#a32525f0':'#0d1f15e6'});const tx=mk('text',{y:-48,'text-anchor':'middle'});g.append(r,tx);tx.textContent=label;const w=label.length*9+26;r.setAttribute('width',w);r.setAttribute('x',-w/2);g.w=w;return g});
+const trail=[];for(let i=0;i<12;i++)trail.push(mk('circle',{r:3,fill:'#fff',opacity:0},$('trail')));
+const hist=[];
+
+function render(t,dt){
+  const p=phaseOf(t);const[bx,by]=ballAt(t);
+  const z=ease(clamp((t-31)/3,0,1));const vw=lerp(1000,580,z),vh=vw*.64,vx=lerp(0,460,z),vy=clamp(lerp(0,320-vh/2,z),0,640-vh);
+  svg.setAttribute('viewBox',`${vx} ${vy} ${vw} ${vh}`);
+  $('hud').setAttribute('transform',`translate(${vx},${vy}) scale(${vw/1000})`);
+  const S=lerp(1.45,1,z);
+  // ball: passes travel low, with a small hop while dribbling
+  const hop=Math.abs(Math.sin(t*7))*3;
+  $('ball').setAttribute('transform',`translate(${bx},${by-hop}) rotate(${t*260})`);
+  $('shadow').setAttribute('cx',bx+2);$('shadow').setAttribute('cy',by+6);
+  hist.push([bx,by]);if(hist.length>36)hist.shift();
+  trail.forEach((c,i)=>{const h=hist[Math.max(0,hist.length-1-i*3)];c.setAttribute('cx',h[0]);c.setAttribute('cy',h[1]);c.setAttribute('opacity',t<31||(t>34.5&&t<40)?(.3-i*.024):0)});
+  // our players: hold shape, sprint to receive each pass, then peel away
+  pl.forEach((o,i)=>{const b=baseOf(i,t),r=R[i];
+    const wob=[Math.sin(t*1.6+i)*6,Math.cos(t*1.3+i)*5];let x=b.x+wob[0],y=b.y+wob[1],w=0,tx=0,ty=0;
+    for(const[rt,rx,ry,ri]of RCV){if(ri!==i)continue;const d=Math.abs(t-rt);if(d<1.15){const ww=ease(1-d/1.15);if(ww>w){w=ww;tx=rx-9;ty=ry-15}}}
+    x=lerp(x,tx,w);y=lerp(y,ty,w);
+    let rot=0;
+    if(i===INJ&&t>36.9){const f=clamp((t-37)/.4,0,1),u=clamp((t-38.6)/.4,0,1);rot=90*f*(1-u);const d=ease(clamp((t-38.6)/3,0,1));x=b.x-40*d;y=b.y+190*d;
+      o.badge.setAttribute('opacity',t<42?1:0);o.tx.textContent='Injured, leaving';o.tx.style.fill='#ffb3b3'}
+    else if(i===INJ){o.badge.setAttribute('opacity',0);o.tx.textContent='Students';o.tx.style.fill=''}
+    o.pos=[x,y];o.g.setAttribute('transform',`translate(${x},${y})`);
+    o.g.setAttribute('opacity',b.o*(i===INJ?1-clamp(t-41,0,1):1));
+    pose(o.f,x,y,S,rot,dt);
+    const hl=r[3]===p;o.ring.setAttribute('opacity',hl?(p===1?.6+.4*Math.sin(t*6):.85):0);
+    o.tx.setAttribute('font-size',p===3?12:13);o.tx.setAttribute('y',lerp(40,34,z))});
+  // coach change on the touchline
+  CO.forEach((c,i)=>{const k=ease(clamp((t-CT)/2.2,0,1));const x=lerp(c.a[0],c.b[0],k),y=c.a[1];
+    if(i===0)c.tx.textContent=t>CT?'Outgoing coach':'Coach';
+    c.tx.setAttribute('y',4);c.tx.setAttribute('x',-22);c.tx.setAttribute('text-anchor','end');c.g.setAttribute('transform',`translate(${x},${y})`);c.g.setAttribute('opacity',(i?k:1-k)*(1-z));pose(c.f,x,y,S,0,dt)});
+  // challenges close in, then get beaten and left behind
+  op.forEach((g,i)=>{const b=OPP[i][3];const[x,y]=oppAt(i,t);g.setAttribute('transform',`translate(${x},${y})`);
+    const gone=b!==null&&t>=b;g.setAttribute('opacity',gone?lerp(1,.3,clamp((t-b)/1.2,0,1)):1);pose(g.f,x,y,i===OPP.length-1?S*1.15:S,0,dt);
+    g.tx.setAttribute('font-size',p===3?12:14);g.tx.setAttribute('y',lerp(-46,-36,z));g.tx.style.display=(p===3&&gone)?'none':''});
+  // pop-up milestones
+  tags.forEach((g,i)=>{const[mt]=TAGS[i];const age=t-mt;const[x,y]=ballAt(mt);
+    g.setAttribute('transform',`translate(${clamp(x,30+g.w/2,970-g.w/2)},${y-age*6})`);g.setAttribute('opacity',age>=0&&age<2.4?Math.min(1,age*4,(2.4-age)*2):0)});
+  // the team talking to each other
+  const order=[0,3,5,4,1,2,0];const co=clamp(Math.min((t-27.5)*1.5,(32-t)*1.5),0,1);
+  comms.forEach((l,i)=>{const a=pl[order[i]].pos,b=pl[order[i+1]].pos;l.setAttribute('x1',a[0]);l.setAttribute('y1',a[1]);l.setAttribute('x2',b[0]);l.setAttribute('y2',b[1]);l.setAttribute('opacity',co*.8);l.setAttribute('stroke-dashoffset',-t*25)});
+  // the D and the final group linked to the ball
+  const dz=clamp((t-32)/2,0,1);$('dFill').setAttribute('opacity',dz*(.35+.15*Math.sin(t*3)));
+  $('halo').setAttribute('cx',bx);$('halo').setAttribute('cy',by);$('halo').setAttribute('opacity',dz*(.45+.25*Math.sin(t*4)));
+  links.forEach((l,i)=>{const[x,y]=pl[i].pos;l.setAttribute('x1',x);l.setAttribute('y1',y);l.setAttribute('x2',bx);l.setAttribute('y2',by);l.setAttribute('opacity',R[i][3]===3?clamp(t-34-(i-7)*.4,0,1)*.75*(i===INJ?1-clamp(t-37,0,1):1):0);l.setAttribute('stroke-dashoffset',-t*20)});
+  // banner
+  const bn=$('banner');let msg='',bo=0;
+  if(t<2.8){msg='Kick-off: announced 25 Dec 2025';bo=Math.min(1,(2.8-t)*2)}
+  if(t>13&&t<15.4){msg='Budget approved';bo=Math.min(1,(t-13)*3,(15.4-t)*2)}
+  if(t>17&&t<19.6){msg='Over halfway!';bo=Math.min(1,(t-17)*3,(19.6-t)*2)}
+  if(t>CT&&t<CT+2.8){msg='Change in leadership: new coach';bo=Math.min(1,(t-CT)*3,(CT+2.8-t)*2)}
+  if(t>31.5&&t<34.5){msg='In the D: the crucial four days';bo=Math.min(1,(t-31.5)*3,(34.5-t)*2)}
+  if(t>37&&t<41){msg='Injury: a student volunteer leaves the pitch';bo=Math.min(1,(t-37)*3,(41-t)*2)}
+  if(t>=41.5){msg='Faculty, staff, volunteers: every pass counts';bo=clamp((t-41.5)*2,0,1)}
+  bn.textContent=msg;bn.setAttribute('opacity',bo);
+  const bg=$('bnbg');if(bo>0&&msg){const bb=bn.getBBox();bg.setAttribute('x',bb.x-16);bg.setAttribute('y',bb.y-4);bg.setAttribute('width',bb.width+32);bg.setAttribute('height',bb.height+8)}bg.setAttribute('opacity',bo*.85);
+  // broadcast clock
+  let clk;if(t<31){const d=dateAt(t);clk=t<.5?'25 Dec 2025':MON[d.getUTCMonth()]+' '+d.getUTCFullYear()}
+  else{const n=DAYS.filter(d=>t>=d).length;clk=n?'Day '+n+' of 4':'Today, 10 Dec'}
+  $('clock').textContent=clk;
+}
+
+let T=0,hold=0,last=null,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+function frame(ts){const dt=last===null?0:Math.min(.1,(ts-last)/1000);last=ts;
+  if(playing){if(T<END)T=Math.min(END,T+dt*SPEED);else if((hold+=dt)>5){T=0;hold=0;hist.length=0}}
+  render(T,playing?dt:0);requestAnimationFrame(frame)}
+const toggle=()=>{playing=!playing};
+$('stage').addEventListener('click',toggle);
+addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();toggle()}});
+if(!playing)T=END;
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
