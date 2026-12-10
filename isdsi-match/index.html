@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ISDSI conference: the match</title>
-<meta name="claude:search" content="A full-screen animated football match that tells the story of organising the ISDSI conference. Footballers run and pass the ball up a green pitch from the December 2025 kick-off, past red challengers like marketing, budget approval and speaker cancellations, through a change of coach and an injured volunteer, into the D for the final four days. A broadcast-style date bug tracks the timeline; tap to pause.">
+<meta name="claude:search" content="A full-screen animated football match that tells the story of organising the ISDSI conference. The conference chair and co-chair pass the ball back and forth as footballers run it up a green pitch from the December 2025 kick-off, past red challengers like marketing, budget approval and speaker cancellations, through a change of coach and an injured volunteer, into the D for the final four days. A broadcast-style date bug tracks the timeline; tap to pause.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -48,6 +48,7 @@ html,body{height:100%;margin:0;background:#0c2615;overflow:hidden}
   <circle cx="500" cy="320" r="4" fill="#fff"/><circle cx="876" cy="320" r="4" fill="#fff"/><circle cx="124" cy="320" r="4" fill="#fff"/>
   <path id="dFill" d="M829 265 A91 91 0 0 0 829 375 Z" fill="#ffc83d" opacity="0"/>
   <rect x="430" y="566" width="140" height="44" fill="none" stroke="#ffffff88" stroke-width="2" stroke-dasharray="6 5"/>
+  <line id="duo" stroke="#ffc83d" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" opacity="0"/>
   <g id="links"></g>
   <g id="trail"></g>
   <g id="coach" class="pl"></g>
@@ -76,7 +77,8 @@ const mk=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const
 for(let i=0;i<10;i++)mk('rect',{x:30+i*94,y:30,width:94,height:580,fill:i%2?'#1f7340':'#1b6a3a'},$('stripes'));
 
 const END=46, SPEED=.4;
-const BALL=[[0,500,320],[1.5,330,250],[3,250,390],[4.5,300,300],[6,220,420],[7.5,290,335],[9,250,215],[10.5,330,300],[12,345,320],[13.8,285,352],[15.2,420,200],[17.4,560,270],[19.5,630,360],[22.2,690,220],[24,700,430],[25.6,705,425],[27.2,760,260],[29,770,380],[31,805,320],[34,805,320],[35.1,700,262],[36.3,682,332],[37.5,757,440],[38.7,826,440],[39.9,805,320],[END,805,320]];
+// [time, x, y, forced receiver (0 = chair, 1 = co-chair)]
+const BALL=[[0,500,320],[1.5,240,270,0],[3,235,410,1],[4.5,250,290,0],[6,240,420,1],[7.5,290,335],[9,250,215],[10.5,330,300],[12,345,320],[13.4,345,332,0],[14.6,440,412,1],[15.8,440,320,0],[17.2,535,420,1],[18.4,595,322,0],[19.6,612,440,1],[20.8,612,330,0],[22.2,690,220],[24,700,430],[25.6,705,425],[27.2,760,260],[29,770,380],[31,805,320],[34,805,320],[35.1,700,262],[36.3,682,332],[37.5,757,440],[38.7,826,440],[39.9,805,320],[END,805,320]];
 // [name, position per phase 0..3 (null = off the pitch), off-pitch spot, highlight phase]
 const R=[
  ['Conference chair',[[170,250],[360,330],[600,320],null],[600,690],1],
@@ -110,7 +112,7 @@ function baseOf(i,t){let fi=0,k=0;TR.forEach(([a,b],j)=>{if(t>=a){fi=j;k=ease(cl
   const r=R[i],A=r[1][fi],B=r[1][fi+1],pa=A||r[2],pb=B||r[2];return{x:lerp(pa[0],pb[0],k),y:lerp(pa[1],pb[1],k),o:lerp(A?1:0,B?1:0,k)}}
 
 // who receives each pass: the nearest teammate on the pitch at that moment
-const RCV=[];BALL.forEach(([t,x,y],j)=>{if(!j||t>=END-.01||(t>30.5&&t<34.5))return;const pv=BALL[j-1];if(pv[1]===x&&pv[2]===y)return;
+const RCV=[];BALL.forEach(([t,x,y,fr],j)=>{if(!j||t>=END-.01||(t>30.5&&t<34.5))return;const pv=BALL[j-1];if(pv[1]===x&&pv[2]===y)return;if(fr!==undefined){RCV.push([t,x,y,fr]);return}
   let best=-1,bd=1e9;R.forEach((r,i)=>{if(i===INJ&&t>36)return;const b=baseOf(i,t);if(b.o<.6)return;const d=Math.hypot(b.x-x,b.y-y);if(d<bd){bd=d;best=i}});if(best>=0)RCV.push([t,x,y,best])});
 
 // a side-on footballer: legs and arms swing with running speed
@@ -191,6 +193,10 @@ function render(t,dt){
   // pop-up milestones
   tags.forEach((g,i)=>{const[mt]=TAGS[i];const age=t-mt;const[x,y]=ballAt(mt);
     g.setAttribute('transform',`translate(${clamp(x,30+g.w/2,970-g.w/2)},${y-age*6})`);g.setAttribute('opacity',age>=0&&age<2.4?Math.min(1,age*4,(2.4-age)*2):0)});
+  // the chair and co-chair partnership: a live link that lights up on every exchange
+  {const a=pl[0].pos,b=pl[1].pos,d=$('duo');let boost=0;for(const[rt,,,ri]of RCV)if(ri<2)boost=Math.max(boost,ease(clamp(1-Math.abs(t-rt)/1.4,0,1)));
+   d.setAttribute('x1',a[0]);d.setAttribute('y1',a[1]);d.setAttribute('x2',b[0]);d.setAttribute('y2',b[1]);d.setAttribute('stroke-dashoffset',-t*30);
+   d.setAttribute('opacity',(t<30?1:1-clamp(t-30,0,1))*(.25+.7*boost))}
   // the team talking to each other
   const order=[0,3,5,4,1,2,0];const co=clamp(Math.min((t-27.5)*1.5,(32-t)*1.5),0,1);
   comms.forEach((l,i)=>{const a=pl[order[i]].pos,b=pl[order[i+1]].pos;l.setAttribute('x1',a[0]);l.setAttribute('y1',a[1]);l.setAttribute('x2',b[0]);l.setAttribute('y2',b[1]);l.setAttribute('opacity',co*.8);l.setAttribute('stroke-dashoffset',-t*25)});
@@ -201,6 +207,7 @@ function render(t,dt){
   // banner
   const bn=$('banner');let msg='',bo=0;
   if(t<2.8){msg='Kick-off: announced 25 Dec 2025';bo=Math.min(1,(2.8-t)*2)}
+  if(t>3.6&&t<6.4){msg='Chair and co-chair, passing it between them';bo=Math.min(1,(t-3.6)*3,(6.4-t)*2)}
   if(t>13&&t<15.4){msg='Budget approved';bo=Math.min(1,(t-13)*3,(15.4-t)*2)}
   if(t>17&&t<19.6){msg='Over halfway!';bo=Math.min(1,(t-17)*3,(19.6-t)*2)}
   if(t>CT&&t<CT+2.8){msg='Change in leadership: new coach';bo=Math.min(1,(t-CT)*3,(CT+2.8-t)*2)}
