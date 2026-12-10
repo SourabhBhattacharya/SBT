@@ -10,15 +10,17 @@ const grab = name => {
   return Function(html.slice(s, e + 3) + `; return ${name};`)();
 };
 const CALLS = grab("CALLS"), CONFS = grab("CONFS");
-const lc = (html.match(/const LAST_CHECKED = "([\d-]+)"/) || [])[1] || "";
+const lc = (html.match(/const AUTOMATED_CHECK = "([\d-]+)"/) || html.match(/const LAST_CHECKED = "([\d-]+)"/) || [])[1] || "";
 const PAGE = "https://sourabhbhattacharya.github.io/SBT/journal-special-issues/";
 
 const ymd = s => s.replace(/-/g, "");
 const addDay = (s, n = 1) => { const d = new Date(s + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10).replace(/-/g, ""); };
-const esc = s => String(s ?? "").replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+const esc = s => String(s ?? "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
 const fold = line => { const out = []; let b = Buffer.from(line, "utf8"); while (b.length > 73) { let n = 73; while ((b[n] & 0xc0) === 0x80) n--; out.push(b.slice(0, n).toString("utf8")); b = b.slice(n); } out.push(b.toString("utf8")); return out.join("\r\n "); };
-const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
-const today = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+const today = process.env.CFP_AS_OF || new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+if (!/^\d{4}-\d{2}-\d{2}$/.test(today) || new Date(today + "T00:00:00Z").toISOString().slice(0, 10) !== today)
+  throw new Error("Invalid CFP_AS_OF date");
+const stamp = ymd(today) + "T000000Z";
 const keepFrom = (() => { const d = new Date(today + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() - 60); return d.toISOString().slice(0, 10); })();
 
 const ev = [];
@@ -35,7 +37,7 @@ const remind = n => [["-P13DT15H", `${n}: deadline in 14 days`], ["-P1DT15H", `$
 for (const c of CALLS) {
   if (c.tbc || c.close < keepFrom) continue;
   const n = `${c.abbr} special issue`;
-  const info = `${c.journal}: ${c.title}\nABDC 2025: ${c.abdc}${c.ft50 === 1 || c.ft50 === 3 ? " · FT50" : ""}\nCall: ${c.url}\n${c.note || ""}\nPlanner: ${PAGE}`;
+  const info = `${c.journal}: ${c.title}\nABDC 2025: ${c.abdc}${c.ft50 === 1 || c.ft50 === 3 ? " · FT50" : ""}\nCall: ${c.url}\n${c.sourceUrl ? "Deadline source: " + c.sourceUrl + "\n" : ""}${c.note || ""}\nPlanner: ${PAGE}`;
   add("si-" + c.id + "-close", c.close, addDay(c.close), `DEADLINE: ${c.abbr} SI – ${c.title}${est(c.closeExp)}`, info, c.url, remind(n));
   if (c.open && c.open !== c.close && c.open >= keepFrom)
     add("si-" + c.id + "-open", c.open, addDay(c.open), `Submissions open: ${c.abbr} SI – ${c.title}`, info, c.url, [["-PT15H", `${n} opens tomorrow`]]);
@@ -44,7 +46,7 @@ for (const c of CALLS) {
 }
 for (const c of CONFS) {
   if ((c.end || c.start) < keepFrom) continue;
-  const info = `${c.full} (${c.type}, ${c.region})\n${c.place}\nCall: ${c.url}\n${c.note || ""}\nPlanner: ${PAGE}`;
+  const info = `${c.full} (${c.type}, ${c.region})\n${c.place}\nCall: ${c.url}\n${c.sourceUrl ? "Deadline source: " + c.sourceUrl + "\n" : ""}${c.note || ""}\nPlanner: ${PAGE}`;
   if (c.close >= keepFrom)
     add("cf-" + c.id + "-close", c.close, addDay(c.close), `CFP DEADLINE: ${c.name}${est(c.closeExp)}`, info, c.url, remind(c.name));
   add("cf-" + c.id + "-event", c.start, addDay(c.end || c.start), `${c.name} · ${c.place}${c.eventExp ? " (expected dates)" : ""}`, info, c.url, []);

@@ -1,0 +1,122 @@
+name: Refresh CFP tracker and publish Pages
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'journal-special-issues/**'
+      - 'cfp-planner/**'
+      - '.github/workflows/cfp-pages.yml'
+  push:
+    branches: [main, cfp-retrieval-upgrade]
+  schedule:
+    - cron: '23 1 * * *' # 06:53 Asia/Kolkata
+  workflow_dispatch:
+
+concurrency:
+  group: cfp-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run tracker regression tests
+        run: python -m unittest discover -s journal-special-issues -p 'test_*.py'
+      - name: Refresh and verify source data
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        run: python journal-special-issues/check-sources.py --report "${RUNNER_TEMP}/source-review.json"
+      - name: Save deadline and conflict report
+        if: always() && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-artifact@v4
+        with:
+          name: cfp-source-review
+          path: ${{ runner.temp }}/source-review.json
+      - name: Regenerate and validate calendar feeds
+        run: |
+          node journal-special-issues/build-ics.js
+          cmp journal-special-issues/deadlines.ics cfp-planner/deadlines.ics
+          python -m unittest discover -s journal-special-issues -p 'test_*.py'
+      - name: Persist the verified catalogue and feeds
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add journal-special-issues/index.html journal-special-issues/deadlines.ics cfp-planner/deadlines.ics
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh verified CFP catalogue and calendars'
+            gh auth setup-git
+            git push origin HEAD:main
+          fi
+      - name: Stage every tracked site project
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p "${RUNNER_TEMP}/site"
+          git ls-files -z --cached -- ':!.github/**' ':!journal-special-issues/check-sources.py' ':!journal-special-issues/test_*.py' |
+            tar -c --null -T - -f "${RUNNER_TEMP}/site.tar"
+          tar -xf "${RUNNER_TEMP}/site.tar" -C "${RUNNER_TEMP}/site"
+          touch "${RUNNER_TEMP}/site/.nojekyll"
+      - name: Upload complete site
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Read the Pages publishing mode
+        id: settings
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mode=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.build_type')
+          case "$mode" in
+            legacy|workflow) echo "mode=$mode" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::Unexpected GitHub Pages publishing mode $mode"; exit 1 ;;
+          esac
+      - name: Publish GitHub Pages workflow artifact
+        if: steps.settings.outputs.mode == 'workflow'
+        id: pages
+        uses: actions/deploy-pages@v4
+      - name: Request a build from the configured Pages branch
+        if: steps.settings.outputs.mode == 'legacy' && github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          endpoint="repos/${GITHUB_REPOSITORY}/pages"
+          expected=$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/main" --jq '.object.sha')
+          gh api -X POST "$endpoint/builds"
+          for attempt in {1..24}; do
+            build=$(gh api "$endpoint/builds/latest" --jq '[.commit, .status] | @tsv')
+            if [[ "$build" == "$expected"$'\t'built ]]; then exit 0; fi
+            if [[ "$build" == "$expected"$'\t'errored ]]; then exit 1; fi
+            sleep 10
+          done
+          echo "::error::Pages did not confirm the refreshed commit within four minutes"
+          exit 1
