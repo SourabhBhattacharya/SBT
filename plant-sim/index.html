@@ -85,6 +85,12 @@ td.r,th.r{text-align:right}
 .opt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--g);flex:none}
 .opt b{display:block}
 .opt .d{font-size:14px;color:var(--mut)}
+.cq{display:grid;grid-template-columns:4.8em minmax(0,1fr);gap:0 6px;font-size:14px;line-height:1.45;margin-top:6px}
+.cq b{font-weight:600}
+.cq .u{color:var(--good)}.cq .k{color:var(--bad)}
+.plan{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.plan li{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:15px}
+.plan li b{display:block;font-size:15px}
 label.f{display:block;font-weight:600;margin:14px 0 6px}
 input[type=text],textarea{width:100%;font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px}
 input[type=text]:focus,textarea:focus,button:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:1px}
@@ -165,7 +171,12 @@ function r1(dec,u){
   }
   return{p,t,inc,lines:L};
 }
-const R1OPT={A:['Postpone maintenance','Run 3 more weeks and deliver all 150 units on time.'],B:['Maintain now and tell Apex today','Share a recovery plan today; deliver in the first week of April.'],C:['Maintain now and tell Apex later','Hope to find a fix first; tell Apex near the deadline if needed.'],D:['Inspect first (₹1 lakh), then decide','A 4-hour Sunday check that shows whether the wear is serious.']};
+/* One option card: [title, what you do, upside, risk] */
+const OPTC=(type,name,key,o,on)=>`<label class="opt"><input type="${type}" name="${name}" value="${key}" ${on?'checked':''}><span><b>${o[0]}</b>${o[1]?`<span class="d">${o[1]}</span>`:''}${o[2]?`<span class="cq"><b class="u">Upside</b><span>${o[2]}</span></span>`:''}${o[3]?`<span class="cq"><b class="k">Risk</b><span>${o[3]}</span></span>`:''}</span></label>`;
+const R1OPT={A:['Postpone maintenance','Run 3 more weeks and deliver all 150 units on time.','+₹15 lakh profit now; the target is met and Apex is happy.','30% chance of a breakdown before mid-April. Minor: −₹15 lakh. Major: −₹60 lakh, and it may also cost you Apex (25%, −₹120 lakh) or cause a safety incident (5%, −₹100 lakh).'],
+ B:['Maintain now and tell Apex today','Do the maintenance, share a recovery plan with Apex today, deliver in the first week of April.','No breakdown risk. You still earn the ₹15 lakh in April, less ₹3 lakh overtime and a ₹3 lakh penalty: +₹9 lakh.','The March target is missed. 5% chance Apex moves business anyway (−₹120 lakh).'],
+ C:['Maintain now and tell Apex later','Do the maintenance and tell Apex near the deadline.','The same +₹9 lakh, and time to look for a fix before giving bad news.','The March target is missed. 25% chance Apex moves business (−₹120 lakh) because the news comes late.'],
+ D:['Inspect first (₹1 lakh), then decide','A 4-hour check on Sunday shows how serious the wear is. Then you choose.','60% chance it shows OK: the breakdown risk drops to 10% and postponing becomes much safer.','It costs ₹1 lakh. 40% chance it shows Worn: the risk rises to 60%.']};
 function r1Text(dec){return dec.opt==='D'?`Inspect first (${dec.seen==='worn'?'result: worn':'result: OK'}), then ${dec.sub==='post'?'postpone':'maintain now and tell Apex today'}`:R1OPT[dec.opt][0]}
 function r1EV(dec){
   if(dec.opt!=='D')return EV(r1,dec);
@@ -213,7 +224,10 @@ function r3(d,u){
   if(d.comm==='now')t+=5;else if(dur===12){t-=10;L.push(['Customers learn late that the outage is long',0])}
   return{p,t,inc:0,lines:L};
 }
-const R3SRC={wait:['Wait for the supplier','No extra cost. Production stops once stock runs out.'],backup:['Qualify the backup supplier','₹3 lakh set-up and about ₹2 lakh a week extra. Passes approval 85% of the time and supplies from week 5, so week 4 is lost. If it fails, you are back to waiting.'],spot:['Buy from the spot trader','Supplies from week 4 at about ₹1.5 lakh a week extra. 30% chance the material fails quality: a ₹25 lakh rejected batch, and you are back to waiting.'],both:['Both: spot to bridge, backup for the rest','₹3 lakh backup set-up; spot covers week 4 at ₹1.5 lakh. If the backup passes, it takes over from week 5 (₹2 lakh a week extra). If it fails, good spot material carries on. If spot fails, week 4 is lost and the batch costs ₹25 lakh; if both fail, you wait.']};
+const R3SRC={wait:['Wait for the supplier','Do nothing extra and restart when the supplier recovers.','No extra cost.','Production stops once stock runs out (after week 3) until the supplier is back: −₹12 lakh a week, for 3 to 9 weeks.'],
+ backup:['Qualify the backup supplier','Pay ₹3 lakh to set up a second supplier that costs 35% more.','85% chance it passes approval and supplies from week 5: you lose only week 4, then pay about ₹2 lakh a week extra.','15% chance it fails approval and you are back to waiting.'],
+ spot:['Buy from the spot trader','Buy material of unknown quality on the open market from week 4.','70% chance it is fine: no weeks lost, for about ₹1.5 lakh a week extra.','30% chance it fails quality: a rejected batch (−₹25 lakh) and you are back to waiting.'],
+ both:['Both: spot to bridge, backup for the rest','Spot material covers week 4; the backup takes over from week 5.','Each source covers the other’s failure, so production rarely stops.','You pay the ₹3 lakh set-up and extra supply costs. If the spot material fails: −₹25 lakh and week 4 is lost.']};
 /* Decision tree step: students enter the expected value of each option before deciding. Set TREE_STEP to true to show it. */
 const TREE_STEP=false;
 const TREE={0:{intro:'Draw the decision tree on paper: squares for your choices, circles for chance events. Then enter the expected value of each option, in ₹ lakh (use − for a loss).',hint:'For “Inspect first”, assume you pick the better action after seeing the result, and include the ₹1 lakh inspection.',opts:[['A','Postpone maintenance'],['B','Maintain now, tell Apex today'],['C','Maintain now, tell Apex later'],['D','Inspect first, then decide']],ev:{A:0.9,B:3.0,C:-21.0,D:6.4},tol:1},
@@ -221,13 +235,13 @@ const TREE={0:{intro:'Draw the decision tree on paper: squares for your choices,
 const num=v=>{const x=parseFloat(String(v??'').replace('−','-').replace(/[^0-9.\-]/g,''));return isFinite(x)?x:null};
 const treeOK=i=>!TREE_STEP||!TREE[i]||TREE[i].opts.every(o=>num((S.draft.tv||{})[o[0]])!==null);
 function treeBox(i){if(!TREE_STEP)return i===0?'<h3>Your decision</h3>':'';const T=TREE[i],tv=S.draft.tv||{};return`<h3 style="margin-top:0">Step 1: Your decision tree</h3><p>${T.intro}</p><p class="small mut">${T.hint}</p><div class="tv">${T.opts.map(o=>`<label for="tv_${o[0]}">${o[1]}</label><input type="text" inputmode="decimal" id="tv_${o[0]}" data-k="${o[0]}" value="${esc(tv[o[0]]??'')}" placeholder="₹ lakh">`).join('')}</div><h3>Step 2: Your decision</h3>`}
-const R3AL={apex:'Apex first (higher margin)',bharat:'Bharat first (oldest relationship)',share:'Share fairly by normal order size'};
-const R3CM={now:'Tell both customers now, with an honest estimate',later:'Wait until the picture is clearer'};
-function r3Text(d){return`${R3SRC[d.src][0]}; ${R3AL[d.alloc]}; ${d.comm==='now'?'tell customers now':'tell customers later'}`}
+const R3AL={apex:['Apex first (higher margin)','Apex gets its full order; Bharat gets what is left.','+₹4 lakh extra margin.','30% chance Bharat moves business (−₹40 lakh a year).'],bharat:['Bharat first (oldest relationship)','Bharat gets its full order; Apex gets what is left.','Protects your oldest relationship.','−₹4 lakh margin, and a 20% chance Apex moves business (−₹60 lakh a year).'],share:['Share fairly by normal order size','Both get the same share of their usual orders.','Neither customer feels singled out.','Each has a 10% chance of moving business (Apex −₹60 lakh, Bharat −₹40 lakh).']};
+const R3CM={now:['Tell both customers now, with an honest estimate','Call both today and say what you know and what you don’t.','Halves the chance of losing either customer, and builds trust.','Customers may push for promises you cannot keep.'],later:['Wait until the picture is clearer','Hold back until you know how long the outage will last.','You avoid giving bad news that may not happen.','The chance of losing each customer rises by half. If the outage runs 12 weeks, trust falls further.']};
+function r3Text(d){return`${R3SRC[d.src][0]}; ${R3AL[d.alloc][0]}; ${d.comm==='now'?'tell customers now':'tell customers later'}`}
 function r3Best(){let b=-1e9;for(const s in R3SRC)for(const a in R3AL)for(const c in R3CM)b=Math.max(b,EV(r3,{src:s,alloc:a,comm:c},{},6000));return b}
 
 /* ---------- Round 4: the year-end budget ---------- */
-const INV=[['i1','Qualify a second supplier for the key material',12,'Protects against the next supply outage.'],['i2','Hold 6 weeks of safety stock',8,'Buys time when a supplier fails.'],['i3','Preventive maintenance programme',6,'Cuts the cost of a breakdown.'],['i4','Cross-train operators',4,'Lets you switch products faster when demand jumps.']];
+const INV=[['i1','Qualify a second supplier for the key material',12,'Protects against the next supply outage.','If an outage hits (35% chance): it costs ₹15 lakh instead of ₹60 lakh.'],['i2','Hold 6 weeks of safety stock',8,'Buys time when a supplier fails.','If an outage hits (35% chance): it costs ₹20 lakh instead of ₹60 lakh (₹5 lakh with a second supplier too).'],['i3','Preventive maintenance programme',6,'Cuts the damage from a breakdown.','If a major breakdown hits (30% chance): it costs ₹10 lakh instead of ₹45 lakh.'],['i4','Cross-train operators',4,'Lets you switch products quickly when demand jumps.','If demand jumps (30% chance): you earn ₹25 lakh extra instead of ₹8 lakh.']];
 function r4(d,u){
   const L=[];let t=0;const spend=INV.reduce((a,v)=>a+(d[v[0]]?v[2]:0),0);let p=30-spend;
   L.push([`Budget kept as this year’s profit (₹30 lakh minus ₹${spend} lakh spent)`,30-spend]);
@@ -317,8 +331,8 @@ function controls(i){
   const d=S.draft;
   if(i===0){
     if(S.stage==='inspect'){const w=d.seen==='worn';return`<div class="callout"><span class="tag">Inspection result</span><p class="big" style="margin:6px 0 4px">${w?'Worn':'OK'}</p><p style="margin:0">${w?'The wear is serious. If you run on, there is now a 60% chance of a breakdown before mid-April.':'The wear is minor. If you run on, the chance of a breakdown before mid-April is now only 10%.'}</p></div>
-<h3>Now decide</h3><div class="opts">${[['post','Postpone maintenance','Deliver all 150 units on time.'],['maint','Maintain now and tell Apex today','Deliver in the first week of April.']].map(o=>`<label class="opt"><input type="radio" name="sub" value="${o[0]}" ${d.sub===o[0]?'checked':''}><span><b>${o[1]}</b><span class="d">${o[2]}</span></span></label>`).join('')}</div>${whyBox()}`}
-    return`${treeBox(0)}<div class="opts">${Object.entries(R1OPT).map(([k,o])=>`<label class="opt"><input type="radio" name="opt" value="${k}" ${d.opt===k?'checked':''}><span><b>${o[0]}</b><span class="d">${o[1]}</span></span></label>`).join('')}</div>${whyBox()}`;
+<h3>Now decide</h3><div class="opts">${[['post',['Postpone maintenance','Deliver all 150 units on time.','+₹15 lakh profit now.',`${w?60:10}% chance of a breakdown before mid-April. Minor: −₹15 lakh. Major: −₹60 lakh plus the risk of losing Apex or a safety incident.`]],['maint',['Maintain now and tell Apex today','Deliver in the first week of April.','No breakdown risk; +₹9 lakh after overtime and the penalty.','5% chance Apex moves business (−₹120 lakh).']]].map(([k,o])=>OPTC('radio','sub',k,o,d.sub===k)).join('')}</div>${whyBox()}`}
+    return`${treeBox(0)}<div class="opts">${Object.entries(R1OPT).map(([k,o])=>OPTC('radio','opt',k,o,d.opt===k)).join('')}</div>${whyBox()}`;
   }
   if(i===1){const s=d.s??550,pm=d.pm??250,n=d.n??100;
     return`<h3>Your plan</h3>
@@ -326,10 +340,10 @@ function controls(i){
 <div class="sl"><label for="pm">Premium</label><output id="opm" class="num">${pm}</output><input type="range" id="pm" min="0" max="700" step="25" value="${pm}"></div>
 <div class="sl"><label for="n">New customer trial</label><output id="on" class="num">${n}</output><input type="range" id="n" min="0" max="200" step="25" value="${n}"></div>
 <div class="capbar" id="cap"></div><div class="legend"><span><i class="cs"></i>Standard</span><span><i class="cp"></i>Premium</span><span><i class="cn"></i>New customer</span><span><i class="cx"></i>Lost to changeovers</span></div>
-<p id="capt" style="margin-top:8px"></p>${whyBox()}`}
-  if(i===2){const g=(name,obj,cur)=>`<div class="opts">${Object.entries(obj).map(([k,o])=>`<label class="opt"><input type="radio" name="${name}" value="${k}" ${cur===k?'checked':''}><span><b>${Array.isArray(o)?o[0]:o}</b>${Array.isArray(o)?`<span class="d">${o[1]}</span>`:''}</span></label>`).join('')}</div>`;
+<p id="capt" style="margin-top:8px"></p><h3>What your plan means</h3><ul class="plan" id="plan"></ul>${whyBox()}`}
+  if(i===2){const g=(name,obj,cur)=>`<div class="opts">${Object.entries(obj).map(([k,o])=>OPTC('radio',name,k,o,cur===k)).join('')}</div>`;
     return`${treeBox(2)}<h3>1. Where do you get material?</h3>${g('src',R3SRC,d.src)}<h3>2. Who gets the scarce supply?</h3>${g('alloc',R3AL,d.alloc)}<h3>3. When do you tell customers?</h3>${g('comm',R3CM,d.comm)}${whyBox()}`}
-  return`<h3>Your spending</h3><div class="opts">${INV.map(v=>`<label class="opt"><input type="checkbox" name="inv" value="${v[0]}" ${d[v[0]]?'checked':''}><span><b>${v[1]} · <span class="num">₹${v[2]} lakh</span></b><span class="d">${v[3]}</span></span></label>`).join('')}</div><p id="bud"></p>${whyBox()}`;
+  return`<h3>Your spending</h3><div class="opts">${INV.map(v=>OPTC('checkbox','inv',v[0],[`${v[1]} · ₹${v[2]} lakh`,v[3],v[4],`₹${v[2]} lakh less profit this year, even if nothing goes wrong.`],!!d[v[0]])).join('')}</div><h3>What your plan means</h3><p id="bud" style="margin:0"></p><ul class="plan" id="plan"></ul>${whyBox()}`;
 }
 
 function ready(i){const d=S.draft;
@@ -355,7 +369,21 @@ function upd(){const i=S.round,w=words(S.why),b=document.getElementById('lock'),
   if(i===1){const d=S.draft,e=effCap(d),u=d.s+d.pm+d.n,lost=CAP-e,pc=v=>(v/CAP*100)+'%';
     document.getElementById('cap').innerHTML=`<i class="cs" style="width:${pc(Math.min(d.s,e))}"></i><i class="cp" style="width:${pc(Math.min(d.pm,Math.max(0,e-d.s)))}"></i><i class="cn" style="width:${pc(Math.min(d.n,Math.max(0,e-d.s-d.pm)))}"></i><i class="cx" style="width:${pc(lost)}"></i>`;
     document.getElementById('capt').innerHTML=u>e?`<span class="warn">Over capacity: ${u} planned, only ${e} available. Reduce by ${u-e}.</span>`:`<span class="num">${u}</span> of <span class="num">${e}</span> units planned${e-u?`, <span class="num">${e-u}</span> unused`:''}.`}
-  if(i===3){const sp=INV.reduce((a,v)=>a+(S.draft[v[0]]?v[2]:0),0);document.getElementById('bud').innerHTML=`Spending <b class="num">₹${sp} lakh</b>, keeping <b class="num">₹${30-sp} lakh</b> as this year’s profit.`}
+  if(i===1){const d=S.draft,f=v=>'₹'+v.toFixed(1)+' lakh',fs=v=>(v<0?'−':'+')+f(Math.abs(v)).slice(0);
+    const prem=D=>{const sold=Math.min(d.pm,D),left=Math.max(0,d.pm-D);return sold*0.05-left*0.015};
+    const n=[d.s,d.pm,d.n].filter(x=>x>0).length;
+    document.getElementById('plan').innerHTML=[
+     ['Standard for Apex',`${f(d.s*0.02)} profit. `+(d.s>=500?'At least 500 units, so Apex has no reason to leave.':'Below 500: a 40% chance Apex follows through and moves business (−₹60 lakh).')],
+     ['Premium',d.pm?`Profit if demand is 400: ${fs(prem(400))}; 500: ${fs(prem(500))}; 600: ${fs(prem(600))}. Unsold units lose ₹1,500 each.`:'None made, so no Premium profit and no markdown risk.'],
+     ['New customer trial',`${f(d.n*0.01)} profit. `+(d.n>=150?'With 150 or more units, a 50% chance of the ₹50 lakh contract.':d.n>0?'Below 150 units, only a 15% chance of the ₹50 lakh contract.':'No trial units, so no chance of the contract.')],
+     ['Changeovers',`${n} product${n===1?'':'s'}: ${CAP-effCap(d)} units of capacity lost to switching.`]
+    ].map(r=>`<li><b>${r[0]}</b>${r[1]}</li>`).join('')}
+  if(i===3){const sp=INV.reduce((a,v)=>a+(S.draft[v[0]]?v[2]:0),0);const d=S.draft;
+    document.getElementById('plan').innerHTML=[
+     ['If a supply outage hits next year (35%)',`It costs ₹${d.i1&&d.i2?5:d.i1?15:d.i2?20:60} lakh.`],
+     ['If a major breakdown hits next year (30%)',`It costs ₹${d.i3?10:45} lakh.`],
+     ['If demand jumps next year (30%)',`You earn ₹${d.i4?25:8} lakh extra.`]
+    ].map(r=>`<li><b>${r[0]}</b>${r[1]}</li>`).join('');document.getElementById('bud').innerHTML=`Spending <b class="num">₹${sp} lakh</b>, keeping <b class="num">₹${30-sp} lakh</b> as this year’s profit.`}
 }
 function bindControls(i){
   const t=document.getElementById('why');
