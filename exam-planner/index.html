@@ -276,16 +276,16 @@ footer{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:
 // ---- Weekly update log: the Saturday check adds a new entry at the TOP and sets LAST_CHECKED ----
 // ADMISSION_YEAR = the year students in this list will start college. The weekly update moves it forward each year.
 const ADMISSION_YEAR = 2027;
-const LAST_CHECKED = "2026-12-05";
+const LAST_CHECKED = "2026-12-12";
 const UPDATES = [
+ {date:"2026-12-12",items:["Rolled to the next round: Krea now shows Round 3 (apply by 17 Jan 2027, test 25 & 27 Jan), Christ Law CULEE shows Session 2 (expected: apply by ~30 Mar, test ~6 Apr 2027).","IIM Bangalore BSc: 2027 scorecards are out (3 Dec; interviews in Jan for shortlisted students). The card now shows the next cycle (applications ~Aug–Oct 2027) with the 2027 shortlist cutoffs.","CLAT 2027: provisional answer key released 9 Dec; result expected around mid-December.","Still not announced: NEET UG, CUET UG, BITSAT and Symbiosis SET 2027 registration dates (expected dates kept). JEE Main Session 1 exam-city slip expected ~30 Dec.","Closing soon: AILET exam (13 Dec), Plaksha Round 1 (20 Dec), NDA I (22 Dec), SEED (25 Dec), SNUSAT Phase 1 (31 Dec), FLAME Cycle I (3 Jan). NUS applications open 16 Dec."]},
  {date:"2026-12-05",items:["Rolled to the next round: SAT now shows the 6 Mar 2027 sitting (late registration by 23 Feb), ACT the 12–13 Feb 2027 sitting (late deadline 29 Jan), FLAME Online Cycle I (apply by 3 Jan 2027), Christ Session 2 (expected: apply by ~30 Mar 2027).","Now official: Azim Premji Round 2 (apply by 2 Apr 2027, test 2 May), NALSAR BBA–MBA (apply by 31 May, NMET UG 20 Jun 2027), SRMJEEE Phase 1 17–18 Apr 2027, NUS window 16 Dec 2026 – 17 Feb 2027, NTU closes 19 Mar 2027.","NMIMS NPAT and LAT 2027: registration opened 30 Nov; Phase 1 closes 15 Feb 2027. NPAT has a new pattern (120 questions, no negative marking).","NDA I 2027 notified (394 vacancies; apply by 22 Dec). NID DAT deadline was extended to 1 Dec. Hong Kong: HKUST takes rolling applications until 30 Jun 2027, HKU until 25 Aug.","Closing soon: Krea Round 2 (6 Dec), NDA I (22 Dec), SEED (25 Dec), SNUSAT Phase 1 (31 Dec), FLAME Cycle I (3 Jan)."]},
  {date:"2026-11-28",items:["Ashoka: Round 1 closed 23 Nov; the card now shows Round 2 (apply by 20 Jan 2027, assessment 31 Jan, decision 14 Apr; official).","Plaksha B.Tech: official 2027 rounds out; Round 1 closes 20 Dec 2026 (was estimated 15 Dec), then 15 Feb, 24 Mar, 2 May, 6 Jun.","FLAME: Early Decision still closes 29 Nov (FEAT 4–6 Dec); next cycle closes 3 Jan 2027.","JEE Main Session 1: correction window open until 29 Nov.","Closing soon: FLAME and NIFT late fee (29 Nov), NID DAT, LNAT-JGLS and CULEE (30 Nov), SLAT (4 Dec), Krea Round 2 (~6 Dec). NDA I 2027 forms open 2 Dec."]},
  {date:"2026-11-21",items:["JEE Advanced 2027: IIT Delhi has fixed the exam for 23 May 2027 (official); registration dates come later.","NIFT 2027: deadline extended to 24 Nov 2026 (late fee 25–29 Nov).","SAT 5 Dec sitting: late registration open until 24 Nov.","Azim Premji University: Round 1 closed 20 Nov; the card now shows Round 2 (expected dates).","Closing soon: JEE Main Session 1 (22 Nov), Ashoka Round 1 (23 Nov), Christ and Hong Kong (25 Nov), ACT late (27 Nov), FLAME (29 Nov), NID DAT, LNAT-JGLS and CULEE (30 Nov)."]},
  {date:"2026-11-14",items:["ACT December sitting (11–12 Dec): regular deadline passed on 13 Nov; late-fee registration open until 27 Nov.","Ashoka Round 1: assessment confirmed for 6 Dec 2026, decisions on 3 Feb 2027 (apply by 23 Nov).","Azim Premji University Round 1: entrance test expected ~20 Dec 2026, interviews ~4–8 Jan 2027 (apply by 20 Nov).","All other dates re-checked: NIFT closes 16 Nov (late fee to 21 Nov), Christ 25 Nov, FLAME 29 Nov, NID DAT 30 Nov, JEE Main Session 1 closes 22 Nov."]},
  {date:"2026-11-07",items:["NIFT 2027: form is open now and closes 16 Nov 2026 (late fee until 21 Nov); exam 10 Jan 2027 confirmed. Earlier listing had expected dates.","CLAT 2027: deadline extended to 7 Nov 2026 (today); exam stays 6 Dec.","All other dates re-checked: AILET closes 10 Nov, IIM Bangalore BSc test 15 Nov, JEE Main Session 1 closes 22 Nov."]},
  {date:"2026-11-02",items:["Colleges & universities tab expanded: IIT Madras BS degrees (January term: apply by 29 Jan 2027), IIM Bangalore BSc (test 15 Nov), IPMAT Rohtak, other IIMs and IIFT via IPMAT Indore, NALSAR Hyderabad BBA–MBA, IISc BS (Research), DOST Telangana, Mahindra University, Plaksha, Jamia and AMU."]},
- {date:"2026-11-02",items:["Each section and tab now has its own search box: a search in Study in India no longer carries over to Study abroad or to another tab."]},
- {date:"2026-11-02", items:["New Colleges & universities tab: Ashoka (Round 1 closes 23 Nov), Christ (25 Nov), FLAME (29 Nov), Azim Premji (20 Nov), Krea, IIIT Hyderabad UGEE, Shiv Nadar, St. Stephen's, top DU colleges, St. Xavier's Mumbai and Kolkata, University of Hyderabad."]}
+ {date:"2026-11-02",items:["Each section and tab now has its own search box: a search in Study in India no longer carries over to Study abroad or to another tab."]}
 ];
 // ---- end of update log ----
 
@@ -318,12 +318,12 @@ const EXAMS = [
   cutoff:"Holistic; strong need-based scholarships.",
   note:"Round 1 closed on 24 Nov 2026 (Round 1 test 20 Dec 2026, interviews 4–8 Jan 2027). Round 2 dates are now official: apply by 2 Apr 2027, test 2 May, interviews 17–21 May. 4-year BA/B.Sc (Hons).",
   kw:"azim premji bengaluru bhopal liberal arts private university"},
- {id:"krea",name:"Krea University (Sri City, near Chennai)",full:"Krea University SIAS undergraduate admissions",cat:"College",stream:"Any",body:"Krea University",url:"https://krea.edu.in",
-  open:"2026-09-15",close:"2026-12-06",closeExp:true,exam:"2026-12-14",examLbl:"Round 2 test 14–15 Dec 2026; interviews 4–8 Jan; decision 14 Jan 2027",examExp:true,examTitle:"Test",
+ {id:"krea",name:"Krea University (Sri City, near Chennai): Round 3",full:"Krea University SIAS undergraduate admissions",cat:"College",stream:"Any",body:"Krea University",url:"https://krea.edu.in",
+  open:"2026-12-07",close:"2027-01-17",closeExp:true,exam:"2027-01-25",examLbl:"Round 3 test 25 & 27 Jan 2027; decision 19 Feb 2027",examExp:true,examTitle:"Test",
   elig:"Class 12 in any stream (passed or appearing).",
   pattern:"Krea Aptitude Test, interview and the Krea Immersive Case (an online group activity).",
   cutoff:"Holistic.",
-  note:"Round 2 closes 6 Dec 2026. Next: Round 3 apply by 17 Jan 2027 (test 25 & 27 Jan, decision 19 Feb); Round 4 by 18 Apr (decision 21 May); Round 5 by 30 May 2027 (decision 23 Jun). Dates from secondary sources citing Krea's schedule; check krea.edu.in. BA/B.Sc with interwoven arts and sciences; tuition about ₹8.75 lakh a year. Also BBA/Integrated MBA at IFMR GSB.",
+  note:"Round 2 closed on 6 Dec 2026 (test 14–15 Dec, decision 14 Jan 2027). Now showing Round 3: apply by 17 Jan 2027 (test 25 & 27 Jan, decision 19 Feb). Later: Round 4 by 18 Apr (decision 21 May); Round 5 by 30 May 2027 (decision 23 Jun). Dates from secondary sources citing Krea's schedule; check krea.edu.in. BA/B.Sc with interwoven arts and sciences; tuition about ₹8.75 lakh a year. Also BBA/Integrated MBA at IFMR GSB.",
   kw:"krea sri city chennai andhra liberal arts private university"},
  {id:"iiith",name:"IIIT Hyderabad: UGEE (B.Tech + MS by Research)",full:"IIIT Hyderabad Undergraduate Entrance Examination",cat:"College",stream:"PCM",body:"IIIT Hyderabad",url:"https://ugadmissions.iiit.ac.in/ugee/",
   open:"2027-02-10",close:"2027-03-31",closeExp:true,exam:"2027-05-01",examLbl:"~early May 2027; interviews in June",examExp:true,
@@ -381,12 +381,12 @@ const EXAMS = [
   cutoff:"Anyone who passes the qualifier gets in; no rank or seat limit.",
   note:"Online IIT degree with in-person exams (Hyderabad has centres). Three intakes a year: January (apply by 29 Jan 2027), May and September terms. Qualifier fee ₹4,000 (₹2,000 SC/ST/PwD). Also BS in Management & Data Science and in Aeronautics & Space Technology. IIT Guwahati runs a similar online BSc (Hons) in Data Science & AI.",
   kw:"iit madras iitm bs data science online degree electronic systems qualifier without jee management aeronautics iit guwahati"},
- {id:"iimb",name:"IIM Bangalore: BSc (Hons) Economics / Data Science",full:"IIM Bangalore Undergraduate Admissions Test (UG-AT)",cat:["College","Mgmt"],stream:"PCM",body:"IIM Bangalore",url:"https://ug.iimb.ac.in",
-  open:"2026-08-17",close:"2026-10-17",closeExp:false,exam:"2026-11-15",examLbl:"Test held 15 Nov 2026; results ~15 Dec; interviews 2nd–3rd week Jan 2027",examExp:false,examTitle:"Test",
-  elig:"Class 12 with Mathematics in both Class 11 and 12; at least 60% in Class 10; age 20 or under on 1 Aug 2027.",
+ {id:"iimb",name:"IIM Bangalore: BSc (Hons) Economics / Data Science (2028 intake)",full:"IIM Bangalore Undergraduate Admissions Test (UG-AT)",cat:["College","Mgmt"],stream:"PCM",body:"IIM Bangalore",url:"https://ug.iimb.ac.in",
+  open:"2027-08-16",close:"2027-10-17",closeExp:true,exam:"2027-11-14",examLbl:"UG-AT ~mid-Nov 2027 (expected)",examExp:true,examTitle:"Test",
+  elig:"Class 12 with Mathematics in both Class 11 and 12; at least 60% in Class 10; age 20 or under on 1 Aug 2028 (check the 2028 brochure).",
   pattern:"Computer-based test, 135 min, 60 MCQs: Quant & Data Interpretation (30), Logical Reasoning (15), Verbal & Reading (15); then interview. Final score: test 40, interview 40, Class 10 marks 20.",
-  cutoff:"2026 shortlist minimum (General): 80 percentile in Quant & DI and 114 aggregate; actual interview calls were higher.",
-  note:"4-year residential programmes, 80 seats (40 each), about ₹8.5 lakh a year. Test held 15 Nov 2026; final answer key out 25 Nov; results ~15 Dec 2026 (tentative), interviews 2nd–3rd week of Jan, offers ~3rd week of Feb 2027. Next applications ~Aug 2027.",
+  cutoff:"2027 first-shortlist minimum (General): 75 percentile in Quant & DI, 50 in Logical Reasoning and Verbal, 80 percentile aggregate (IIMB may lower these). 2026: 80 percentile in Quant & DI and 114 aggregate.",
+  note:"4-year residential programmes, 80 seats (40 each), about ₹8.5 lakh a year. The 2027 cycle's test was held 15 Nov 2026 and scorecards are out (3 Dec); interviews 2nd–3rd week of Jan and offers ~3rd week of Feb 2027 for those already shortlisted. Now showing the next cycle (start Aug 2028): applications expected ~mid-Aug to mid-Oct 2027, test ~mid-Nov 2027.",
   kw:"iim bangalore iimb ug bsc economics data science ugat management"},
  {id:"ipmrohtak",name:"IPMAT Rohtak 2027 (IIM Rohtak IPM)",full:"IIM Rohtak IPM Aptitude Test",cat:["Mgmt","College"],stream:"Any",body:"IIM Rohtak",url:"https://www.iimrohtak.ac.in",
   open:"2027-02-06",close:"2027-04-06",closeExp:true,exam:"2027-05-09",examLbl:"~2nd week of May 2027",examExp:true,
@@ -528,12 +528,12 @@ const EXAMS = [
   cutoff:"About 25/42 was considered good for admission and scholarships in 2026.",
   note:"30 Nov 2026 is the early-admission deadline (at least half the seats are filled then); final deadline 28 Feb 2027. JGLS does not accept CLAT for its 5-year LLB. The same LNAT score also counts for UK law schools such as Oxford, Cambridge, LSE and UCL.",
   kw:"law llb jindal jgls lnat sonipat"},
- {id:"culee",name:"Christ University Law (CULEE 2027)",full:"Christ University Law Entrance Exam",cat:"Law",stream:"Any",body:"Christ University",url:"https://christuniversity.in",
-  open:"2026-10-30",close:"2026-11-25",closeExp:false,exam:"2026-12-05",examLbl:"Session 1: 5 Dec 2026, 7 pm (online); skill assessment and interview 11–13 Dec",examExp:false,
+ {id:"culee",name:"Christ University Law (CULEE 2027): Session 2",full:"Christ University Law Entrance Exam",cat:"Law",stream:"Any",body:"Christ University",url:"https://christuniversity.in",
+  open:"2026-12-07",close:"2027-03-30",closeExp:true,exam:"2027-04-06",examLbl:"Session 2 test ~6 Apr 2027; assessment and interview ~mid-Apr (expected)",examExp:true,
   elig:"Class 12 in any stream (see Christ University's page for minimum marks).",
   pattern:"Computer-based, 120 MCQs (+1 / −0.25): English, general knowledge, legal and logical reasoning, basic data interpretation; then micro-presentation and interview.",
   cutoff:"Merit from test + presentation + interview.",
-  note:"BA LLB and BBA LLB at Christ campuses (Bengaluru, Pune, Delhi NCR). Session 1 applications closed 25 Nov; final selection list 21 Dec 2026. Later sessions (Apr–May 2027) not yet confirmed. 2026 fee was ₹8,000.",
+  note:"BA LLB and BBA LLB at Christ campuses (Bengaluru, Pune, Delhi NCR). Session 1 is over (test 5 Dec, interviews 11–13 Dec, final list 21 Dec 2026). Now showing Session 2: dates are expected, following Christ University's general Session 2 (apply by ~30 Mar, test ~6 Apr 2027); Session 3 usually closes early May. Confirm on christuniversity.in. 2026 fee was ₹8,000.",
   kw:"law llb christ bangalore"},
  {id:"nmimslat",name:"NMIMS LAT 2027 (Law)",full:"NMIMS Law Aptitude Test",cat:"Law",stream:"Any",body:"SVKM's NMIMS",url:"https://npat.nmims.edu",
   open:"2026-11-30",close:"2027-02-15",closeExp:false,exam:"2027-03-06",examLbl:"Phase 1 Mar 2027; Phase 2 Apr–May 2027",examExp:true,
@@ -722,7 +722,7 @@ const EXAMS = [
   elig:"Class 12 with 45% (40% SC/ST); any stream.",
   pattern:"2 hours, comprehension-based: English, current affairs, legal reasoning, logical reasoning, quantitative.",
   cutoff:"Rank-based admission to National Law Universities.",
-  note:"Deadline was extended to 7 Nov 2026 (11:59 pm); application correction and test-city window until 10 Nov. Exam 6 Dec, 2–4 pm, offline. After this, plan for CLAT 2028 (registration Aug–Oct 2027).",
+  note:"Deadline was extended to 7 Nov 2026 (11:59 pm); application correction and test-city window until 10 Nov. Exam held 6 Dec; provisional answer key out 9 Dec (objections closed 11 Dec); final key and result expected ~mid-Dec 2026. After this, plan for CLAT 2028 (registration Aug–Oct 2027).",
   kw:"law nlu"},
  {id:"nda1",name:"NDA & NA (I) 2027",full:"National Defence Academy & Naval Academy Exam",cat:"Defence",stream:"PCM",aud:["m","b","c","h"],tagLbl:"Any stream for Army",body:"UPSC",url:"https://upsconline.nic.in",
   open:"2026-12-02",close:"2026-12-22",closeExp:false,exam:"2027-04-11",examLbl:"11 Apr 2027",examExp:false,
