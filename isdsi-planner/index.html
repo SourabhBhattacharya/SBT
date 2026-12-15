@@ -482,6 +482,7 @@ const TRACKS = [
 ];
 // g: key | org | panel | ws | is   (used for the Speakers filter)
 const SPEAKERS = [
+  {id:"rambabu", g:"key", name:"Dr Rambabu", role:"Chief Guest · Inaugural Session, 26 Dec", org:""},
   {id:"anshu-gupta", g:"key", name:"Mr Anshu Gupta", role:"Chief Guest", org:"Founder, Goonj & Gram Swabhimaan", bio:"Ramon Magsaysay Awardee."},
   {id:"bharat-bhasker", g:"key", name:"Prof Bharat Bhasker", role:"Keynote Speaker", org:"Director, IIM Ahmedabad"},
   {id:"bhimaraya-metri", g:"key", name:"Prof Bhimaraya Metri", role:"Speaker", org:"Director, IIM Nagpur"},
@@ -630,7 +631,7 @@ PAPER_TRACKS.forEach(x=>{ const dc=x.d===D0, code=dc?"DC":"PP";
 
 // Day 0 — 26 Dec
 add(D0,"08:00","09:00","break","Registration & Networking Breakfast");
-add(D0,"09:00","10:30","plenary","Inaugural Session: Lamp Lighting",{track:"PL"});
+add(D0,"09:00","10:30","plenary","Inaugural Session: Lamp Lighting",{track:"PL", chief:["rambabu"], speakers:["rambabu","sourabh-b","debarun-c"], desc:"Chief Guest: Dr Rambabu. With Prof Sourabh Bhattacharya, Dean (Academics), IMT Hyderabad, and Prof Debarun Chakraborty, IIM Nagpur."});
 add(D0,"10:30","11:00","plenary","Investor Welcome & Keynote Address — ISDSI Investment Summit",{track:"IS", room:"Auditorium", keynote:["murali-b"], speakers:["murali-b",...INVESTORS], desc:"Keynote speaker: Mr Murali Bukkapatnam, Founder & CEO, Volksy Technologies & EHAM; Chairman, TiE Global Board of Trustees (2025–26). Hosted by IMT Hyderabad with the Wadhwani Foundation as knowledge partner."});
 add(D0,"11:00","13:30","panel","Speed Dating / Elevator Pitch — ISDSI Global Investment Summit 2026",{track:"IS", speakers:INVESTORS, desc:"Shortlisted start-ups pitch directly to investors in short elevator-pitch rounds."});
 add(D0,"13:30","14:30","break","Networking Lunch");
@@ -1319,7 +1320,7 @@ function sessionSheet(id){
     ${menuFor(s)?menuHtml(menuFor(s)):""}
     ${s.num?`<div class="card"><div class="kv">${ICON.list}<div>Track ${esc(String(s.num))}${effChair(s)?`<br><span class="muted small">Track chair</span><br><b>${esc(effChair(s))}</b>`:`<br><span class="muted small">Track chair to be announced</span>`}</div></div></div>`:""}
     ${s.papers?.length?`<h3>Papers (${s.papers.length})</h3><div class="small muted" style="margin:-4px 2px 8px">☆ Star a single paper to add just that presentation to My Plan.</div>${s.papers.map(p=>`<div class="paper"><div class="ptop">${pstar(s,p)}<span class="ptime">${esc(p.start)}–${esc(p.end)}</span><span class="pid">Paper ${esc(p.id)}</span><span class="pmode ${/online/i.test(p.mode)?"on":"ip"}">${/online/i.test(p.mode)?"Online":"In person"}</span></div><div class="ptitle">${esc(p.title)}</div><div class="pauth">${esc(p.authors)}</div></div>`).join("")}`:""}
-    ${spkBlock(s.keynote, "Keynote Speaker")}${spkBlock(s.moderators, "Moderator")}${spkBlock((s.speakers||[]).filter(id=>!(s.keynote||[]).includes(id)), s.moderators?.length?"Panelists":s.type==="workshop"?"Resource persons":(s.track==="IS"&&s.type!=="paper")?"Investors":"Speakers")}
+    ${spkBlock(s.chief, "Chief Guest")}${spkBlock(s.keynote, "Keynote Speaker")}${spkBlock(s.moderators, "Moderator")}${spkBlock((s.speakers||[]).filter(id=>!(s.keynote||[]).includes(id)&&!(s.chief||[]).includes(id)), s.moderators?.length?"Panelists":s.type==="workshop"?"Resource persons":(s.track==="IS"&&s.type!=="paper")?"Investors":"Speakers")}
     ${clash.length?`<div class="clash" style="margin:10px 2px">⚠ Overlaps with ${esc(clash.map(c=>c.title).join("; "))} in your plan</div>`:""}
     ${s.type!=="break"?`<button class="btn block ${S.starred.has(s.id)?"alt":"accent"}" data-star="${s.id}" style="margin-top:12px">${S.starred.has(s.id)?"★ In my plan — remove":"☆ Add to my plan"}</button>`:""}
     ${S.isAdmin && s.type!=="break" ? adminSessEditor(s) : ""}`;
