@@ -320,7 +320,7 @@ h3{font-size:15px;margin:20px 0 10px;font-weight:700;color:var(--muted);text-tra
       <span class="badge hidden" id="bellBadge">0</span>
     </button>
   </header>
-  <div class="draftbar hidden" id="draftBar">Rooms for the inaugural sessions will be announced soon — watch Notifications. Find your paper in Tracks or by search in Agenda.</div>
+  <div class="draftbar hidden" id="draftBar">Find your paper in Tracks or by search in Agenda. Watch Notifications for any changes.</div>
   <div id="urgentBar"></div>
 
   <main>
@@ -634,12 +634,12 @@ PAPER_TRACKS.forEach(x=>{ const dc=x.d===D0, code=dc?"DC":"PP";
 
 // Day 0 — 26 Dec
 add(D0,"08:00","09:00","break","Registration & Networking Breakfast");
-add(D0,"09:00","10:30","plenary","Inaugural Session: Lamp Lighting",{track:"PL", chief:["rambabu"], speakers:["rambabu","sourabh-b","debarun-c"], desc:"Chief Guest: Dr Paravastu Rambabu. With Prof Sourabh Bhattacharya, Dean (Academics), IMT Hyderabad, and Prof Debarun Chakraborty, IIM Nagpur."});
+add(D0,"09:00","10:30","plenary","Inaugural Session: Lamp Lighting",{room:"Auditorium", track:"PL", chief:["rambabu"], speakers:["rambabu","sourabh-b","debarun-c"], desc:"Chief Guest: Dr Paravastu Rambabu. With Prof Sourabh Bhattacharya, Dean (Academics), IMT Hyderabad, and Prof Debarun Chakraborty, IIM Nagpur."});
 add(D0,"10:30","11:00","plenary","Investor Welcome & Keynote Address — ISDSI Investment Summit",{track:"IS", room:"Auditorium", keynote:["murali-b"], speakers:["murali-b",...INVESTORS], desc:"Keynote speaker: Mr Murali Bukkapatnam, Founder & CEO, Volksy Technologies & EHAM; Chairman, TiE Global Board of Trustees (2025–26). Hosted by IMT Hyderabad with the Wadhwani Foundation as knowledge partner."});
-add(D0,"11:00","13:30","panel","Speed Dating / Elevator Pitch — ISDSI Global Investment Summit 2026",{track:"IS", speakers:INVESTORS, desc:"Shortlisted start-ups pitch directly to investors in short elevator-pitch rounds."});
+add(D0,"11:00","13:30","panel","Speed Dating / Elevator Pitch — ISDSI Global Investment Summit 2026",{room:"Auditorium", track:"IS", speakers:INVESTORS, desc:"Shortlisted start-ups pitch directly to investors in short elevator-pitch rounds."});
 add(D0,"13:30","14:30","break","Networking Lunch");
 const IS_DESC="IMT Hyderabad–ISDSI Global Investment Summit 2026 — parallel summit track.";
-for(let i=1;i<=10;i++) add(D0,"14:30","16:00","paper",`Investment Summit — IS Track ${i}`,{id:`IS-26-T${i}`, track:"IS", series:"IS", tileName:`IS Track ${i}`, color:TRACK_COLORS[(i-1)%TRACK_COLORS.length], desc:IS_DESC});
+for(let i=1;i<=10;i++) add(D0,"14:30","16:00","paper",`Investment Summit — IS Track ${i}`,{room:"Lecture Theatres", id:`IS-26-T${i}`, track:"IS", series:"IS", tileName:`IS Track ${i}`, color:TRACK_COLORS[(i-1)%TRACK_COLORS.length], desc:IS_DESC});
 
 add(D0,"14:30","16:30","workshop","Workshop 1: Aligning Research with Case-based Teaching",{room:"Auditorium", track:"WS", speakers:["debjit-roy"], desc:"Runs in parallel with Workshop 2."});
 add(D0,"14:30","16:30","workshop","Workshop 2: Designing Field Experiments",{room:"Seminar Hall", track:"WS", speakers:["vijaya-sunder"], desc:"Runs in parallel with Workshop 1."});
@@ -649,20 +649,20 @@ add(D0,"20:00","22:00","social","Networking Dinner");
 
 // Day 1 — 27 Dec
 add(D1,"08:00","09:00","break","Registration & Networking Breakfast");
-add(D1,"09:00","10:30","plenary","Inaugural Session — Chief Guest & Keynote Address",{track:"PL", speakers:["anshu-gupta","bharat-bhasker"], desc:"Chief Guest: Mr Anshu Gupta, Founder, Goonj & Gram Swabhimaan (Ramon Magsaysay Awardee). Keynote address: Prof Bharat Bhasker, Director, IIM Ahmedabad."});
-for(let i=1;i<=5;i++) add(D1,"10:30","13:30","paper",`Investment Summit — IS Track ${i}`,{id:`IS-27-T${i}`, track:"IS", series:"IS", tileName:`IS Track ${i}`, color:TRACK_COLORS[(i-1)%TRACK_COLORS.length], desc:IS_DESC});
+add(D1,"09:00","10:30","plenary","Inaugural Session — Chief Guest & Keynote Address",{room:"Auditorium", track:"PL", speakers:["anshu-gupta","bharat-bhasker"], desc:"Chief Guest: Mr Anshu Gupta, Founder, Goonj & Gram Swabhimaan (Ramon Magsaysay Awardee). Keynote address: Prof Bharat Bhasker, Director, IIM Ahmedabad."});
+for(let i=1;i<=5;i++) add(D1,"10:30","13:30","paper",`Investment Summit — IS Track ${i}`,{room:"Lecture Theatres", id:`IS-27-T${i}`, track:"IS", series:"IS", tileName:`IS Track ${i}`, color:TRACK_COLORS[(i-1)%TRACK_COLORS.length], desc:IS_DESC});
 add(D1,"10:45","12:00","panel","Panel Discussion 1: Director's Panel",{room:"Auditorium", track:"PL", moderators:["amit-agnihotri"], speakers:["alok-rai","mahadeo-jaiswal","atish-c","madhu-v","arun-elias","dp-goyal"], desc:"Leadership Dialogues."});
 add(D1,"12:00","12:15","break","Tea Break");
 add(D1,"12:15","13:30","workshop","Workshop 4: Gamification",{room:"Seminar Hall", track:"WS", speakers:["rik-paul"]});
 add(D1,"13:30","14:00","break","Networking Lunch");
-add(D1,"14:00","14:30","plenary","Spotlight Session (Main Sponsors)",{track:"PL"});
+add(D1,"14:00","14:30","plenary","Spotlight Session (Main Sponsors)",{room:"Auditorium", track:"PL"});
 add(D1,"14:30","16:00","panel","CEO Panel",{room:"Auditorium", track:"PL", moderators:["chandan-chowdhury"], speakers:["anirban-bhattacharyya","rajesh-khosla","sandeep-hardikar","sandip-gupta","shailaja-donempudi"], desc:"Leadership Dialogues."});
 add(D1,"16:00","16:15","break","Tea Break");
 add(D1,"16:15","17:30","panel","Start-up Panel",{room:"Auditorium", track:"IS", moderators:["ahmad-faraz-khan"], speakers:["bhavani-suresh","sathya-mokkapati","satyanarayana-vaddi","vishala-reddy","kiran-vangaveti"], desc:"Part of the ISDSI Global Investment Summit 2026."});
 add(D1,"16:30","19:30","workshop","Workshop 5: Meta Analysis",{room:"Seminar Hall", track:"WS", speakers:["alok-raj"]});
 add(D1,"17:30","19:30","workshop","Workshop 6: Case Teaching",{room:"LT 3", track:"WS", speakers:["rituparna-basu","surajit-gd"]});
-add(D1,"17:30","18:00","meeting","General Body Meeting of ISDSI-Global",{track:"PL"});
-add(D1,"18:00","18:30","meeting","Board Meeting of ISDSI-Global",{track:"PL"});
+add(D1,"17:30","18:00","meeting","General Body Meeting of ISDSI-Global",{room:"ISDSI Secretariat Room", track:"PL"});
+add(D1,"18:00","18:30","meeting","Board Meeting of ISDSI-Global",{room:"ISDSI Secretariat Room", track:"PL"});
 add(D1,"19:30","22:00","social","Gala Dinner");
 
 // Day 2 — 28 Dec
@@ -679,12 +679,12 @@ add(D2,"19:30","22:00","social","Director's Welcome Dinner");
 
 // Day 3 — 29 Dec
 add(D3,"08:00","09:00","break","Networking Breakfast");
-add(D3,"09:00","09:15","keynote","Keynote Speech",{track:"PL", desc:"Speaker to be announced."});
+add(D3,"09:00","09:15","keynote","Keynote Speech",{room:"Auditorium", track:"PL", desc:"Speaker to be announced."});
 add(D3,"09:15","10:30","panel","Panel Discussion: Indian Knowledge Systems",{room:"Auditorium", track:"PL", moderators:["pawan-singh"], speakers:["sushanta-mishra","ajay-kumar-jain"]});
 add(D3,"10:30","11:00","break","Tea Break");
 add(D3,"11:00","12:30","panel","Panel Discussion: Women Entrepreneurship",{room:"Auditorium", track:"PL", moderators:["soni-agarwal"], speakers:["anita-manda","aparna-g","shruti-rawal","sundari-p","sudha-rani","vinita-passary","vijaya-a"], desc:"Inclusive Growth."});
-add(D3,"12:30","13:30","plenary","Valedictory Programme & Prize Distribution",{track:"PL", chief:["jayesh-ranjan"], speakers:["jayesh-ranjan","sriharsha-reddy","ravi-jain","dp-goyal"], desc:"Chief Guest: Mr Jayesh Ranjan, IAS, Former Special Chief Secretary, IT, Electronics & Communications and Industries & Commerce, Government of Telangana. With Prof Sriharsha Reddy, Director, IMT Hyderabad; Prof Ravi Kumar Jain, Director, IILM University, Gurugram; and Prof D P Goyal, Director & Dean, LM Thapar School of Management, Chandigarh."});
-add(D3,"13:30","13:45","plenary","Vote of Thanks",{track:"PL"});
+add(D3,"12:30","13:30","plenary","Valedictory Programme & Prize Distribution",{room:"Auditorium", track:"PL", chief:["jayesh-ranjan"], speakers:["jayesh-ranjan","sriharsha-reddy","ravi-jain","dp-goyal"], desc:"Chief Guest: Mr Jayesh Ranjan, IAS, Former Special Chief Secretary, IT, Electronics & Communications and Industries & Commerce, Government of Telangana. With Prof Sriharsha Reddy, Director, IMT Hyderabad; Prof Ravi Kumar Jain, Director, IILM University, Gurugram; and Prof D P Goyal, Director & Dean, LM Thapar School of Management, Chandigarh."});
+add(D3,"13:30","13:45","plenary","Vote of Thanks",{room:"Auditorium", track:"PL"});
 add(D3,"13:45","14:45","break","Lunch");
 /* ===================== END OF PROGRAMME DATA ===================== */
 
