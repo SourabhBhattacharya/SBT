@@ -276,8 +276,14 @@ footer{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:
 // ---- Weekly update log: the Saturday check adds a new entry at the TOP and sets LAST_CHECKED ----
 // ADMISSION_YEAR = the year students in this list will start college. The weekly update moves it forward each year.
 const ADMISSION_YEAR = 2027;
-const LAST_CHECKED = "2026-12-12";
+const LAST_CHECKED = "2026-12-19";
 const UPDATES = [
+ {date:"2026-12-19",items:[
+  "CLAT 2027 result declared 18 Dec; counselling registration open until 28 Dec (10 pm), first allotment list 7 Jan 2027. The card now shows CLAT 2028 (expected: registration Aug–Oct 2027, exam early Dec 2027).",
+  "AILET 2027 result declared 17 Dec (final answer key out; counselling notice to follow). The card now shows AILET 2028 (expected: test mid-Dec 2027).",
+  "Still not announced: NEET UG, CUET UG, BITSAT, Symbiosis SET and NCHM JEE 2027 registration (expected dates kept). JEE Main Session 1 exam-city slip expected ~30 Dec.",
+  "Closing soon: SLAT Test 2 (26 Dec), NID DAT prelims (20 Dec), Plaksha Round 1 (20 Dec), NDA I (22 Dec), SEED (25 Dec), SNUSAT Phase 1 (31 Dec), Harvard/Princeton/Columbia/Dartmouth and Common App regular deadlines (1 Jan), FLAME Cycle I (3 Jan)."
+ ]},
  {date:"2026-12-12",items:["Rolled to the next round: Krea now shows Round 3 (apply by 17 Jan 2027, test 25 & 27 Jan), Christ Law CULEE shows Session 2 (expected: apply by ~30 Mar, test ~6 Apr 2027).","IIM Bangalore BSc: 2027 scorecards are out (3 Dec; interviews in Jan for shortlisted students). The card now shows the next cycle (applications ~Aug–Oct 2027) with the 2027 shortlist cutoffs.","CLAT 2027: provisional answer key released 9 Dec; result expected around mid-December.","Still not announced: NEET UG, CUET UG, BITSAT and Symbiosis SET 2027 registration dates (expected dates kept). JEE Main Session 1 exam-city slip expected ~30 Dec.","Closing soon: AILET exam (13 Dec), Plaksha Round 1 (20 Dec), NDA I (22 Dec), SEED (25 Dec), SNUSAT Phase 1 (31 Dec), FLAME Cycle I (3 Jan). NUS applications open 16 Dec."]},
  {date:"2026-12-05",items:["Rolled to the next round: SAT now shows the 6 Mar 2027 sitting (late registration by 23 Feb), ACT the 12–13 Feb 2027 sitting (late deadline 29 Jan), FLAME Online Cycle I (apply by 3 Jan 2027), Christ Session 2 (expected: apply by ~30 Mar 2027).","Now official: Azim Premji Round 2 (apply by 2 Apr 2027, test 2 May), NALSAR BBA–MBA (apply by 31 May, NMET UG 20 Jun 2027), SRMJEEE Phase 1 17–18 Apr 2027, NUS window 16 Dec 2026 – 17 Feb 2027, NTU closes 19 Mar 2027.","NMIMS NPAT and LAT 2027: registration opened 30 Nov; Phase 1 closes 15 Feb 2027. NPAT has a new pattern (120 questions, no negative marking).","NDA I 2027 notified (394 vacancies; apply by 22 Dec). NID DAT deadline was extended to 1 Dec. Hong Kong: HKUST takes rolling applications until 30 Jun 2027, HKU until 25 Aug.","Closing soon: Krea Round 2 (6 Dec), NDA I (22 Dec), SEED (25 Dec), SNUSAT Phase 1 (31 Dec), FLAME Cycle I (3 Jan)."]},
  {date:"2026-11-28",items:["Ashoka: Round 1 closed 23 Nov; the card now shows Round 2 (apply by 20 Jan 2027, assessment 31 Jan, decision 14 Apr; official).","Plaksha B.Tech: official 2027 rounds out; Round 1 closes 20 Dec 2026 (was estimated 15 Dec), then 15 Feb, 24 Mar, 2 May, 6 Jun.","FLAME: Early Decision still closes 29 Nov (FEAT 4–6 Dec); next cycle closes 3 Jan 2027.","JEE Main Session 1: correction window open until 29 Nov.","Closing soon: FLAME and NIFT late fee (29 Nov), NID DAT, LNAT-JGLS and CULEE (30 Nov), SLAT (4 Dec), Krea Round 2 (~6 Dec). NDA I 2027 forms open 2 Dec."]},
@@ -285,7 +291,6 @@ const UPDATES = [
  {date:"2026-11-14",items:["ACT December sitting (11–12 Dec): regular deadline passed on 13 Nov; late-fee registration open until 27 Nov.","Ashoka Round 1: assessment confirmed for 6 Dec 2026, decisions on 3 Feb 2027 (apply by 23 Nov).","Azim Premji University Round 1: entrance test expected ~20 Dec 2026, interviews ~4–8 Jan 2027 (apply by 20 Nov).","All other dates re-checked: NIFT closes 16 Nov (late fee to 21 Nov), Christ 25 Nov, FLAME 29 Nov, NID DAT 30 Nov, JEE Main Session 1 closes 22 Nov."]},
  {date:"2026-11-07",items:["NIFT 2027: form is open now and closes 16 Nov 2026 (late fee until 21 Nov); exam 10 Jan 2027 confirmed. Earlier listing had expected dates.","CLAT 2027: deadline extended to 7 Nov 2026 (today); exam stays 6 Dec.","All other dates re-checked: AILET closes 10 Nov, IIM Bangalore BSc test 15 Nov, JEE Main Session 1 closes 22 Nov."]},
  {date:"2026-11-02",items:["Colleges & universities tab expanded: IIT Madras BS degrees (January term: apply by 29 Jan 2027), IIM Bangalore BSc (test 15 Nov), IPMAT Rohtak, other IIMs and IIFT via IPMAT Indore, NALSAR Hyderabad BBA–MBA, IISc BS (Research), DOST Telangana, Mahindra University, Plaksha, Jamia and AMU."]},
- {date:"2026-11-02",items:["Each section and tab now has its own search box: a search in Study in India no longer carries over to Study abroad or to another tab."]}
 ];
 // ---- end of update log ----
 
@@ -633,12 +638,12 @@ const EXAMS = [
   cutoff:"Minimum Class 12 percentage per course (often published as a CBSE/ISC equivalent).",
   note:"Apply 4–6 months before the intake. Students finishing Class 12 in March 2027 usually target July 2027 or February 2028.",
   kw:"australia melbourne sydney unsw anu monash abroad international"},
- {id:"ailet",name:"AILET 2027",full:"All India Law Entrance Test",cat:"Law",stream:"Any",body:"NLU Delhi",url:"https://nationallawuniversitydelhi.in",
-  open:"2026-08-07",close:"2026-11-10",closeExp:false,exam:"2026-12-13",examLbl:"13 Dec 2026, 2–4 pm",examExp:false,
+ {id:"ailet",name:"AILET 2028",full:"All India Law Entrance Test",cat:"Law",stream:"Any",body:"NLU Delhi",url:"https://nationallawuniversitydelhi.in",
+  open:"2027-08-07",close:"2027-11-10",closeExp:true,exam:"2027-12-12",examLbl:"~2nd Sunday of Dec 2027 (expected)",examExp:true,
   elig:"Class 12 in any stream with 45% (relaxation for reserved categories); appearing students can apply.",
   pattern:"Pen and paper, 2 hours, 150 MCQs (1 mark each): English, current affairs & GK, logical reasoning.",
-  cutoff:"Rank-based; only for NLU Delhi's BA LLB (Hons), which CLAT does not cover.",
-  note:"Fee ₹3,000 (₹1,000 SC/ST). Registration closes 10 Nov 2026.",
+  cutoff:"Rank-based; only for NLU Delhi's BA LLB (Hons), which CLAT does not cover. AILET 2027: result out 17 Dec 2026 (24,006 sat the BA LLB paper); merit list and counselling to follow.",
+  note:"Dates shown are expected for AILET 2028 (registration ~Aug–Nov 2027, test ~mid-Dec 2027) until NLU Delhi announces them. Fee was ₹3,000 (₹1,000 SC/ST) last cycle.",
   kw:"law llb nlu delhi"},
  {id:"nid",name:"NID DAT 2027 (B.Des)",full:"NID Design Aptitude Test",cat:"Design",stream:"Any",body:"National Institute of Design",url:"https://admissions.nid.edu",
   open:"2026-09-10",close:"2026-12-01",closeExp:false,exam:"2026-12-20",examLbl:"Prelims 20 Dec 2026; Mains Apr–May 2027",examExp:false,
@@ -717,12 +722,12 @@ const EXAMS = [
   cutoff:"Qualifying percentile for JEE Advanced (2026): General 93.41, OBC-NCL 80.92, EWS ~81–82, SC ~63–64, ST ~50–52.",
   note:"Correction window 27–29 Nov (until 11:50 pm); exam-city slip expected ~30 Dec; admit card ~13 Jan 2027. Scores are used for NITs, IIITs, Navy B.Tech and Army TES.",
   kw:"nit iiit josaa engineering btech"},
- {id:"clat",name:"CLAT 2027",full:"Common Law Admission Test",cat:"Law",stream:"Any",body:"Consortium of NLUs",url:"https://consortiumofnlus.ac.in",
-  open:"2026-08-03",close:"2026-11-07",closeExp:false,exam:"2026-12-06",examLbl:"6 Dec 2026",examExp:false,
+ {id:"clat",name:"CLAT 2028",full:"Common Law Admission Test",cat:"Law",stream:"Any",body:"Consortium of NLUs",url:"https://consortiumofnlus.ac.in",
+  open:"2027-08-02",close:"2027-10-31",closeExp:true,exam:"2027-12-05",examLbl:"~first Sunday of Dec 2027 (expected)",examExp:true,
   elig:"Class 12 with 45% (40% SC/ST); any stream.",
   pattern:"2 hours, comprehension-based: English, current affairs, legal reasoning, logical reasoning, quantitative.",
-  cutoff:"Rank-based admission to National Law Universities.",
-  note:"Deadline was extended to 7 Nov 2026 (11:59 pm); application correction and test-city window until 10 Nov. Exam held 6 Dec; provisional answer key out 9 Dec (objections closed 11 Dec); final key and result expected ~mid-Dec 2026. After this, plan for CLAT 2028 (registration Aug–Oct 2027).",
+  cutoff:"Rank-based admission to National Law Universities. CLAT 2027: result out 18 Dec 2026; NLU closing ranks come with the counselling allotment lists (7 Jan, 22 Jan, 5 Feb 2027).",
+  note:"Dates shown are expected for CLAT 2028 (registration ~Aug–Oct 2027, exam ~early Dec 2027) until the Consortium announces them. CLAT 2027 takers: counselling registration closes 28 Dec 2026, 10 pm (fee ₹30,000; ₹20,000 reserved categories; at least 15 NLU preferences).",
   kw:"law nlu"},
  {id:"nda1",name:"NDA & NA (I) 2027",full:"National Defence Academy & Naval Academy Exam",cat:"Defence",stream:"PCM",aud:["m","b","c","h"],tagLbl:"Any stream for Army",body:"UPSC",url:"https://upsconline.nic.in",
   open:"2026-12-02",close:"2026-12-22",closeExp:false,exam:"2027-04-11",examLbl:"11 Apr 2027",examExp:false,
