@@ -635,10 +635,10 @@ add(D0,"10:45","11:15","plenary","Investor Welcome & Interaction — ISDSI Inves
 add(D0,"11:15","13:30","panel","Speed Dating / Elevator Pitch — ISDSI Global Investment Summit 2026",{room:"Auditorium", track:"IS", speakers:INVESTORS, desc:"Shortlisted start-ups pitch directly to investors in short elevator-pitch rounds."});
 add(D0,"13:00","14:30","break","Networking Lunch");
 const IS_DESC="IMT Hyderabad–ISDSI Global Investment Summit 2026 — parallel summit track.";
-for(let i=1;i<=10;i++) add(D0,"14:30","16:00","paper",`Investment Summit — IS Track ${i}`,{room:"Lecture Theatres", id:`IS-26-T${i}`, track:"IS", series:"IS", tileName:`IS Track ${i}`, color:TRACK_COLORS[(i-1)%TRACK_COLORS.length], desc:IS_DESC});
+for(let i=1;i<=6;i++) add(D0,"14:00","20:00","paper",`Investment Summit — IS Track ${i}`,{room:"Lecture Theatres", id:`IS-26-T${i}`, track:"IS", series:"IS", tileName:`IS Track ${i}`, color:TRACK_COLORS[(i-1)%TRACK_COLORS.length], desc:IS_DESC});
 
-add(D0,"14:30","16:30","workshop","Workshop 1: Aligning Research with Case-based Teaching",{room:"Auditorium", track:"WS", speakers:["debjit-roy"], desc:"Runs in parallel with Workshop 2."});
-add(D0,"14:30","16:30","workshop","Workshop 2: Designing Field Experiments",{room:"Seminar Hall", track:"WS", speakers:["vijaya-sunder"], desc:"Runs in parallel with Workshop 1."});
+add(D0,"14:30","16:30","workshop","Workshop 1: Aligning Research with Case-based Teaching",{room:"Auditorium", track:"WS", speakers:["debjit-roy"], desc:"Workshop 2 starts at 3:30 PM in the Seminar Hall."});
+add(D0,"15:30","17:30","workshop","Workshop 2: Designing Field Experiments",{room:"Seminar Hall", track:"WS", speakers:["vijaya-sunder"], desc:"Overlaps with Workshop 1 until 4:30 PM."});
 add(D0,"16:30","16:45","break","Tea Break");
 add(D0,"16:45","19:45","workshop","Workshop 3: Qualitative Research — Ethics and Reflexivity Driven Contributions",{room:"Auditorium", track:"WS", speakers:["israr-qureshi"]});
 add(D0,"20:00","22:00","social","Networking Dinner");
@@ -651,7 +651,7 @@ add(D1,"11:15","12:45","panel","Panel Discussion 1: Director's Panel",{room:"Aud
 add(D1,"11:00","11:15","break","Tea Break");
 add(D1,"11:15","12:45","workshop","Workshop 4: Gamification",{room:"Seminar Hall", track:"WS", speakers:["rik-paul"]});
 add(D1,"13:00","14:00","break","Networking Lunch");
-add(D1,"14:15","14:30","plenary","Spotlight Session (Main Sponsors)",{room:"Auditorium", track:"PL"});
+add(D1,"14:00","14:30","plenary","Spotlight Session (Main Sponsors)",{room:"Auditorium", track:"PL"});
 add(D1,"14:30","16:00","panel","CEO Panel",{room:"Auditorium", track:"PL", moderators:["chandan-chowdhury"], speakers:["anirban-bhattacharyya","rajesh-khosla","sandeep-hardikar","shailaja-donempudi"], desc:"Leadership Dialogues."});
 add(D1,"16:00","16:15","break","Tea Break");
 add(D1,"16:15","17:30","panel","Start-up Panel",{room:"Auditorium", track:"IS", moderators:["ahmad-faraz-khan"], speakers:["bhavani-suresh","sathya-mokkapati","satyanarayana-vaddi","vishala-reddy","kiran-vangaveti"], desc:"Part of the ISDSI Global Investment Summit 2026."});
@@ -772,13 +772,15 @@ function overlaps(a,b){ return a.day===b.day && a.start<b.end && b.start<a.end; 
 function effChair(s){ const u=S.updates[s.id]; return (u && u.chair) ? u.chair : (s.chair||""); }
 const pkey=(s,p)=>`${s.id}|${p.id}`;
 function paperByKey(k){ const [sid,pid]=String(k).split("|"); const s=sessById[sid]; const p=s&&s.papers&&s.papers.find(x=>x.id===pid); return p?{s,p}:null; }
-/* Session IDs changed with the programme of 23 Dec: move starred items once. */
-const ID_REMAP_V="2026-12-23", ID_REMAP={"26-0900-51":"26-0930-51","26-1030-52":"26-1045-53","26-1100-53":"26-1115-54","26-1330-54":"26-1300-55","26-1430-65":"26-1430-66","26-1430-66":"26-1430-67","26-1630-67":"26-1030-52","26-1645-68":"26-1645-69","26-2000-69":"26-2000-70","27-0800-70":"27-0800-71","27-0900-71":"27-0930-72","27-1045-77":"27-1115-78","27-1200-78":"27-1100-79","27-1215-79":"27-1115-80","27-1330-80":"27-1300-81","27-1400-81":"27-1415-82","27-1430-82":"27-1430-83","27-1600-83":"27-1600-84","27-1615-84":"27-1615-85","27-1630-85":"27-1630-86","27-1730-86":"27-1730-87","27-1730-87":"27-1730-88","27-1800-88":"27-1800-89","27-1930-89":"27-1930-90","28-0800-90":"28-0800-91","28-0930-91":"28-0930-92","28-1100-92":"28-1100-93","28-1115-93":"28-1115-94","28-1230-94":"28-1235-95","28-1330-95":"28-1335-96","28-1430-96":"28-1430-97","28-1600-97":"28-1600-98","28-1730-98":"28-1730-99","28-1930-99":"28-1930-100","29-0800-100":"29-0800-101","29-0900-101":null,"29-1330-106":null,"29-1345-107":"29-1330-106"};
-function remapId(id){ return Object.prototype.hasOwnProperty.call(ID_REMAP,id)?ID_REMAP[id]:id; }
-function remapPaperKey(k){ const [sid,pid]=String(k).split("|"); const n=remapId(sid); return n?`${n}|${pid}`:k; }
+/* Session IDs change when the programme changes: move starred items once per change, in order. */
+const ID_REMAPS=[{v:"2026-12-23",m:{"26-0900-51":"26-0930-51","26-1030-52":"26-1045-53","26-1100-53":"26-1115-54","26-1330-54":"26-1300-55","26-1430-65":"26-1430-66","26-1430-66":"26-1430-67","26-1630-67":"26-1030-52","26-1645-68":"26-1645-69","26-2000-69":"26-2000-70","27-0800-70":"27-0800-71","27-0900-71":"27-0930-72","27-1045-77":"27-1115-78","27-1200-78":"27-1100-79","27-1215-79":"27-1115-80","27-1330-80":"27-1300-81","27-1400-81":"27-1415-82","27-1430-82":"27-1430-83","27-1600-83":"27-1600-84","27-1615-84":"27-1615-85","27-1630-85":"27-1630-86","27-1730-86":"27-1730-87","27-1730-87":"27-1730-88","27-1800-88":"27-1800-89","27-1930-89":"27-1930-90","28-0800-90":"28-0800-91","28-0930-91":"28-0930-92","28-1100-92":"28-1100-93","28-1115-93":"28-1115-94","28-1230-94":"28-1235-95","28-1330-95":"28-1335-96","28-1430-96":"28-1430-97","28-1600-97":"28-1600-98","28-1730-98":"28-1730-99","28-1930-99":"28-1930-100","29-0800-100":"29-0800-101","29-0900-101":null,"29-1330-106":null,"29-1345-107":"29-1330-106"}},{v:"2026-12-24",m:{"IS-26-T7":null,"IS-26-T8":null,"IS-26-T9":null,"IS-26-T10":null,"26-1430-66":"26-1430-62","26-1430-67":"26-1530-63","26-1630-68":"26-1630-64","26-1645-69":"26-1645-65","26-2000-70":"26-2000-66","27-0800-71":"27-0800-67","27-0930-72":"27-0930-68","27-1115-78":"27-1115-74","27-1100-79":"27-1100-75","27-1115-80":"27-1115-76","27-1300-81":"27-1300-77","27-1415-82":"27-1400-78","27-1430-83":"27-1430-79","27-1600-84":"27-1600-80","27-1615-85":"27-1615-81","27-1630-86":"27-1630-82","27-1730-87":"27-1730-83","27-1730-88":"27-1730-84","27-1800-89":"27-1800-85","27-1930-90":"27-1930-86","28-0800-91":"28-0800-87","28-0930-92":"28-0930-88","28-1100-93":"28-1100-89","28-1115-94":"28-1115-90","28-1235-95":"28-1235-91","28-1335-96":"28-1335-92","28-1430-97":"28-1430-93","28-1600-98":"28-1600-94","28-1730-99":"28-1730-95","28-1930-100":"28-1930-96","29-0800-101":"29-0800-97","29-0915-102":"29-0915-98","29-1030-103":"29-1030-99","29-1100-104":"29-1100-100","29-1230-105":"29-1230-101","29-1330-106":"29-1330-102"}}];
+const ID_REMAP_V=ID_REMAPS[ID_REMAPS.length-1].v;
+function remapFrom(v){ const i=ID_REMAPS.findIndex(r=>r.v===v); return ID_REMAPS.slice(i+1); }
+function remapIdFrom(id,v){ for(const r of remapFrom(v)){ if(id==null) return null; if(Object.prototype.hasOwnProperty.call(r.m,id)) id=r.m[id]; } return id; }
 (function remapStarred(){
-  if(store.get("idmapv","")===ID_REMAP_V) return;
-  S.starred=new Set([...S.starred].map(remapId).filter(id=>id&&sessById[id]));
+  const v=store.get("idmapv","");
+  if(v===ID_REMAP_V) return;
+  S.starred=new Set([...S.starred].map(id=>remapIdFrom(id,v)).filter(id=>id&&sessById[id]));
   store.set("starred",[...S.starred]); store.set("idmapv",ID_REMAP_V);
 })();
 (function migrateStarredPapers(){
@@ -1609,8 +1611,8 @@ async function initLive(){
       const writable = user.can ? user.can("data.write") : null;
       const snap=await db.doc(`data/users/${S.uid}/plan`).get();
       if(snap.exists && Array.isArray(snap.data().starred)){
-        const oldIds=snap.data().idv!==ID_REMAP_V;
-        snap.data().starred.forEach(id=>{ const n=oldIds?remapId(id):id; if(n&&sessById[n]) S.starred.add(n); });
+        const cv=snap.data().idv||"";
+        snap.data().starred.forEach(id=>{ const n=remapIdFrom(id,cv); if(n&&sessById[n]) S.starred.add(n); });
         (Array.isArray(snap.data().papers)?snap.data().papers:[]).forEach(k=>{ if(paperByKey(k)) S.starredPapers.add(k); });
         store.set("starred",[...S.starred]); store.set("starredPapers",[...S.starredPapers]);
       }
