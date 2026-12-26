@@ -276,8 +276,15 @@ footer{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:
 // ---- Weekly update log: the Saturday check adds a new entry at the TOP and sets LAST_CHECKED ----
 // ADMISSION_YEAR = the year students in this list will start college. The weekly update moves it forward each year.
 const ADMISSION_YEAR = 2027;
-const LAST_CHECKED = "2026-12-19";
+const LAST_CHECKED = "2026-12-26";
 const UPDATES = [
+ {date:"2026-12-26",items:[
+  "Symbiosis SET 2027: registration opened 22 Dec; apply by 15 Apr 2027. Tests 2 May and 9 May, result 20 May (now official).",
+  "Plaksha: Round 1 closed 20 Dec; the card now shows Round 2 (apply by 7 Feb 2027 – official date, earlier listed as 15 Feb).",
+  "BITSAT 2027: form still not open; BITS has pushed the opening to ~28 Dec (tentative). NCHM JEE 2027 notification still awaited (expected end of Dec).",
+  "UCEED admit card from 1 Jan 2027 (exam 17 Jan). NIFT city slip is out (exam 10 Jan). NID DAT prelims held 20 Dec. NEET UG and CUET UG 2027 still not announced.",
+  "Closing soon: SNUSAT Phase 1 (31 Dec), Harvard/Princeton/Columbia/Dartmouth and Common App regular deadlines (1 Jan), Yale and Cornell (2 Jan), FLAME Cycle I (3 Jan), Penn and Brown (5 Jan)."
+ ]},
  {date:"2026-12-19",items:[
   "CLAT 2027 result declared 18 Dec; counselling registration open until 28 Dec (10 pm), first allotment list 7 Jan 2027. The card now shows CLAT 2028 (expected: registration Aug–Oct 2027, exam early Dec 2027).",
   "AILET 2027 result declared 17 Dec (final answer key out; counselling notice to follow). The card now shows AILET 2028 (expected: test mid-Dec 2027).",
@@ -290,7 +297,6 @@ const UPDATES = [
  {date:"2026-11-21",items:["JEE Advanced 2027: IIT Delhi has fixed the exam for 23 May 2027 (official); registration dates come later.","NIFT 2027: deadline extended to 24 Nov 2026 (late fee 25–29 Nov).","SAT 5 Dec sitting: late registration open until 24 Nov.","Azim Premji University: Round 1 closed 20 Nov; the card now shows Round 2 (expected dates).","Closing soon: JEE Main Session 1 (22 Nov), Ashoka Round 1 (23 Nov), Christ and Hong Kong (25 Nov), ACT late (27 Nov), FLAME (29 Nov), NID DAT, LNAT-JGLS and CULEE (30 Nov)."]},
  {date:"2026-11-14",items:["ACT December sitting (11–12 Dec): regular deadline passed on 13 Nov; late-fee registration open until 27 Nov.","Ashoka Round 1: assessment confirmed for 6 Dec 2026, decisions on 3 Feb 2027 (apply by 23 Nov).","Azim Premji University Round 1: entrance test expected ~20 Dec 2026, interviews ~4–8 Jan 2027 (apply by 20 Nov).","All other dates re-checked: NIFT closes 16 Nov (late fee to 21 Nov), Christ 25 Nov, FLAME 29 Nov, NID DAT 30 Nov, JEE Main Session 1 closes 22 Nov."]},
  {date:"2026-11-07",items:["NIFT 2027: form is open now and closes 16 Nov 2026 (late fee until 21 Nov); exam 10 Jan 2027 confirmed. Earlier listing had expected dates.","CLAT 2027: deadline extended to 7 Nov 2026 (today); exam stays 6 Dec.","All other dates re-checked: AILET closes 10 Nov, IIM Bangalore BSc test 15 Nov, JEE Main Session 1 closes 22 Nov."]},
- {date:"2026-11-02",items:["Colleges & universities tab expanded: IIT Madras BS degrees (January term: apply by 29 Jan 2027), IIM Bangalore BSc (test 15 Nov), IPMAT Rohtak, other IIMs and IIFT via IPMAT Indore, NALSAR Hyderabad BBA–MBA, IISc BS (Research), DOST Telangana, Mahindra University, Plaksha, Jamia and AMU."]},
 ];
 // ---- end of update log ----
 
@@ -435,12 +441,12 @@ const EXAMS = [
   cutoff:"Merit-based; scholarships for high JEE Main ranks.",
   note:"Bahadurpally, Hyderabad. Early rounds from ~January; final deadline was 9 Jul in 2026. Tuition about ₹5 lakh a year (B.Tech/BBA).",
   kw:"mahindra university hyderabad btech bba law design private"},
- {id:"plaksha",name:"Plaksha University (Mohali): B.Tech",full:"Plaksha University undergraduate admissions",cat:"College",stream:"PCM",body:"Plaksha University",url:"https://plaksha.edu.in/admissions",
-  open:"2026-11-14",close:"2026-12-20",closeExp:false,exam:"2027-01-06",examLbl:"Round 1 interviews 18 Nov 2026 – 4 Jan 2027; decisions 23 Dec & 6 Jan",examExp:false,examTitle:"Decisions",
+ {id:"plaksha",name:"Plaksha University (Mohali): B.Tech Round 2",full:"Plaksha University undergraduate admissions",cat:"College",stream:"PCM",body:"Plaksha University",url:"https://plaksha.edu.in/admissions",
+  open:"2026-12-21",close:"2027-02-07",closeExp:false,exam:"2027-03-10",examLbl:"Round 2 interviews 4 Jan – 26 Feb 2027; decisions 20 Jan & 10 Mar",examExp:false,examTitle:"Decisions",
   elig:"Class 12 with PCM.",
   pattern:"Application with JEE Main / SAT score or Plaksha's own test, profile and interview.",
   cutoff:"Holistic; need-based and merit scholarships.",
-  note:"Five rounds for 2027 (official): 20 Dec 2026, 15 Feb, 24 Mar, 2 May, 6 Jun 2027. Earlier rounds have better odds for aid. Tech-focused B.Tech (CS & AI, Data Science & Economics, Robotics…).",
+  note:"Round 1 closed 20 Dec 2026. Remaining 2027 deadlines (official): Round 2 7 Feb, Round 3 24 Mar, Round 4 2 May, Round 5 6 Jun 2027. Earlier rounds have better odds for aid. Tech-focused B.Tech (CS & AI, Data Science & Economics, Robotics…).",
   kw:"plaksha mohali btech ai data science private university"},
  {id:"jamia",name:"Jamia Millia Islamia (New Delhi)",full:"JMI entrance tests for UG programmes",cat:"College",stream:"Any",body:"Jamia Millia Islamia",url:"https://admission.jmi.ac.in",
   open:"2027-02-20",close:"2027-03-25",closeExp:true,exam:"2027-04-26",examLbl:"JMI tests from ~late Apr 2027",examExp:true,
@@ -650,7 +656,7 @@ const EXAMS = [
   elig:"Class 12 in any stream (passed or appearing); upper age limit applies, check the admissions handbook.",
   pattern:"Prelims: 3 hours, 100 marks, objective + drawing/subjective (qualifying only since 2026). Mains: studio test and interview.",
   cutoff:"Prelims shortlist; final merit from Mains. B.Des Prelims result 16 Mar 2027.",
-  note:"Deadline was extended to 1 Dec 2026 (2 pm); correction window to 3 Dec. Prelims admit card ~10 Dec; prelims result expected ~16 Mar 2027. NID campuses include Ahmedabad and NID Andhra Pradesh (Vijayawada).",
+  note:"Deadline was extended to 1 Dec 2026 (2 pm); correction window to 3 Dec. Prelims held 20 Dec 2026; B.Des prelims result expected 16 Mar 2027 (Mains dates not yet announced). NID campuses include Ahmedabad and NID Andhra Pradesh (Vijayawada).",
   kw:"design bdes art creative nid humanities"},
  {id:"slat",name:"SLAT 2027 (Symbiosis Law)",full:"Symbiosis Law Admission Test",cat:"Law",stream:"Any",body:"Symbiosis International University",url:"https://www.set-test.org",
   open:"2026-08-21",close:"2026-12-04",closeExp:false,exam:"2026-12-19",examLbl:"Test 1: 19 Dec · Test 2: 26 Dec 2026",examExp:false,
@@ -667,7 +673,7 @@ const EXAMS = [
   note:"Held three times a year (Jan, May/June, Sep). Missed 1 Jan? Register by ~May for the September 2027 attempt. Commerce students also consider CMA Foundation (ICMAI) and CSEET (ICSI).",
   kw:"chartered accountant ca commerce icai accounts cma cs"},
  {id:"nchm",name:"NCHM JEE 2027",full:"Hotel Management Joint Entrance Exam",cat:"Other",stream:"Any",body:"NTA for NCHMCT",url:"https://nchm.gov.in",
-  open:"2026-12-20",close:"2027-03-25",closeExp:true,exam:"2027-04-25",examLbl:"April 2027",examExp:true,
+  open:"2026-12-31",close:"2027-03-25",closeExp:true,exam:"2027-04-25",examLbl:"April 2027",examExp:true,
   elig:"Class 12 in any stream with English as a subject; upper age limit 25 (28 for SC/ST/PwD).",
   pattern:"Computer-based, 3 hours: numerical ability, reasoning, general knowledge, English, aptitude for service sector.",
   cutoff:"Rank-based; ~12,000 seats at IHMs (including IHM Hyderabad).",
@@ -688,11 +694,11 @@ const EXAMS = [
   note:"4-year integrated B.A.B.Ed / B.Com.B.Ed / B.Sc.B.Ed at IITs, NITs, RIEs and central universities. Leads to a teaching career.",
   kw:"teaching teacher bed itep education"},
  {id:"set",name:"Symbiosis SET 2027",full:"Symbiosis Entrance Test (BBA and other UG)",cat:"Mgmt",stream:"Any",body:"Symbiosis International University",url:"https://www.set-test.org",
-  open:"2026-12-15",close:"2027-04-15",closeExp:true,exam:"2027-05-08",examLbl:"May 2027 (two test dates)",examExp:true,
+  open:"2026-12-22",close:"2027-04-15",closeExp:false,exam:"2027-05-02",examLbl:"SET 1: 2 May · SET 2: 9 May 2027; result 20 May",examExp:false,
   elig:"Class 12 in any stream with 50% (45% SC/ST).",
   pattern:"Online, 60 questions in 1 hour: general English, quantitative, general awareness, analytical and logical reasoning.",
   cutoff:"Merit list per institute.",
-  note:"BBA, BBA (IT), B.Sc Economics, Mass Communication and more at Symbiosis Pune, Noida, Hyderabad, Nagpur and Bengaluru.",
+  note:"Registration opened 22 Dec 2026; closes 15 Apr 2027. Take one or both tests (best score counts); admit cards 23 Apr and 29 Apr. BBA, BBA (IT), B.Sc Economics, Mass Communication and more at Symbiosis Pune, Noida, Hyderabad, Nagpur and Bengaluru.",
   kw:"bba mass communication media symbiosis hyderabad"},
  {id:"tglaw",name:"TG LAWCET 2027 (5-year LLB)",full:"Telangana Law Common Entrance Test",cat:["State","Law"],stream:"Any",body:"Osmania University for TGCHE",url:"https://lawcet.tgche.ac.in",
   open:"2027-02-15",close:"2027-04-01",closeExp:true,exam:"2027-05-18",examLbl:"May 2027",examExp:true,
@@ -713,7 +719,7 @@ const EXAMS = [
   elig:"Class 12 in any stream, passed in 2026 or appearing in 2027.",
   pattern:"3 hours. Part A computer-based (200 marks) + Part B drawing and design (100 marks).",
   cutoff:"Part A shortlisting marks published in February; result 6 Mar 2027.",
-  note:"Regular deadline was 31 Oct. Late-fee window (₹500 extra) closes 6 Nov 2026, 5 pm.",
+  note:"Admit card downloadable from 1 Jan 2027 (1 pm) on the UCEED portal; report errors by 8 Jan. Exam 17 Jan, 9 am – 12 noon.",
   kw:"design bdes iit bombay"},
  {id:"jeem1",name:"JEE Main 2027 · Session 1",full:"Joint Entrance Examination (Main)",cat:"Engineering",stream:"PCM",body:"NTA",url:"https://jeemain.nta.nic.in",
   open:"2026-10-24",close:"2026-11-22",closeExp:false,exam:"2027-01-20",examLbl:"20–24 & 28 Jan 2027",examExp:false,
@@ -772,11 +778,11 @@ const EXAMS = [
   note:"Phase 1 deadline revised from 31 Mar to 15 Mar 2027. Fee ₹800 + ₹1,200 test fee.",
   kw:"manipal mit private btech"},
  {id:"bitsat",name:"BITSAT 2027",full:"BITS Admission Test",cat:"Engineering",stream:"PCM",body:"BITS Pilani",url:"https://www.bitsadmission.com",
-  open:"2026-12-20",close:"2027-03-15",closeExp:true,exam:"2027-04-20",examLbl:"Session 1 Apr–May; Session 2 Jun 2027",examExp:true,
+  open:"2026-12-28",close:"2027-03-15",closeExp:true,exam:"2027-04-20",examLbl:"Session 1 Apr–May; Session 2 Jun 2027",examExp:true,
   elig:"75% aggregate in PCM (PCB for B.Pharm) and 60% in each subject in Class 12.",
   pattern:"Computer-based, 3 hours, 130 questions (P 30, C 30, English 10, Logical Reasoning 20, M 40) + 12 bonus, 390 marks, +3 / −1.",
   cutoff:"2026 CSE: Pilani 308, Goa ~274, Hyderabad ~272 (out of 390).",
-  note:"BITS has a campus in Hyderabad.",
+  note:"Application form delayed: BITS now says it will open by ~28 Dec 2026 (tentative; date revised several times). BITS has a campus in Hyderabad.",
   kw:"bits pilani hyderabad goa"},
  {id:"comedk",name:"COMEDK UGET 2027",full:"COMEDK Undergraduate Entrance Test",cat:"Engineering",stream:"PCM",body:"Karnataka private colleges",url:"https://www.comedk.org",
   open:"2027-02-03",close:"2027-03-16",closeExp:true,exam:"2027-05-09",examLbl:"~9 May 2027",examExp:true,
