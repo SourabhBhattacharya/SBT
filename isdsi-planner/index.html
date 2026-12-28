@@ -959,7 +959,7 @@ const MENUS = {
   ["Accompaniments",[["Pachadi, papad & pickle","v"]]],
   ["Dessert",[["Palada payasam","v"],["Seasonal fruits","v"]]]]}
 };
-const menuFor = s => MENUS[`${s.day} ${s.start}`] || null;
+const menuFor = s => null; /* meal menus removed on request, 28 Dec */
 function menuHtml(m){
   return `<h3>Menu</h3><div class="card menu">${m.sections.map(([sec,items])=>`<div class="msec"><b>${esc(sec)}</b>${items.map(([n,t])=>`<div class="mi"><span class="vn ${t}" title="${t==="n"?"Non-vegetarian":"Vegetarian"}"></span>${esc(n)}</div>`).join("")}</div>`).join("")}
   <div class="small muted" style="margin-top:8px;display:flex;gap:12px;flex-wrap:wrap"><span><span class="vn v"></span> Vegetarian</span><span><span class="vn n"></span> Non-vegetarian</span></div>
