@@ -16717,6 +16717,332 @@ TRIGGER:-P1DT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:si-jie-isot-2027-close@sbt-cfp-planner
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:DEADLINE: JIE SI – Special Issue from the 3rd International Sem
+ inar on Trade (ISoT) 2027
+DESCRIPTION:Journal of International Economics: Special Issue from the 3r
+ d International Seminar on Trade (ISoT) 2027\nABDC 2025: A*\nCall: https:
+ //www.ifo.de/en/cesifo/event/2027-05-20/3rd-international-seminar-trade-i
+ sot\nPapers submitted to ISoT 2027 (CEPR/CESifo\, May 2027) may be consid
+ ered for a JIE special issue\; must not be under review elsewhere. Deadli
+ ne 10 Jan 2027\, 23:59 EST\; source is the CESifo/ifo event page.\nPlanne
+ r: https://sourabhbhattacharya.github.io/SBT/journal-special-issues/
+URL:https://www.ifo.de/en/cesifo/event/2027-05-20/3rd-international-semin
+ ar-trade-isot
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:JIE special issue: deadline in 14 days
+TRIGGER:-P13DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:JIE special issue: deadline in 2 days
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:si-jedc-macro-policy-ai-2027-close@sbt-cfp-planner
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:DEADLINE: JEDC SI – Macroeconomic Policy in the Age of Artifici
+ al Intelligence (AI)
+DESCRIPTION:Journal of Economic Dynamics and Control: Macroeconomic Polic
+ y in the Age of Artificial Intelligence (AI)\nABDC 2025: A*\nCall: https:
+ //icmaif.soc.uoc.gr/important-dates/\nJEDC special issue linked to the IC
+ MAIF 2027 conference (Rethymno\, 26-29 May 2027)\; the 31 Jan 2027 date i
+ s the conference paper deadline\, and no separate special-issue deadline 
+ is published. Source is the conference site (special issues listed at htt
+ ps://icmaif.soc.uoc.gr/?p=1432).\nPlanner: https://sourabhbhattacharya.gi
+ thub.io/SBT/journal-special-issues/
+URL:https://icmaif.soc.uoc.gr/important-dates/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:JEDC special issue: deadline in 14 days
+TRIGGER:-P13DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:JEDC special issue: deadline in 2 days
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:si-dsj-agentic-era-decisions-2027-close@sbt-cfp-planner
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:DEADLINE: DSJ SI – Decisions in the Agentic Era: Toward Agent-N
+ ative Decision Science
+DESCRIPTION:Decision Sciences: Decisions in the Agentic Era: Toward Agent
+ -Native Decision Science\nABDC 2025: A*\nCall: https://cto.aom.org/resear
+ ch/cfp\nAgentic AI and agent-native decision science\; Track A (agent-nat
+ ive work with research artifact) due 15 Jan 2027\, Track B (empirical or 
+ analytical) due 15 Mar 2027. Source: AOM CTO calls board (aggregator)\; W
+ iley call page onlinelibrary.wiley.com/page/journal/15405915/homepage/cal
+ l-for-papers/agentic-era-decisions not readable.\nPlanner: https://sourab
+ hbhattacharya.github.io/SBT/journal-special-issues/
+URL:https://cto.aom.org/research/cfp
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DSJ special issue: deadline in 14 days
+TRIGGER:-P13DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DSJ special issue: deadline in 2 days
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:si-dsj-agentic-era-decisions-2027-step@sbt-cfp-planner
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Track B (empirical/analytical) papers due: DSJ SI – Decisions i
+ n the Agentic Era: Toward Agent-Native Decision Science
+DESCRIPTION:Decision Sciences: Decisions in the Agentic Era: Toward Agent
+ -Native Decision Science\nABDC 2025: A*\nCall: https://cto.aom.org/resear
+ ch/cfp\nAgentic AI and agent-native decision science\; Track A (agent-nat
+ ive work with research artifact) due 15 Jan 2027\, Track B (empirical or 
+ analytical) due 15 Mar 2027. Source: AOM CTO calls board (aggregator)\; W
+ iley call page onlinelibrary.wiley.com/page/journal/15405915/homepage/cal
+ l-for-papers/agentic-era-decisions not readable.\nPlanner: https://sourab
+ hbhattacharya.github.io/SBT/journal-special-issues/
+URL:https://cto.aom.org/research/cfp
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:DSJ special issue: Track B (empirical/analytical) papers due 
+ in 7 days
+TRIGGER:-P6DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:si-jst-sustainable-luxury-tourism-2027-close@sbt-cfp-planner
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270601
+SUMMARY:DEADLINE: JSusT SI – Sustainable Luxury Tourism: Opportunities\
+ , Tensions\, and Impacts
+DESCRIPTION:Journal of Sustainable Tourism: Sustainable Luxury Tourism: O
+ pportunities\, Tensions\, and Impacts\nABDC 2025: A*\nCall: https://think
+ .taylorandfrancis.com/special_issues/sustainable-luxury-tourism-opportuni
+ ties-tensions/\nHow sustainable luxury tourism is defined\, experienced a
+ nd measured\, its social/labour impacts\, wellness and medical travel\, a
+ nd technology. Abstracts were due 1 November 2026\; manuscripts due 31 Ma
+ y 2027.\nPlanner: https://sourabhbhattacharya.github.io/SBT/journal-speci
+ al-issues/
+URL:https://think.taylorandfrancis.com/special_issues/sustainable-luxury-
+ tourism-opportunities-tensions/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:JSusT special issue: deadline in 14 days
+TRIGGER:-P13DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:JSusT special issue: deadline in 2 days
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:si-apjtr-walking-working-ai-2027-close@sbt-cfp-planner
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:DEADLINE: APJTR SI – Walking and Working with AI: AI-Enabled To
+ urism Research and Practices
+DESCRIPTION:Asia Pacific Journal of Tourism Research: Walking and Working
+  with AI: AI-Enabled Tourism Research and Practices\nABDC 2025: A\nCall: 
+ https://think.taylorandfrancis.com/special_issues/walking-and-working-wit
+ h-ai/\nAI in tourism experience design/operations and in the tourism rese
+ arch workflow\, human-AI collaboration\, responsible AI. No abstract stag
+ e listed.\nPlanner: https://sourabhbhattacharya.github.io/SBT/journal-spe
+ cial-issues/
+URL:https://think.taylorandfrancis.com/special_issues/walking-and-working
+ -with-ai/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:APJTR special issue: deadline in 14 days
+TRIGGER:-P13DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:APJTR special issue: deadline in 2 days
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:si-jeee-designing-contextual-constraint-2027-close@sbt-cfp-planner
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:DEADLINE: JEEE SI – Designing Under Contextual Constraint: A De
+ sign Science of Entrepreneurship for Emerging Economies
+DESCRIPTION:Journal of Entrepreneurship in Emerging Economies: Designing 
+ Under Contextual Constraint: A Design Science of Entrepreneurship for Eme
+ rging Economies\nABDC 2025: B\nCall: https://www.emerald.com/jeee/calls-f
+ or-submissions/2236/Designing-Under-Contextual-Constraint-A-Design\nDesig
+ n science of entrepreneurship shaped by emerging-economy constraints (jug
+ aad\, bricolage\, frugal innovation\, institutional voids\, Ubuntu co-des
+ ign\, AI in low-resource settings).\nPlanner: https://sourabhbhattacharya
+ .github.io/SBT/journal-special-issues/
+URL:https://www.emerald.com/jeee/calls-for-submissions/2236/Designing-Und
+ er-Contextual-Constraint-A-Design
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:JEEE special issue: deadline in 14 days
+TRIGGER:-P13DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:JEEE special issue: deadline in 2 days
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:si-jeee-designing-contextual-constraint-2027-open@sbt-cfp-planner
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:Submissions open: JEEE SI – Designing Under Contextual Constrai
+ nt: A Design Science of Entrepreneurship for Emerging Economies
+DESCRIPTION:Journal of Entrepreneurship in Emerging Economies: Designing 
+ Under Contextual Constraint: A Design Science of Entrepreneurship for Eme
+ rging Economies\nABDC 2025: B\nCall: https://www.emerald.com/jeee/calls-f
+ or-submissions/2236/Designing-Under-Contextual-Constraint-A-Design\nDesig
+ n science of entrepreneurship shaped by emerging-economy constraints (jug
+ aad\, bricolage\, frugal innovation\, institutional voids\, Ubuntu co-des
+ ign\, AI in low-resource settings).\nPlanner: https://sourabhbhattacharya
+ .github.io/SBT/journal-special-issues/
+URL:https://www.emerald.com/jeee/calls-for-submissions/2236/Designing-Und
+ er-Contextual-Constraint-A-Design
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:JEEE special issue opens tomorrow
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:si-apjhr-asean-hrm-contexts-2027-close@sbt-cfp-planner
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:DEADLINE: APJHR SI – Rethinking Human Resource Management in Co
+ ntexts: Insights from ASEAN Economies
+DESCRIPTION:Asia-Pacific Journal of Human Resources: Rethinking Human Res
+ ource Management in Contexts: Insights from ASEAN Economies\nABDC 2025: A
+ \nCall: https://www.anzam.org/?p=22299\nInsider perspectives on people ma
+ nagement in ASEAN and lessons for HRM theory. Source: ANZAM society post 
+ (3 Sep 2026) linking to Wiley call onlinelibrary.wiley.com/page/journal/1
+ 7447941/call-for-papers/insights-from-asean (not readable).\nPlanner: htt
+ ps://sourabhbhattacharya.github.io/SBT/journal-special-issues/
+URL:https://www.anzam.org/?p=22299
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:APJHR special issue: deadline in 14 days
+TRIGGER:-P13DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:APJHR special issue: deadline in 2 days
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:si-pmr-administrative-inequality-2027-close@sbt-cfp-planner
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:DEADLINE: PMR SI – Administrative Inequality: Conceptualization
+  and Micro-Mechanisms
+DESCRIPTION:Public Management Review: Administrative Inequality: Conceptu
+ alization and Micro-Mechanisms\nABDC 2025: A\nCall: https://think.taylora
+ ndfrancis.com/?p=65942\nHow administrative rules\, routines and street-le
+ vel behaviour produce unequal access to public services. Abstracts were d
+ ue 25 Nov 2026\; full papers are due 1 Aug 2027 (check the call on whethe
+ r papers without an earlier abstract are accepted).\nPlanner: https://sou
+ rabhbhattacharya.github.io/SBT/journal-special-issues/
+URL:https://think.taylorandfrancis.com/?p=65942
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:PMR special issue: deadline in 14 days
+TRIGGER:-P13DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:PMR special issue: deadline in 2 days
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:si-esmq-event-leverage-organizational-2027-close@sbt-cfp-planner
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:DEADLINE: ESMQ SI – Organizational Outcomes Through Event Lever
+ age: A New Research Agenda for Sport Organizations
+DESCRIPTION:European Sport Management Quarterly: Organizational Outcomes 
+ Through Event Leverage: A New Research Agenda for Sport Organizations\nAB
+ DC 2025: A\nCall: https://think.taylorandfrancis.com/?p=66226\nOrganizati
+ onal outcomes for sport organizations as a central construct in event lev
+ erage research\; submissions accepted any time before deadline.\nPlanner:
+  https://sourabhbhattacharya.github.io/SBT/journal-special-issues/
+URL:https://think.taylorandfrancis.com/?p=66226
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:ESMQ special issue: deadline in 14 days
+TRIGGER:-P13DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:ESMQ special issue: deadline in 2 days
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:si-jmp-intersectionality-neurodiversity-2026-close@sbt-cfp-planner
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:DEADLINE: JMP SI – Work\, Intersectionality\, and Neurodiversit
+ y: Understanding and Improving Inclusion Across the Career Span
+DESCRIPTION:Journal of Managerial Psychology: Work\, Intersectionality\, 
+ and Neurodiversity: Understanding and Improving Inclusion Across the Care
+ er Span\nABDC 2025: B\nCall: https://www.emerald.com/jmp/calls-for-submis
+ sions/1861/Work-Intersectionality-and-Neurodiversity\nIntersectional\, ps
+ ychologically grounded research on neurodivergent inclusion across career
+  stages.\nPlanner: https://sourabhbhattacharya.github.io/SBT/journal-spec
+ ial-issues/
+URL:https://www.emerald.com/jmp/calls-for-submissions/1861/Work-Intersect
+ ionality-and-Neurodiversity
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:JMP special issue: deadline in 14 days
+TRIGGER:-P13DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:JMP special issue: deadline in 2 days
+TRIGGER:-P1DT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:cf-aom-2027-close@sbt-cfp-planner
 DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270112
@@ -16852,9 +17178,9 @@ DESCRIPTION:European Academy of Management Annual Conference 2027 (Academ
  ic\, Global)\nVrije Universiteit Amsterdam (VU)\, Amsterdam\, Netherlands
  \nCall: https://conferences.euram.academy/2027conference/\nHosted by Vrij
  e Universiteit Amsterdam. Full papers go to Strategic Interest Group trac
- ks by 12 Jan 2027\, 14:00 CEST\, and submissions open in late November 20
- 26. The Doctoral Colloquium runs 21–22 June.\nPlanner: https://sourabhb
- hattacharya.github.io/SBT/journal-special-issues/
+ ks by 12 Jan 2027\, 14:00 Belgian time (CET)\; no extension has been anno
+ unced. The Doctoral Colloquium runs 21–22 June.\nPlanner: https://soura
+ bhbhattacharya.github.io/SBT/journal-special-issues/
 URL:https://conferences.euram.academy/2027conference/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -16879,9 +17205,9 @@ DESCRIPTION:European Academy of Management Annual Conference 2027 (Academ
  ic\, Global)\nVrije Universiteit Amsterdam (VU)\, Amsterdam\, Netherlands
  \nCall: https://conferences.euram.academy/2027conference/\nHosted by Vrij
  e Universiteit Amsterdam. Full papers go to Strategic Interest Group trac
- ks by 12 Jan 2027\, 14:00 CEST\, and submissions open in late November 20
- 26. The Doctoral Colloquium runs 21–22 June.\nPlanner: https://sourabhb
- hattacharya.github.io/SBT/journal-special-issues/
+ ks by 12 Jan 2027\, 14:00 Belgian time (CET)\; no extension has been anno
+ unced. The Doctoral Colloquium runs 21–22 June.\nPlanner: https://soura
+ bhbhattacharya.github.io/SBT/journal-special-issues/
 URL:https://conferences.euram.academy/2027conference/
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -17972,13 +18298,12 @@ DTEND;VALUE=DATE:20270301
 SUMMARY:CFP DEADLINE: Econometric Society Asian Meetings 2027 (estimated)
 DESCRIPTION:Asian Meetings of the Econometric Society 2027 (Academic\, Gl
  obal)\nWaseda University\, Tokyo\, Japan\nCall: https://www.econometricso
- ciety.org/regional-activities/category~Meetings\nAsian Meeting of the Eco
- nometric Society (main meeting\, East & Southeast Asia) at Waseda. A sepa
- rate China meeting runs 25-27 Jun 2027 at Wuhan University. The submissio
- n deadline is not yet announced.\nPlanner: https://sourabhbhattacharya.gi
- thub.io/SBT/journal-special-issues/
-URL:https://www.econometricsociety.org/regional-activities/category~Meeti
- ngs
+ ciety.org/regional-activities/asia\nAsian Meeting of the Econometric Soci
+ ety (main meeting\, East & Southeast Asia) at Waseda. A separate China me
+ eting runs 25-27 Jun 2027 at Wuhan University. The submission deadline is
+  not yet announced.\nPlanner: https://sourabhbhattacharya.github.io/SBT/j
+ ournal-special-issues/
+URL:https://www.econometricsociety.org/regional-activities/asia
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -18000,13 +18325,12 @@ SUMMARY:Econometric Society Asian Meetings 2027 · Waseda University\, To
  kyo\, Japan
 DESCRIPTION:Asian Meetings of the Econometric Society 2027 (Academic\, Gl
  obal)\nWaseda University\, Tokyo\, Japan\nCall: https://www.econometricso
- ciety.org/regional-activities/category~Meetings\nAsian Meeting of the Eco
- nometric Society (main meeting\, East & Southeast Asia) at Waseda. A sepa
- rate China meeting runs 25-27 Jun 2027 at Wuhan University. The submissio
- n deadline is not yet announced.\nPlanner: https://sourabhbhattacharya.gi
- thub.io/SBT/journal-special-issues/
-URL:https://www.econometricsociety.org/regional-activities/category~Meeti
- ngs
+ ciety.org/regional-activities/asia\nAsian Meeting of the Econometric Soci
+ ety (main meeting\, East & Southeast Asia) at Waseda. A separate China me
+ eting runs 25-27 Jun 2027 at Wuhan University. The submission deadline is
+  not yet announced.\nPlanner: https://sourabhbhattacharya.github.io/SBT/j
+ ournal-special-issues/
+URL:https://www.econometricsociety.org/regional-activities/asia
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -18505,15 +18829,15 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cf-ircdc-2027-close@sbt-cfp-planner
 DTSTAMP:20261229T000000Z
-DTSTART;VALUE=DATE:20261230
-DTEND;VALUE=DATE:20261231
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
 SUMMARY:CFP DEADLINE: IRCDC 2027
 DESCRIPTION:IES MCRC International Research Conference 2027: Transformati
  on Unleashed (Academic\, India)\nMumbai\, India\nCall: https://easychair.
- org/cfp/IRCDC2027\nAbstract registration closes 25 Dec 2026 and full pape
- rs are due 30 Dec 2026 (EasyChair). Hybrid format\, at Bandra\, Mumbai.\n
- Planner: https://sourabhbhattacharya.github.io/SBT/journal-special-issues
- /
+ org/cfp/IRCDC2027\nSubmissions are now due 6 March 2027 on EasyChair (mov
+ ed from 30 December 2026). The conference is on 20 March 2027\, hybrid\, 
+ at the IES MCRC campus in Bandra\, Mumbai.\nPlanner: https://sourabhbhatt
+ acharya.github.io/SBT/journal-special-issues/
 URL:https://easychair.org/cfp/IRCDC2027
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -18535,10 +18859,10 @@ DTEND;VALUE=DATE:20270321
 SUMMARY:IRCDC 2027 · Mumbai\, India
 DESCRIPTION:IES MCRC International Research Conference 2027: Transformati
  on Unleashed (Academic\, India)\nMumbai\, India\nCall: https://easychair.
- org/cfp/IRCDC2027\nAbstract registration closes 25 Dec 2026 and full pape
- rs are due 30 Dec 2026 (EasyChair). Hybrid format\, at Bandra\, Mumbai.\n
- Planner: https://sourabhbhattacharya.github.io/SBT/journal-special-issues
- /
+ org/cfp/IRCDC2027\nSubmissions are now due 6 March 2027 on EasyChair (mov
+ ed from 30 December 2026). The conference is on 20 March 2027\, hybrid\, 
+ at the IES MCRC campus in Bandra\, Mumbai.\nPlanner: https://sourabhbhatt
+ acharya.github.io/SBT/journal-special-issues/
 URL:https://easychair.org/cfp/IRCDC2027
 TRANSP:TRANSPARENT
 END:VEVENT
